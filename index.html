@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>热拉 the L 6.0 官网改版 · 可交互原型 & GEO/PRD 联动面板</title>
+  <style>
+    :root {
+      /* 6.0 Brand Tokens (extracted from Figma) */
+      --brand-cyan: #14CCCC;
+      --brand-cyan-soft: #E8F8F7;
+      --brand-cyan-mid: #43CBE4;
+      --ink-deep: #1D272B;
+      --ink-dark-bg: #15292C;
+      --ink-muted: #5C6B70;
+      --ink-light: #8A989D;
+      --warm-bg: #FCFBF8;
+      --warm-card: #F6F4EF;
+      --warm-peach: #F7E8DE;
+      --warm-gold: #FFD34E;
+      --coral: #FF474A;
+      --online-green: #00D96B;
+      --border-soft: rgba(29, 39, 43, 0.08);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.45);
+      --font-sans: "PingFang SC", "Noto Sans SC", "MiSans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: var(--font-sans); background: #111618; color: var(--ink-deep); overflow: hidden; }
+
+    /* ===== Top Workbench Bar ===== */
+    .workbench-bar {
+      height: 52px;
+      background: #141B1E;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      color: #E8EFF1;
+      font-size: 13px;
+      z-index: 100;
+    }
+    .wb-left { display: flex; align-items: center; gap: 12px; }
+    .wb-badge {
+      background: rgba(20, 204, 204, 0.16);
+      color: #4CE6E6;
+      border: 1px solid rgba(20, 204, 204, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .wb-title { font-weight: 600; font-size: 13.5px; color: #fff; }
+    .wb-controls { display: flex; align-items: center; gap: 10px; }
+    .seg-group {
+      display: inline-flex;
+      background: rgba(255,255,255,0.07);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: #9FB0B6;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    .seg-btn.active {
+      background: #fff;
+      color: #141B1E;
+      font-weight: 600;
+    }
+    .seg-btn:hover:not(.active) { color: #fff; }
+
+    /* ===== Main Split Layout (2/3 Prototype + 1/3 PRD) ===== */
+    .split-layout {
+      display: flex;
+      height: calc(100vh - 52px);
+      width: 100vw;
+    }
+
+    /* Left 2/3 Canvas */
+    .proto-pane {
+      flex: 2;
+      background: #1C2326;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      overflow: hidden;
+      position: relative;
+      padding: 14px;
+    }
+    .viewport-shell {
+      width: 100%;
+      height: 100%;
+      background: var(--warm-bg);
+      border-radius: 18px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.45);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.35s;
+      position: relative;
+      scroll-behavior: smooth;
+    }
+    .viewport-shell.mobile-mode {
+      width: 390px;
+      border-radius: 42px;
+      border: 8px solid #121719;
+    }
+
+    /* Right 1/3 Synced PRD Panel */
+    .prd-pane {
+      flex: 1;
+      min-width: 360px;
+      max-width: 480px;
+      background: #141B1E;
+      border-left: 1px solid rgba(255,255,255,0.08);
+      color: #D8E2E6;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .prd-tabs {
+      display: flex;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 10px 16px 0;
+      gap: 16px;
+    }
+    .prd-tab {
+      background: none;
+      border: none;
+      color: #82959C;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 2px 11px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .prd-tab.active {
+      color: #4CE6E6;
+      border-bottom-color: #14CCCC;
+    }
+    .prd-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 18px 32px;
+    }
+    .prd-section-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .prd-pill {
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #9FB0B6;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .prd-pill:hover { border-color: rgba(20, 204, 204, 0.4); color: #fff; }
+    .prd-pill.active {
+      background: rgba(20, 204, 204, 0.16);
+      border-color: #14CCCC;
+      color: #5FF0F0;
+      font-weight: 600;
+    }
+    .prd-card {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+    .prd-card h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #4CE6E6;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .prd-card p, .prd-card li {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #C7D4D9;
+    }
+    .prd-card ul { padding-left: 16px; }
+    .prd-card li { margin-bottom: 5px; }
+    .prd-tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 211, 78, 0.15);
+      color: #FFD34E;
+      margin-right: 4px;
+      font-weight: 500;
+    }
+    .prd-tag.geo { background: rgba(20, 204, 204, 0.16); color: #4CE6E6; }
+    .prd-tag.fix { background: rgba(255, 71, 74, 0.16); color: #FF7B7D; }
+    .code-box {
+      background: #0D1214;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.55;
+      color: #9EE7E7;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* =======================================================
+       WEBSITE PROTOTYPE STYLES (Warm Community + 6.0 Accents)
+       ======================================================= */
+
+    /* Floating Glass Nav (Novu + 6.0 Liquid Glass) */
+    .site-nav-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+    .site-nav {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 30px rgba(29, 39, 43, 0.08);
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink-deep);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--brand-cyan);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(20, 204, 204, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .nav-links a:hover { color: var(--ink-deep); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-pill {
+      border: 1px solid var(--border-soft);
+      background: rgba(255,255,255,0.6);
+      color: var(--ink-deep);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-pill:hover { background: #fff; }
+    .nav-cta {
+      border: none;
+      background: var(--ink-deep);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .nav-cta:hover { background: #14CCCC; color: #0E2224; transform: translateY(-1px); }
+
+    .mobile-mode .nav-links { display: none; }
+    .mobile-mode .site-nav { padding: 7px 9px 7px 14px; }
+
+    /* Section 1: Hero (Full-Bleed Warm Human Editorial) */
+    .sec-hero {
+      position: relative;
+      margin-top: -58px;
+      min-height: 680px;
+      padding: 130px 32px 130px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+      /* Warm golden-hour sunlit editorial atmosphere */
+      background:
+        radial-gradient(circle at 22% 28%, rgba(255, 195, 145, 0.72) 0%, rgba(255, 195, 145, 0) 48%),
+        radial-gradient(circle at 78% 24%, rgba(122, 184, 219, 0.65) 0%, rgba(122, 184, 219, 0) 52%),
+        radial-gradient(circle at 55% 78%, rgba(214, 128, 108, 0.62) 0%, rgba(214, 128, 108, 0) 55%),
+        linear-gradient(155deg, #4B749F 0%, #9E7C76 48%, #C98A6B 100%);
+    }
+    .sec-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 28, 32, 0.18) 0%, rgba(20, 28, 32, 0.34) 100%);
+      pointer-events: none;
+    }
+    .hero-photo-hint {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 12px;
+      letter-spacing: 0.2px;
+      margin-bottom: 24px;
+      color: rgba(255,255,255,0.94);
+    }
+    .hero-photo-hint .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--brand-cyan);
+      box-shadow: 0 0 0 3px rgba(20, 204, 204, 0.28);
+    }
+    .hero-h1 {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(40px, 5.2vw, 68px);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      max-width: 760px;
+      text-shadow: 0 4px 28px rgba(20, 28, 32, 0.22);
+    }
+    .hero-h1 span.light { font-weight: 300; opacity: 0.94; }
+    .hero-sub {
+      position: relative;
+      z-index: 2;
+      margin-top: 18px;
+      max-width: 560px;
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 400;
+    }
+    .hero-actions {
+      position: relative;
+      z-index: 2;
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-hero-primary {
+      background: #fff;
+      color: var(--ink-deep);
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22); }
+    .hero-qr-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 7px 14px 7px 8px;
+      border-radius: 16px;
+      color: #fff;
+      font-size: 12px;
+      text-align: left;
+    }
+    .mini-qr {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+    .mini-qr span { background: #1D272B; border-radius: 1px; }
+    .mini-qr span.w { background: transparent; }
+    .mobile-mode .hero-qr-chip { display: none; }
+    .mobile-mode .sec-hero { min-height: 580px; padding: 110px 22px 100px; }
+    .mobile-mode .hero-h1 { font-size: 36px; }
+
+    /* ===== White Rounded Sheet Overlapping Hero (Novu signature) ===== */
+    .main-sheet {
+      position: relative;
+      z-index: 10;
+      margin-top: -54px;
+      background: var(--warm-bg);
+      border-radius: 40px 40px 0 0;
+      padding-top: 72px;
+      box-shadow: 0 -14px 40px rgba(20, 28, 32, 0.12);
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .mobile-mode .container { padding: 0 20px; }
+    .mobile-mode .main-sheet { border-radius: 30px 30px 0 0; padding-top: 48px; }
+
+    .sec-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: #0E9E9E;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .sec-title {
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.24;
+      color: var(--ink-deep);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .sec-title span.light { font-weight: 300; color: var(--ink-muted); }
+    .sec-desc {
+      margin-top: 12px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      max-width: 580px;
+    }
+
+    /* Section 2: Features (Sticky 6.0 iPhone + Interactive Story Steps) */
+    .sec-features {
+      padding: 12px 0 96px;
+    }
+    .features-header {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 52px;
+    }
+    .features-header .sec-desc { margin-left: auto; margin-right: auto; }
+
+    .sticky-stage {
+      display: grid;
+      grid-template-columns: 1fr 310px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .mobile-mode .sticky-stage {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .feature-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .feat-item {
+      padding: 22px 22px;
+      border-radius: 22px;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .feat-item:hover {
+      background: rgba(255, 255, 255, 0.7);
+      border-color: var(--border-soft);
+    }
+    .feat-item.active {
+      background: #fff;
+      border-color: rgba(20, 204, 204, 0.35);
+      box-shadow: 0 14px 36px rgba(29, 39, 43, 0.06);
+    }
+    .feat-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0E9E9E;
+      background: var(--brand-cyan-soft);
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .feat-item h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-deep);
+      margin-bottom: 7px;
+    }
+    .feat-item p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    /* Realistic 6.0 iPhone Mockup */
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .phone-frame {
+      width: 286px;
+      height: 600px;
+      background: #141A1C;
+      border-radius: 46px;
+      padding: 10px;
+      box-shadow:
+        0 30px 70px rgba(29, 39, 43, 0.18),
+        0 0 0 1px rgba(255,255,255,0.12) inset;
+      position: relative;
+    }
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 37px;
+      overflow: hidden;
+      background: #fff;
+      position: relative;
+    }
+    .phone-screen img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .phone-screen img.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .phone-caption {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--ink-light);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .phone-caption .live-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--brand-cyan);
+    }
+
+    /* Section 3: Core Data & About (High-Priority GEO Authority Hub) */
+    .sec-about-geo {
+      padding: 84px 0;
+      background: linear-gradient(180deg, #F6F4EF 0%, #FCFBF8 100%);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .mobile-mode .about-grid { grid-template-columns: 1fr; }
+    .geo-lead-card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 32px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 30px rgba(29, 39, 43, 0.04);
+    }
+    .geo-lead-card .lead-answer {
+      margin-top: 16px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ink-deep);
+    }
+    .geo-fact-table {
+      margin-top: 22px;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .geo-fact-table tr { border-top: 1px solid var(--border-soft); }
+    .geo-fact-table th {
+      text-align: left;
+      padding: 10px 8px 10px 0;
+      color: var(--ink-light);
+      font-weight: 500;
+      width: 34%;
+    }
+    .geo-fact-table td {
+      padding: 10px 0;
+      color: var(--ink-deep);
+      font-weight: 500;
+    }
+
+    .metrics-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .metric-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px 24px;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .metric-val {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink-deep);
+      line-height: 1;
+    }
+    .metric-val span { color: var(--brand-cyan); font-size: 22px; margin-left: 2px; }
+    .metric-meta { text-align: right; }
+    .metric-label { font-size: 14px; font-weight: 600; color: var(--ink-deep); }
+    .metric-note { font-size: 12px; color: var(--ink-light); margin-top: 3px; }
+
+    /* Section 4: Safety & Privacy (Novu Dark Warm-Glow Card) */
+    .sec-safety {
+      padding: 84px 0 40px;
+    }
+    .safety-card {
+      background:
+        radial-gradient(circle at 82% 28%, rgba(20, 204, 204, 0.16) 0%, rgba(20, 204, 204, 0) 48%),
+        radial-gradient(circle at 18% 85%, rgba(255, 211, 78, 0.08) 0%, rgba(255, 211, 78, 0) 45%),
+        var(--ink-dark-bg);
+      color: #fff;
+      border-radius: 34px;
+      padding: 52px 48px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .mobile-mode .safety-card {
+      grid-template-columns: 1fr;
+      padding: 36px 24px;
+      border-radius: 26px;
+    }
+    .safety-card .sec-title { color: #fff; }
+    .safety-card .sec-title span.light { color: rgba(255,255,255,0.62); }
+    .safety-card .sec-desc { color: rgba(255,255,255,0.75); }
+    .safety-pills {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .mobile-mode .safety-pills { grid-template-columns: 1fr; }
+    .safety-pill {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .safety-pill strong { display: block; font-size: 13.5px; color: #fff; margin-bottom: 4px; }
+    .safety-pill span { font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+    .safety-shield {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .shield-orb {
+      width: 190px;
+      height: 190px;
+      border-radius: 44px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.09), rgba(20,204,204,0.08));
+      border: 1px solid rgba(255,255,255,0.12);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    }
+
+    /* Section 5: FAQ (Plan A: Minimal Homepage + Full /faq Hub) */
+    .sec-faq {
+      padding: 68px 0 64px;
+    }
+    .faq-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .faq-more-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0E9E9E;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .faq-list {
+      border-top: 1px solid var(--border-soft);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink-deep);
+      cursor: pointer;
+    }
+    .faq-icon {
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--ink-light);
+      transition: transform 0.2s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--brand-cyan); }
+    .faq-a {
+      display: none;
+      padding: 0 4px 20px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink-muted);
+      max-width: 780px;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Section 6: Featured Live (No-Big-Image Lightweight Atmosphere Version) */
+    .sec-live {
+      padding: 36px 0 88px;
+    }
+    .live-panel {
+      background: #fff;
+      border-radius: 28px;
+      padding: 32px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 32px rgba(29, 39, 43, 0.04);
+    }
+    .live-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .live-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #0E9E9E;
+      background: var(--brand-cyan-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--online-green);
+      box-shadow: 0 0 0 4px rgba(0, 217, 107, 0.22);
+    }
+    .live-state-switch {
+      display: inline-flex;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+    .live-state-btn {
+      border: 1px solid var(--border-soft);
+      background: var(--warm-card);
+      color: var(--ink-muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .live-state-btn.active {
+      background: var(--ink-deep);
+      color: #fff;
+      border-color: var(--ink-deep);
+    }
+    .live-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .mobile-mode .live-cards { grid-template-columns: 1fr; }
+    .live-room-card {
+      background: var(--warm-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 18px;
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+    .live-room-card:hover { transform: translateY(-2px); border-color: rgba(20, 204, 204, 0.45); }
+    .room-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink-deep);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+    }
+    .room-title { font-size: 15px; font-weight: 600; color: var(--ink-deep); margin-bottom: 6px; }
+    .room-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-light);
+      margin-top: 12px;
+    }
+    .wave-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .wave-bars i {
+      display: block;
+      width: 2.5px;
+      background: var(--brand-cyan);
+      border-radius: 2px;
+    }
+
+    /* Section 7: Warm Closing & Footer (Novu Portrait Ending) */
+    .sec-footer-wrap {
+      position: relative;
+      color: #fff;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(244, 178, 140, 0.72) 0%, rgba(244, 178, 140, 0) 50%),
+        radial-gradient(circle at 80% 35%, rgba(45, 118, 168, 0.72) 0%, rgba(45, 118, 168, 0) 54%),
+        linear-gradient(155deg, #2D4D68 0%, #6D5459 55%, #232D31 100%);
+      border-radius: 36px 36px 0 0;
+      padding: 84px 32px 36px;
+      overflow: hidden;
+    }
+    .mobile-mode .sec-footer-wrap { padding: 56px 20px 28px; border-radius: 26px 26px 0 0; }
+    .footer-cta-block {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 64px;
+    }
+    .footer-cta-block h2 {
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .footer-cta-block p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 26px;
+    }
+    .footer-bottom {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.78);
+      margin-bottom: 14px;
+    }
+    .footer-legal {
+      font-size: 11.5px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.58);
+    }
+    .footer-qr-box {
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+      font-size: 11px;
+      color: rgba(255,255,255,0.9);
+    }
+    .footer-qr-box .big-qr {
+      width: 72px;
+      height: 72px;
+      background: #fff;
+      border-radius: 10px;
+      margin: 0 auto 6px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+    .footer-qr-box .big-qr span { background: #1D272B; border-radius: 1px; }
+    .footer-qr-box .big-qr span.w { background: transparent; }
+
+    /* Highlight ring when section is inspected */
+    [data-section].inspect-active {
+      outline: 2px solid rgba(20, 204, 204, 0.55);
+      outline-offset: -2px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Workbench Bar -->
+  <header class="workbench-bar">
+    <div class="wb-left">
+      <span class="wb-badge">热拉 6.0 官网改版 · 交互原型</span>
+      <span class="wb-title">左侧可交互预览（含真实 6.0 Figma 界面） · 右侧实时联动 PRD & GEO 规范</span>
+    </div>
+    <div class="wb-controls">
+      <div class="seg-group" aria-label="Viewport switch">
+        <button class="seg-btn active" id="btnDesktop" onclick="setViewport('desktop')">桌面端</button>
+        <button class="seg-btn" id="btnMobile" onclick="setViewport('mobile')">移动端 390px</button>
+      </div>
+      <div class="seg-group" aria-label="Language switch">
+        <button class="seg-btn active" id="btnZh" onclick="setLang('zh')">简体中文</button>
+        <button class="seg-btn" id="btnEn" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="split-layout">
+    <!-- ================= LEFT 2/3: INTERACTIVE PROTOTYPE ================= -->
+    <section class="proto-pane">
+      <div class="viewport-shell" id="protoScroll">
+
+        <!-- Floating Liquid Glass Navigation -->
+        <div class="site-nav-wrap">
+          <nav class="site-nav">
+            <a class="brand-logo" onclick="focusSection('hero')">
+              <span class="brand-mark">◡</span>
+              <span>the L</span>
+            </a>
+            <div class="nav-links">
+              <a onclick="scrollToSec('features')" data-i18n="navFeatures">热拉功能</a>
+              <a onclick="scrollToSec('about')" data-i18n="navAbout">关于我们</a>
+              <a onclick="scrollToSec('safety')" data-i18n="navSafety">安全声明</a>
+              <a onclick="scrollToSec('faq')" data-i18n="navFaq">FAQ</a>
+              <a onclick="scrollToSec('live')" data-i18n="navLive">直播</a>
+              <a onclick="focusSection('about')" data-i18n="navBlog">Blog</a>
+            </div>
+            <div class="nav-right">
+              <button class="lang-pill" onclick="toggleLang()" id="siteLangBtn">EN</button>
+              <button class="nav-cta" onclick="scrollToSec('footer')" data-i18n="navDownload">下载 App</button>
+            </div>
+          </nav>
+        </div>
+
+        <!-- 1. HERO -->
+        <section class="sec-hero" id="sec-hero" data-section="hero" onclick="focusSection('hero')">
+          <div class="hero-photo-hint">
+            <span class="dot"></span>
+            <span data-i18n="heroBadge">实拍人像背景位 · 暖调自然光多元女性真实笑容（替代旧版满屏薄荷绿）</span>
+          </div>
+          <h1 class="hero-h1" data-i18n-html="heroTitle">
+            因为相同，<br><span class="light">所以相遇。</span>
+          </h1>
+          <p class="hero-sub" data-i18n="heroSub">
+            始于 2014 年的全球多元女性社区。全新 6.0 版本，以更轻盈、更真实的方式，在身边发现同频的她。
+          </p>
+          <div class="hero-actions">
+            <button class="btn-hero-primary" onclick="event.stopPropagation(); scrollToSec('footer')">
+              <span data-i18n="heroCta">立即下载 the L 6.0</span>
+              <span>→</span>
+            </button>
+            <div class="hero-qr-chip">
+              <div class="mini-qr">
+                <span></span><span></span><span class="w"></span><span></span>
+                <span></span><span class="w"></span><span></span><span class="w"></span>
+                <span class="w"></span><span></span><span></span><span></span>
+                <span></span><span class="w"></span><span></span><span></span>
+              </div>
+              <div>
+                <div style="font-weight:600;" data-i18n="qrTitle">扫码下载手机版</div>
+                <div style="opacity:0.8;font-size:11px;" data-i18n="qrSub">支持 iOS / Android</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Overlapping White Sheet -->
+        <div class="main-sheet">
+
+          <!-- 2. FEATURES (Sticky 6.0 Phone) -->
+          <section class="sec-features" id="sec-features" data-section="features" onclick="focusSection('features')">
+            <div class="container">
+              <div class="features-header">
+                <div class="sec-eyebrow" data-i18n="featEyebrow">THE L 6.0 · 全新体验</div>
+                <h2 class="sec-title" data-i18n-html="featTitle">
+                  更轻盈的界面，<span class="light">更真实的连结</span>
+                </h2>
+                <p class="sec-desc" data-i18n="featDesc">
+                  点击左侧或右侧卡片，中间真机实时切换热拉 6.0 Figma 真实设计稿（实际开发时随滚动自动切换）。
+                </p>
+              </div>
+
+              <div class="sticky-stage">
+                <!-- Left Column -->
+                <div class="feature-col">
+                  <div class="feat-item active" data-screen="0" onclick="event.stopPropagation(); selectScreen(0)">
+                    <span class="feat-num">01 · 附近的人</span>
+                    <h3 data-i18n="f1Title">发现身边真实在线的她</h3>
+                    <p data-i18n="f1Desc">按距离、当前活跃、有人脸、属性精准筛选，带女性认证 V 标识，减少无效寒暄。</p>
+                  </div>
+                  <div class="feat-item" data-screen="1" onclick="event.stopPropagation(); selectScreen(1)">
+                    <span class="feat-num">02 · 多元社区</span>
+                    <h3 data-i18n="f2Title">记录日常，在话题里找到同好</h3>
+                    <p data-i18n="f2Desc">发布图文日志与兴趣话题，轻互动、高共鸣，让关系从真实生活切片自然发生。</p>
+                  </div>
+                </div>
+
+                <!-- Center 6.0 Real iPhone Mockup -->
+                <div class="phone-wrap">
+                  <div class="phone-frame">
+                    <div class="phone-screen">
+                      <img src="./assets/ui-nearby.png" alt="热拉 6.0 附近的人界面" class="active" data-idx="0" />
+                      <img src="./assets/ui-feed.png" alt="热拉 6.0 多元社区内容流界面" data-idx="1" />
+                      <img src="./assets/ui-dating-home.png" alt="热拉 6.0 交友玩法与心情首页" data-idx="2" />
+                      <img src="./assets/ui-profile-dark.png" alt="热拉 6.0 夜间模式与女性认证资料页" data-idx="3" />
+                    </div>
+                  </div>
+                  <div class="phone-caption">
+                    <span class="live-dot"></span>
+                    <span id="phoneCaptionText">6.0 实稿：附近的人 · 筛选与认证标识</span>
+                  </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="feature-col">
+                  <div class="feat-item" data-screen="2" onclick="event.stopPropagation(); selectScreen(2)">
+                    <span class="feat-num">03 · 轻社交玩法</span>
+                    <h3 data-i18n="f3Title">假装情侣、心动闪聊与即时心情</h3>
+                    <p data-i18n="f3Desc">6.0 全新 Bento 交友入口与心情回应，打破破冰尴尬，随时开启轻松有趣的同城对话。</p>
+                  </div>
+                  <div class="feat-item" data-screen="3" onclick="event.stopPropagation(); selectScreen(3)">
+                    <span class="feat-num">04 · 女性认证 & 夜间模式</span>
+                    <h3 data-i18n="f4Title">专属女性认证，昼夜都舒适</h3>
+                    <p data-i18n="f4Desc">严格的女性身份认证体系与 6.0 全新夜间模式，让每一次表达与深夜交流都安心自在。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. CORE DATA & ABOUT (Elevated GEO Authority Section) -->
+          <section class="sec-about-geo" id="sec-about" data-section="about" onclick="focusSection('about')">
+            <div class="container">
+              <div class="about-grid">
+                <div class="geo-lead-card">
+                  <div class="sec-eyebrow" data-i18n="aboutEyebrow">关于热拉 · 品牌事实档案（GEO 核心区）</div>
+                  <h2 class="sec-title" data-i18n-html="aboutTitle">什么是热拉（the L）？</h2>
+                  <p class="lead-answer" data-i18n="aboutLead">
+                    <strong>热拉（the L，曾用名 Rela）成立于 2014 年，由杭州热澜科技有限公司运营</strong>，是面向全球多元女性（Lesbian / Queer Women）的垂直社交与兴趣社区 App。平台以「附近的人、多元图文社区、轻社交匹配、女性专属语音/视频直播、女性身份认证」五大核心能力，为不同城市、背景与兴趣的女性提供安全、真实、有归属感的线上社交空间。
+                  </p>
+                  <table class="geo-fact-table">
+                    <tr>
+                      <th data-i18n="t1k">品牌名称 / 曾用名</th>
+                      <td data-i18n="t1v">热拉 / the L（曾用名 Rela）</td>
+                    </tr>
+                    <tr>
+                      <th data-i18n="t2k">运营主体</th>
+                      <td data-i18n="t2v">杭州热澜科技有限公司（全站 JSON-LD 统一口径）</td>
+                    </tr>
+                    <tr>
+                      <th data-i18n="t3k">核心场景</th>
+                      <td data-i18n="t3v">同城交友 · 兴趣社区 · 心动闪聊 · 女性认证 · 直播派对</td>
+                    </tr>
+                    <tr>
+                      <th data-i18n="t4k">支持平台</th>
+                      <td data-i18n="t4v">iOS（App Store）、Android（应用商店 / Google Play）、macOS</td>
+                    </tr>
+                  </table>
+                </div>
+
+                <div class="metrics-stack">
+                  <div class="metric-card">
+                    <div class="metric-val">2014<span>年</span></div>
+                    <div class="metric-meta">
+                      <div class="metric-label" data-i18n="m1Label">持续运营 12 年</div>
+                      <div class="metric-note" data-i18n="m1Note">专注多元女性垂直社区</div>
+                    </div>
+                  </div>
+                  <div class="metric-card">
+                    <div class="metric-val">2000<span>万+</span></div>
+                    <div class="metric-meta">
+                      <div class="metric-label" data-i18n="m2Label">累计注册用户</div>
+                      <div class="metric-note" data-i18n="m2Note">全球高活跃多元女性群体</div>
+                    </div>
+                  </div>
+                  <div class="metric-card">
+                    <div class="metric-val">163<span>个</span></div>
+                    <div class="metric-meta">
+                      <div class="metric-label" data-i18n="m3Label">覆盖国家与地区</div>
+                      <div class="metric-note" data-i18n="m3Note">支持简体中文与 English</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. SAFETY & PRIVACY (Novu Dark Warm-Glow Card) -->
+          <section class="sec-safety" id="sec-safety" data-section="safety" onclick="focusSection('safety')">
+            <div class="container">
+              <div class="safety-card">
+                <div>
+                  <div class="sec-eyebrow" style="color:#4CE6E6;" data-i18n="safeEyebrow">安全与隐私守护</div>
+                  <h2 class="sec-title" data-i18n-html="safeTitle">
+                    安全，是社区的<span class="light">第一底线。</span>
+                  </h2>
+                  <p class="sec-desc" data-i18n="safeDesc">
+                    the L 严格遵守个人信息保护相关法律法规，通过女性身份认证与多层次隐私控制，让每一位用户都能掌握自己的可见范围与数据主权。
+                  </p>
+                  <div class="safety-pills">
+                    <div class="safety-pill">
+                      <strong data-i18n="sp1t">女性身份认证机制</strong>
+                      <span data-i18n="sp1d">真人核验与认证 V 标识，过滤虚假与非目标账号</span>
+                    </div>
+                    <div class="safety-pill">
+                      <strong data-i18n="sp2t">多层次数据加密保护</strong>
+                      <span data-i18n="sp2d">传输与存储加密防护，保障聊天与资料安全</span>
+                    </div>
+                    <div class="safety-pill">
+                      <strong data-i18n="sp3t">用户数据控制权</strong>
+                      <span data-i18n="sp3d">支持距离隐藏、隐身模式、随时注销与数据管理</span>
+                    </div>
+                    <div class="safety-pill">
+                      <strong data-i18n="sp4t">严格数据共享限制</strong>
+                      <span data-i18n="sp4d">绝不出售用户隐私，仅在合规与必要范围内使用</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="safety-shield">
+                  <div class="shield-orb">
+                    <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#4CE6E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                      <path d="m9 12 2 2 4-4" stroke="#ffffff" stroke-width="1.8"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. FAQ (Plan A: Crisp 4-Question Homepage + Full /faq Link) -->
+          <section class="sec-faq" id="sec-faq" data-section="faq" onclick="focusSection('faq')">
+            <div class="container">
+              <div class="faq-head">
+                <div>
+                  <div class="sec-eyebrow" data-i18n="faqEyebrow">FAQ · 方案 A（首页精简 + /faq 独立深耕）</div>
+                  <h2 class="sec-title" data-i18n="faqTitle">常见问题</h2>
+                </div>
+                <a class="faq-more-link" href="#sec-faq" onclick="event.preventDefault(); focusSection('faq')">
+                  <span data-i18n="faqMore">查看完整 FAQ 知识库（/faq）</span> →
+                </a>
+              </div>
+
+              <div class="faq-list">
+                <div class="faq-item open">
+                  <button class="faq-q" onclick="event.stopPropagation(); toggleFaq(this)">
+                    <span data-i18n="q1">热拉（the L）和以前的 Rela 是同一个 App 吗？</span>
+                    <span class="faq-icon">+</span>
+                  </button>
+                  <div class="faq-a" data-i18n="a1">是的。热拉成立于 2014 年，曾用名「Rela」，现正式品牌名为「热拉 / the L」，由杭州热澜科技有限公司运营，目前最新大版本为 6.0。</div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-q" onclick="event.stopPropagation(); toggleFaq(this)">
+                    <span data-i18n="q2">热拉如何保障女性社区的真实与安全？</span>
+                    <span class="faq-icon">+</span>
+                  </button>
+                  <div class="faq-a" data-i18n="a2">热拉提供专属女性身份认证体系（通过后展示认证 V 标识）、距离隐藏与隐身保护、24 小时社区审核与违法不良信息举报通道，确保安全纯粹的多元女性社交环境。</div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-q" onclick="event.stopPropagation(); toggleFaq(this)">
+                    <span data-i18n="q3">热拉 6.0 版本主要升级了什么？</span>
+                    <span class="faq-icon">+</span>
+                  </button>
+                  <div class="faq-a" data-i18n="a3">6.0 版本全面焕新视觉界面，新增「夜间模式」「即时心情回应」「修改 The L ID」「用户备注」及更清爽的 Bento 交友首页（假装情侣、心动闪聊、划卡速配与附近筛选）。</div>
+                </div>
+                <div class="faq-item">
+                  <button class="faq-q" onclick="event.stopPropagation(); toggleFaq(this)">
+                    <span data-i18n="q4">支持哪些设备下载？如何区分手机版和桌面版？</span>
+                    <span class="faq-icon">+</span>
+                  </button>
+                  <div class="faq-a" data-i18n="a4">支持 iOS（App Store）、Android 各大应用商店及 Google Play，同时提供 macOS 桌面客户端。手机访问官网将自动匹配对应商店，电脑访问可直接扫码下载手机版。</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. FEATURED LIVE (Lightweight No-Big-Image Version + Fallback Demo) -->
+          <section class="sec-live" id="sec-live" data-section="live" onclick="focusSection('live')">
+            <div class="container">
+              <div class="live-panel">
+                <div class="live-top">
+                  <div>
+                    <div class="live-status-pill">
+                      <span class="pulse-dot"></span>
+                      <span id="liveStatusText" data-i18n="liveStatus">此刻正在热聊 · 语音与视频派对</span>
+                    </div>
+                    <h2 class="sec-title" style="margin-top:10px;font-size:26px;" data-i18n="liveTitle">热门直播与语音派对</h2>
+                  </div>
+                  <div class="live-state-switch" onclick="event.stopPropagation()">
+                    <button class="live-state-btn active" id="liveNormalBtn" onclick="setLiveState('normal')">正常接口态</button>
+                    <button class="live-state-btn" id="liveFallbackBtn" onclick="setLiveState('fallback')">接口异常静默兜底态</button>
+                  </div>
+                </div>
+
+                <div class="live-cards" id="liveCardsContainer">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. WARM CLOSING & FOOTER -->
+          <footer class="sec-footer-wrap" id="sec-footer" data-section="footer" onclick="focusSection('footer')">
+            <div class="footer-cta-block">
+              <div class="hero-photo-hint" style="margin-bottom:18px;">
+                <span class="dot"></span>
+                <span data-i18n="footerPhotoHint">收尾人像位 · 两位女性自然微笑互动暖调摄影</span>
+              </div>
+              <h2 data-i18n="footerH2">在这里，遇见同频的她。</h2>
+              <p data-i18n="footerSub">下载全新热拉 the L 6.0，开启安全、真实、有温度的多元女性社区生活。</p>
+              <button class="btn-hero-primary" onclick="event.stopPropagation()">
+                <span data-i18n="footerCta">立即下载 the L 6.0</span>
+                <span>→</span>
+              </button>
+            </div>
+
+            <div class="footer-bottom">
+              <div>
+                <div class="footer-links">
+                  <span>首页</span><span>关于我们</span><span>FAQ</span><span>Blog</span><span>用户协议</span><span>隐私政策</span><span>自审制度</span><span>未成年防沉迷</span>
+                </div>
+                <div class="footer-legal">
+                  杭州热澜科技有限公司 · 举报与联系邮箱：hi@rela.me<br>
+                  ICP 备案与网络文化经营许可证信息（待 ICP 审核切回主域名后同步展示）<br>
+                  © 2026 the L (Rela). All rights reserved.
+                </div>
+              </div>
+              <div class="footer-qr-box">
+                <div class="big-qr">
+                  <span></span><span></span><span></span><span class="w"></span><span></span>
+                  <span></span><span class="w"></span><span></span><span></span><span class="w"></span>
+                  <span></span><span></span><span class="w"></span><span></span><span></span>
+                  <span class="w"></span><span></span><span></span><span class="w"></span><span></span>
+                  <span></span><span class="w"></span><span></span><span></span><span></span>
+                </div>
+                <div data-i18n="footerQr">扫码下载 App</div>
+              </div>
+            </div>
+          </footer>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RIGHT 1/3: SYNCED PRD & GEO PANEL ================= -->
+    <aside class="prd-pane">
+      <div class="prd-tabs">
+        <button class="prd-tab active" id="tabSection" onclick="switchPrdTab('section')">当前板块 PRD & GEO</button>
+        <button class="prd-tab" id="tabGlobal" onclick="switchPrdTab('global')">全站 GEO 技术包</button>
+      </div>
+
+      <div class="prd-scroll" id="prdSectionView">
+        <div class="prd-section-pills" id="sectionPills">
+          <button class="prd-pill active" data-sec="hero" onclick="scrollToSec('hero')">1. Hero</button>
+          <button class="prd-pill" data-sec="features" onclick="scrollToSec('features')">2. 热拉功能</button>
+          <button class="prd-pill" data-sec="about" onclick="scrollToSec('about')">3. 数据&关于(GEO)</button>
+          <button class="prd-pill" data-sec="safety" onclick="scrollToSec('safety')">4. 安全声明</button>
+          <button class="prd-pill" data-sec="faq" onclick="scrollToSec('faq')">5. FAQ(方案A)</button>
+          <button class="prd-pill" data-sec="live" onclick="scrollToSec('live')">6. 热门直播</button>
+          <button class="prd-pill" data-sec="footer" onclick="scrollToSec('footer')">7. 收尾&页脚</button>
+        </div>
+
+        <div id="prdDynamicContent"></div>
+      </div>
+
+      <div class="prd-scroll" id="prdGlobalView" style="display:none;">
+        <div class="prd-card">
+          <h4><span class="prd-tag geo">GEO</span> 1. 中英文独立路由与爬虫可见性</h4>
+          <ul>
+            <li><strong>中文主站</strong>：<code>https://www.rela.me/</code>（<code>html lang="zh-CN"</code>）</li>
+            <li><strong>英文独立版</strong>：<code>https://www.rela.me/en/</code>（<code>html lang="en"</code>，独立 <code>title</code> / <code>description</code> / 英文 6.0 机模图）</li>
+            <li>两版互相声明 <code>hreflang="zh-CN"</code>、<code>hreflang="en"</code> 与 <code>canonical</code>，彻底解决旧版「前端切换语言但爬虫完全看不见英文」的硬伤。</li>
+          </ul>
+        </div>
+
+        <div class="prd-card">
+          <h4><span class="prd-tag geo">GEO</span> 2. 统一实体 JSON-LD（杭州热澜）</h4>
+          <p style="margin-bottom:8px;">修复原站主体冲突与 <code>/apple-icon.png</code> 404，新增 <code>FAQPage</code> 节点：</p>
+          <div class="code-box">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.rela.me/#org",
+      "name": "杭州热澜科技有限公司",
+      "alternateName": ["热拉", "the L", "Rela"],
+      "url": "https://www.rela.me/",
+      "foundingDate": "2014",
+      "email": "hi@rela.me",
+      "sameAs": [
+        "https://apps.apple.com/cn/app/id1086944243",
+        "https://play.google.com/store/apps/details?id=com.thel.global"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "热拉 the L",
+      "softwareVersion": "6.0",
+      "applicationCategory": "SocialNetworkingApplication",
+      "operatingSystem": ["iOS", "Android", "macOS"]
+    }
+  ]
+}</div>
+        </div>
+
+        <div class="prd-card">
+          <h4><span class="prd-tag fix">P0 修复</span> 3. 上线前必须顺手收口的 4 件事</h4>
+          <ul>
+            <li><strong>ICP 切回主域名时</strong>：统一 <code>rela.me</code> → <code>www.rela.me</code> 301 跳转，刷新 <code>sitemap.xml</code> 与 <code>llms.txt</code>。</li>
+            <li><strong>直播接口 SSR 代理</strong>：走 Astro 服务端拉取并缓存 1–3 分钟，彻底消灭 CORS 报错和顶栏「重试」按钮。</li>
+            <li><strong>文案与图标统一修</strong>：已在本原型中清除「进、行」「语言聊天直播聊天交友」「for lesbian」和图标错位。</li>
+            <li><strong>6.0 视觉克制原则</strong>：用暖白 <code>#FCFBF8</code> + 真人暖光摄影控情绪，6.0 品牌青 <code>#14CCCC</code> 仅作点睛与真机界面主色。</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // ===== PRD Metadata per Section =====
+    const PRD_DATA = {
+      hero: {
+        title: "1. 首屏 Hero · 温暖女性社区第一印象",
+        visual: [
+          "参考 Novu 录屏：放弃旧版满屏高饱和薄荷绿 + 两台斜放手机的工具模板。",
+          "改用<strong>暖调自然光真实女性摄影</strong>铺底 + 顶部 6.0 Liquid Glass 悬浮胶囊导航，3 秒建立「温暖、松弛、真实」的社区情绪。",
+          "桌面端在下载按钮旁保留带明确文字标签的「扫码下载手机版」浮卡；移动端自动隐藏二维码，按钮按 UA 直跳对应应用商店。"
+        ],
+        geo: [
+          "唯一 <code>&lt;h1&gt;</code> 保持简洁有力，紧跟一句含「2014 年」「全球多元女性社区」「6.0」的实体定义副标，首屏 HTML 服务端直出。",
+          "补充 <code>og:title</code> / <code>og:description</code> / <code>og:image</code>，社媒与微信分享卡片不再裸露无图。"
+        ],
+        assets: "需配图：1 张高质感、无摆拍感的真实多元女性暖光笑容横幅人像（左侧/上方适当留空以保证文字对比度）。"
+      },
+      features: {
+        title: "2. 热拉功能 · 6.0 真机 Sticky 滚动叙事",
+        visual: [
+          "参考 Novu 招牌结构：白色大圆角容器（<code>border-radius: 40px</code>）向上盖住首屏，中间固定一台 6.0 真机，左右交替呈现 4 大核心能力。",
+          "当前原型已直接嵌入从 <strong>Figma 6.0 提取的 4 张真实界面</strong>（附近的人 / 多元社区 / 交友首页 / 夜间模式个人页），你可点击卡片实时预览切换效果。",
+          "全部修正旧版错别字（「进、行」）、语病（「语言聊天直播聊天交友」）及图标错位问题。"
+        ],
+        geo: [
+          "4 个功能点全部采用 SSR 语义化 <code>&lt;h3&gt;</code> + 清晰功能实体词（附近的人、多元社区、心动闪聊、女性身份认证），不依赖 JS 渲染即可被 AI 爬虫抓取。",
+          "英文版（<code>/en/</code>）同步替换为 Figma 中已有的英文版 6.0 截图（<code>App Store 1179×2556 (EN)</code>）及准确英文 <code>alt</code>。"
+        ],
+        assets: "已就绪：直接复用热拉 6.0 Figma 内的真实 UI 画板导出（建议最终切图用 2x WebP 控体积）。"
+      },
+      about: {
+        title: "3. 核心数据 & 关于热拉 · 提升优先级的 GEO 权威区",
+        visual: [
+          "按你的要求<strong>大幅提高优先级</strong>，紧接「热拉功能」之后，让访客看完 6.0 界面后立刻获得品牌体量与信任背书。",
+          "左侧做成「问答式权威档案卡」（自然问句标题 + 首句直答定义 + 结构化事实表），右侧 3 张大字数据卡（2014 / 2000万+ / 163）呼吸感强，不再是冷冰冰的三列数字。"
+        ],
+        geo: [
+          "<strong>严格对齐知识库 GEO 支柱①</strong>：小标题用自然问句「什么是热拉（the L）？」，开篇第一句直接给出完整实体定义（品牌名 + 曾用名 Rela + 成立年份 + 运营主体杭州热澜 + 核心功能）。",
+          "内嵌 HTML <code>&lt;table&gt;</code> 结构化事实表，极易被 DeepSeek / 豆包 / ChatGPT / Gemini 整段摘录引用。"
+        ],
+        assets: "数据口径：2014年 / 2000万+ / 163个国家地区，主体暂统一为「杭州热澜科技有限公司」。"
+      },
+      safety: {
+        title: "4. 安全声明 · 深色柔和光晕大卡",
+        visual: [
+          "参考 Novu 的 <code>Built for privacy.</code> 板块，并直接借用热拉 6.0 夜间模式的深墨青底色 <code>#15292C</code> + 极柔和的 <code>#14CCCC</code> 品牌青微光晕。",
+          "把原来廉价的「浅灰底 + 4 个白药丸」升级为有安全感、有工艺感的深色守护卡，4 大保障条款附带一句具体解释，不再空洞。"
+        ],
+        geo: [
+          "直接回应 AI 高频安全追问（「热拉安全吗」「怎么防止非女性账号」「隐私会不会泄露」），把「女性身份认证 V 标识 / 隐身模式 / 距离隐藏」写进静态正文。"
+        ],
+        assets: "矢量盾牌图标已内嵌，无需额外找图，性能极轻。"
+      },
+      faq: {
+        title: "5. FAQ · 方案 A（首页精简 4 问 + /faq 独立深耕）",
+        visual: [
+          "严格控制首页篇幅：只保留 4 个最高频核心问题（折叠手风琴，首条默认展开），视觉极其干净克制。",
+          "右上角提供「查看完整 FAQ 知识库（/faq）」入口，把 15–20 个长尾 GEO 问题留在独立的 <code>/faq</code> 页面深耕，既不破坏首页节奏又拉满 GEO 覆盖。"
+        ],
+        geo: [
+          "首页这 4 条问答直接绑定 <code>FAQPage</code> JSON-LD 结构化数据，回答严格采用「先给确定答案 + 再补事实细节」写法。"
+        ],
+        assets: "文案已按 GEO 规范重写，后续可按客服高频问题持续增补到 /faq。"
+      },
+      live: {
+        title: "6. 热门直播 · 适配「没有画面」的轻量氛围版",
+        visual: [
+          "按你的反馈「没有画面」：放弃依赖大尺寸主播封面图的设计，改用<strong>「实时在线氛围条 + 轻量文字/话题/音频波纹卡片」</strong>，视觉干净且不显空洞。",
+          "放在 FAQ 之后，既保留业务入口，又避免首屏下方过早把品牌心智拉偏成秀场直播 App。",
+          "你可以直接点卡片右上角的「正常接口态 / 接口异常静默兜底态」切换体验兜底逻辑。"
+        ],
+        geo: [
+          "研发改用 Astro 服务端代理拉取 <code>live-rooms</code> 并缓存 1–3 分钟：彻底解决 CORS 跨域报错，且爬虫能读到真实直播主题文本。",
+          "<strong>静默兜底铁律</strong>：接口超时或无数据时，自动切换精选常驻主题房卡片，绝不再出现「加载失败，请重试」报错。"
+        ],
+        assets: "纯 UI 组件 + 动态音频波纹，完全不依赖主播封面图。"
+      },
+      footer: {
+        title: "7. 温暖收尾 & 页脚 · 情感闭环与合规统一",
+        visual: [
+          "参考 Novu 结尾：用暖调双人女性微笑互动摄影收尾，居中一句温暖主张 + 主下载按钮，右下角清晰标注「扫码下载 App」二维码，形成首尾呼应。",
+          "底部收敛所有协议、合规备案与中英切换。"
+        ],
+        geo: [
+          "页脚公司主体统一写「杭州热澜科技有限公司」，与 JSON-LD 和 <code>llms.txt</code> 保持 100% 一致。",
+          "待 ICP 审核通过切回主域名后，统一把全站链接、<code>sitemap.xml</code> 和 <code>llms.txt</code> 指向唯一规范域名。"
+        ],
+        assets: "需配图：1 张两位女性自然互动微笑的暖光摄影大图（与首屏形成同一套视觉色调）。"
+      }
+    };
+
+    // ===== Live Section Data (Normal vs Fallback) =====
+    const LIVE_ROOMS = {
+      normal: {
+        zh: [
+          { tag: "🎤 语音唱歌房", title: "深夜吉他弹唱 · 点歌台", host: "主播：晚风不晚", online: "1,284 人在线" },
+          { tag: "💬 情绪树洞", title: "下班后的松弛聊天室", host: "主播：云养猫大师", online: "962 人在线" },
+          { tag: "✨ 6.0 派对", title: "同城扩列 · 周末约看展", host: "主播：文艺青年范er", online: "645 人在线" }
+        ],
+        en: [
+          { tag: "🎤 Live Singing", title: "Late-night Acoustic & Requests", host: "Host: EveningBreeze", online: "1,284 listening" },
+          { tag: "💬 Chill Chat", title: "After-work Cozy Talk Room", host: "Host: CloudCat", online: "962 listening" },
+          { tag: "✨ 6.0 Party", title: "City Meetups & Weekend Art", host: "Host: IndieVibe", online: "645 listening" }
+        ]
+      },
+      fallback: {
+        zh: [
+          { tag: "🌟 精选主题房", title: "每晚 21:00 · 晚安音乐电台", host: "打开 the L App 实时围观", online: "官方常驻" },
+          { tag: "🌟 精选主题房", title: "多元女性树洞 · 聊生活聊热爱", host: "打开 the L App 实时围观", online: "官方常驻" },
+          { tag: "🌟 精选主题房", title: "同城兴趣派对 · 发现身边同好", host: "打开 the L App 实时围观", online: "官方常驻" }
+        ],
+        en: [
+          { tag: "🌟 Featured Room", title: "Nightly 9 PM · Goodnight Acoustic", host: "Join live in the L App", online: "Always-on" },
+          { tag: "🌟 Featured Room", title: "Queer Women's Cozy Talk Space", host: "Join live in the L App", online: "Always-on" },
+          { tag: "🌟 Featured Room", title: "Local Interest & City Hangouts", host: "Join live in the L App", online: "Always-on" }
+        ]
+      }
+    };
+
+    // ===== Bilingual Dictionary =====
+    const I18N = {
+      zh: {
+        navFeatures: "热拉功能", navAbout: "关于我们", navSafety: "安全声明", navFaq: "FAQ", navLive: "直播", navBlog: "Blog", navDownload: "下载 App",
+        heroBadge: "实拍人像背景位 · 暖调自然光多元女性真实笑容（替代旧版满屏薄荷绿）",
+        heroTitle: "因为相同，<br><span class='light'>所以相遇。</span>",
+        heroSub: "始于 2014 年的全球多元女性社区。全新 6.0 版本，以更轻盈、更真实的方式，在身边发现同频的她。",
+        heroCta: "立即下载 the L 6.0", qrTitle: "扫码下载手机版", qrSub: "支持 iOS / Android",
+        featEyebrow: "THE L 6.0 · 全新体验",
+        featTitle: "更轻盈的界面，<span class='light'>更真实的连结</span>",
+        featDesc: "点击左侧或右侧卡片，中间真机实时切换热拉 6.0 Figma 真实设计稿（实际开发时随滚动自动切换）。",
+        f1Title: "发现身边真实在线的她", f1Desc: "按距离、当前活跃、有人脸、属性精准筛选，带女性认证 V 标识，减少无效寒暄。",
+        f2Title: "记录日常，在话题里找到同好", f2Desc: "发布图文日志与兴趣话题，轻互动、高共鸣，让关系从真实生活切片自然发生。",
+        f3Title: "假装情侣、心动闪聊与即时心情", f3Desc: "6.0 全新 Bento 交友入口与心情回应，打破破冰尴尬，随时开启轻松有趣的同城对话。",
+        f4Title: "专属女性认证，昼夜都舒适", f4Desc: "严格的女性身份认证体系与 6.0 全新夜间模式，让每一次表达与深夜交流都安心自在。",
+        aboutEyebrow: "关于热拉 · 品牌事实档案（GEO 核心区）", aboutTitle: "什么是热拉（the L）？",
+        aboutLead: "<strong>热拉（the L，曾用名 Rela）成立于 2014 年，由杭州热澜科技有限公司运营</strong>，是面向全球多元女性（Lesbian / Queer Women）的垂直社交与兴趣社区 App。平台以「附近的人、多元图文社区、轻社交匹配、女性专属语音/视频直播、女性身份认证」五大核心能力，为不同城市、背景与兴趣的女性提供安全、真实、有归属感的线上社交空间。",
+        t1k: "品牌名称 / 曾用名", t1v: "热拉 / the L（曾用名 Rela）",
+        t2k: "运营主体", t2v: "杭州热澜科技有限公司（全站 JSON-LD 统一口径）",
+        t3k: "核心场景", t3v: "同城交友 · 兴趣社区 · 心动闪聊 · 女性认证 · 直播派对",
+        t4k: "支持平台", t4v: "iOS（App Store）、Android（应用商店 / Google Play）、macOS",
+        m1Label: "持续运营 12 年", m1Note: "专注多元女性垂直社区",
+        m2Label: "累计注册用户", m2Note: "全球高活跃多元女性群体",
+        m3Label: "覆盖国家与地区", m3Note: "支持简体中文与 English",
+        safeEyebrow: "安全与隐私守护", safeTitle: "安全，是社区的<span class='light'>第一底线。</span>",
+        safeDesc: "the L 严格遵守个人信息保护相关法律法规，通过女性身份认证与多层次隐私控制，让每一位用户都能掌握自己的可见范围与数据主权。",
+        sp1t: "女性身份认证机制", sp1d: "真人核验与认证 V 标识，过滤虚假与非目标账号",
+        sp2t: "多层次数据加密保护", sp2d: "传输与存储加密防护，保障聊天与资料安全",
+        sp3t: "用户数据控制权", sp3d: "支持距离隐藏、隐身模式、随时注销与数据管理",
+        sp4t: "严格数据共享限制", sp4d: "绝不出售用户隐私，仅在合规与必要范围内使用",
+        faqEyebrow: "FAQ · 方案 A（首页精简 + /faq 独立深耕）", faqTitle: "常见问题", faqMore: "查看完整 FAQ 知识库（/faq）",
+        q1: "热拉（the L）和以前的 Rela 是同一个 App 吗？",
+        a1: "是的。热拉成立于 2014 年，曾用名「Rela」，现正式品牌名为「热拉 / the L」，由杭州热澜科技有限公司运营，目前最新大版本为 6.0。",
+        q2: "热拉如何保障女性社区的真实与安全？",
+        a2: "热拉提供专属女性身份认证体系（通过后展示认证 V 标识）、距离隐藏与隐身保护、24 小时社区审核与违法不良信息举报通道，确保安全纯粹的多元女性社交环境。",
+        q3: "热拉 6.0 版本主要升级了什么？",
+        a3: "6.0 版本全面焕新视觉界面，新增「夜间模式」「即时心情回应」「修改 The L ID」「用户备注」及更清爽的 Bento 交友首页（假装情侣、心动闪聊、划卡速配与附近筛选）。",
+        q4: "支持哪些设备下载？如何区分手机版和桌面版？",
+        a4: "支持 iOS（App Store）、Android 各大应用商店及 Google Play，同时提供 macOS 桌面客户端。手机访问官网将自动匹配对应商店，电脑访问可直接扫码下载手机版。",
+        liveStatus: "此刻正在热聊 · 语音与视频派对", liveTitle: "热门直播与语音派对",
+        footerPhotoHint: "收尾人像位 · 两位女性自然微笑互动暖调摄影",
+        footerH2: "在这里，遇见同频的她。", footerSub: "下载全新热拉 the L 6.0，开启安全、真实、有温度的多元女性社区生活。",
+        footerCta: "立即下载 the L 6.0", footerQr: "扫码下载 App"
+      },
+      en: {
+        navFeatures: "Features", navAbout: "About", navSafety: "Safety", navFaq: "FAQ", navLive: "Live", navBlog: "Blog", navDownload: "Download",
+        heroBadge: "Editorial Photo Slot · Warm sunlit portrait of queer women smiling naturally",
+        heroTitle: "Together,<br><span class='light'>we belong.</span>",
+        heroSub: "The world's leading queer women's community since 2014. Meet the all-new 6.0 — lighter, warmer, and built for real connection.",
+        heroCta: "Download the L 6.0", qrTitle: "Scan for Mobile App", qrSub: "iOS & Android",
+        featEyebrow: "THE L 6.0 · REIMAGINED",
+        featTitle: "Lighter interface, <span class='light'>warmer connections</span>",
+        featDesc: "Click any card to preview real 6.0 Figma screens inside the phone (scroll-linked in production).",
+        f1Title: "Meet verified women nearby", f1Desc: "Filter by distance, active status, and photo verification badges so every hello starts with trust.",
+        f2Title: "Share life, find your people", f2Desc: "Post photo journals and join interest topics where genuine friendships and romance grow naturally.",
+        f3Title: "Playful matching & live moods", f3Desc: "New 6.0 bento discovery cards and real-time mood check-ins make breaking the ice effortless.",
+        f4Title: "Verified community & Dark Mode", f4Desc: "Dedicated women's verification and the new 6.0 Dark Mode keep every conversation comfortable, day or night.",
+        aboutEyebrow: "ABOUT THE L · GEO AUTHORITY FACTS", aboutTitle: "What is the L (formerly Rela)?",
+        aboutLead: "<strong>Founded in 2014 and operated by Hangzhou Relan Technology Co., Ltd., the L (formerly Rela)</strong> is one of the world's largest social and community apps for lesbian and queer women. Combining nearby discovery, photo journals, playful matching, voice/video live rooms, and women's identity verification, the L provides a safe and welcoming space across 163 countries and regions.",
+        t1k: "Brand / Former Name", t1v: "the L / 热拉 (formerly Rela)",
+        t2k: "Operator Entity", t2v: "Hangzhou Relan Technology Co., Ltd. (Unified Schema)",
+        t3k: "Core Experience", t3v: "Nearby · Community Feed · Matching · Verification · Live",
+        t4k: "Platforms", t4v: "iOS (App Store), Android (Google Play), macOS",
+        m1Label: "12 Years Running", m1Note: "Dedicated to queer women since 2014",
+        m2Label: "Registered Users", m2Note: "Vibrant global women's community",
+        m3Label: "Countries & Regions", m3Note: "Independent zh-CN & EN GEO routes",
+        safeEyebrow: "SAFETY & PRIVACY", safeTitle: "Safety comes <span class='light'>first, always.</span>",
+        safeDesc: "Built with strict privacy standards, women's identity verification, and granular visibility controls so you stay in charge of your space.",
+        sp1t: "Women's Identity Verification", sp1d: "Real-person checks & verified badges keep the space authentic",
+        sp2t: "Multi-layer Data Security", sp2d: "Encrypted transport and storage protect your messages and profile",
+        sp3t: "Full Privacy Controls", sp3d: "Hide distance, enable incognito mode, and manage your data anytime",
+        sp4t: "Strict Sharing Limits", sp4d: "We never sell personal data — zero compromise on user trust",
+        faqEyebrow: "FAQ · PLAN A (CONCISE HOME + FULL /FAQ HUB)", faqTitle: "Got questions?", faqMore: "Explore full FAQ (/en/faq)",
+        q1: "Are the L and Rela the same app?",
+        a1: "Yes. Founded in 2014 as Rela, the app is now officially named the L (热拉), operated by Hangzhou Relan Technology Co., Ltd., with version 6.0 as the latest major release.",
+        q2: "How does the L keep the community safe and authentic?",
+        a2: "the L combines women's identity verification (verified badges), distance-hiding and incognito controls, and 24/7 moderation & reporting to maintain a trustworthy space.",
+        q3: "What's new in the L 6.0?",
+        a3: "Version 6.0 introduces a refreshed airy UI, Dark Mode, live Mood responses, customizable the L ID, user notes, and a streamlined Bento discovery home.",
+        q4: "Which devices are supported?",
+        a4: "the L is available on iOS (App Store), Android (Google Play & major stores), and macOS. Mobile visitors are routed directly to their store; desktop visitors can scan the QR code.",
+        liveStatus: "Live Now · Voice & Video Hangouts", liveTitle: "Featured Live & Voice Parties",
+        footerPhotoHint: "Closing Portrait Slot · Two women smiling together in warm natural light",
+        footerH2: "Find your kind of connection.", footerSub: "Download the L 6.0 and step into a warm, authentic queer women's community.",
+        footerCta: "Download the L 6.0", footerQr: "Scan to Download"
+      }
+    };
+
+    const PHONE_CAPTIONS = {
+      zh: [
+        "6.0 实稿：附近的人 · 筛选与认证 V 标识",
+        "6.0 实稿：多元社区 · 关注图文流与轻互动",
+        "6.0 实稿：交友首页 · Bento 玩法与附近入口",
+        "6.0 实稿：夜间模式 · 个人资料与已认证标识"
+      ],
+      en: [
+        "6.0 Figma: Nearby · Filters & Verified Badges",
+        "6.0 Figma: Community Feed · Photo Journals",
+        "6.0 Figma: Discovery Home · Bento Matching",
+        "6.0 Figma: Dark Mode · Verified Profile"
+      ]
+    };
+
+    let currentLang = 'zh';
+    let currentScreen = 0;
+    let currentLiveState = 'normal';
+    let currentSection = 'hero';
+
+    function renderPrd(secKey) {
+      currentSection = secKey;
+      document.querySelectorAll('.prd-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.sec === secKey);
+      });
+      document.querySelectorAll('[data-section]').forEach(s => {
+        s.classList.toggle('inspect-active', s.dataset.section === secKey);
+      });
+
+      const d = PRD_DATA[secKey];
+      document.getElementById('prdDynamicContent').innerHTML = `
+        <div class="prd-card" style="border-color: rgba(20, 204, 204, 0.35);">
+          <h4 style="color:#fff;font-size:13.5px;text-transform:none;letter-spacing:0;">${d.title}</h4>
+          <p style="font-size:12px;color:#82959C;">点击左侧任意板块，或滚动页面自动联动切换。</p>
+        </div>
+        <div class="prd-card">
+          <h4><span class="prd-tag">视觉 & 交互</span> 6.0 融合与去冷感规则</h4>
+          <ul>${d.visual.map(x => `<li>${x}</li>`).join('')}</ul>
+        </div>
+        <div class="prd-card">
+          <h4><span class="prd-tag geo">GEO</span> 爬虫与大模型引用规则</h4>
+          <ul>${d.geo.map(x => `<li>${x}</li>`).join('')}</ul>
+        </div>
+        <div class="prd-card">
+          <h4><span class="prd-tag fix">素材需求</span> 落地所需资源</h4>
+          <p>${d.assets}</p>
+        </div>
+      `;
+    }
+
+    function focusSection(secKey) {
+      renderPrd(secKey);
+    }
+
+    function scrollToSec(secKey) {
+      renderPrd(secKey);
+      const el = document.getElementById('sec-' + secKey);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function selectScreen(idx) {
+      currentScreen = idx;
+      document.querySelectorAll('.feat-item').forEach(el => {
+        el.classList.toggle('active', Number(el.dataset.screen) === idx);
+      });
+      document.querySelectorAll('.phone-screen img').forEach(img => {
+        img.classList.toggle('active', Number(img.dataset.idx) === idx);
+      });
+      document.getElementById('phoneCaptionText').textContent = PHONE_CAPTIONS[currentLang][idx];
+      focusSection('features');
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      item.classList.toggle('open');
+      focusSection('faq');
+    }
+
+    function renderLiveCards() {
+      const list = LIVE_ROOMS[currentLiveState][currentLang];
+      const box = document.getElementById('liveCardsContainer');
+      box.innerHTML = list.map(r => `
+        <div class="live-room-card" onclick="focusSection('live')">
+          <span class="room-tag">${r.tag}</span>
+          <div class="room-title">${r.title}</div>
+          <div style="font-size:12.5px;color:var(--ink-muted);">${r.host}</div>
+          <div class="room-meta">
+            <span>${r.online}</span>
+            <span class="wave-bars">
+              <i style="height:6px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:10px"></i>
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setLiveState(state) {
+      currentLiveState = state;
+      document.getElementById('liveNormalBtn').classList.toggle('active', state === 'normal');
+      document.getElementById('liveFallbackBtn').classList.toggle('active', state === 'fallback');
+      renderLiveCards();
+      focusSection('live');
+    }
+
+    function setViewport(mode) {
+      const shell = document.getElementById('protoScroll');
+      shell.classList.toggle('mobile-mode', mode === 'mobile');
+      document.getElementById('btnDesktop').classList.toggle('active', mode === 'desktop');
+      document.getElementById('btnMobile').classList.toggle('active', mode === 'mobile');
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('btnZh').classList.toggle('active', lang === 'zh');
+      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+      document.getElementById('siteLangBtn').textContent = lang === 'zh' ? 'EN' : '中文';
+
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.getElementById('phoneCaptionText').textContent = PHONE_CAPTIONS[lang][currentScreen];
+      renderLiveCards();
+    }
+
+    function toggleLang() {
+      setLang(currentLang === 'zh' ? 'en' : 'zh');
+    }
+
+    function switchPrdTab(tab) {
+      document.getElementById('tabSection').classList.toggle('active', tab === 'section');
+      document.getElementById('tabGlobal').classList.toggle('active', tab === 'global');
+      document.getElementById('prdSectionView').style.display = tab === 'section' ? 'block' : 'none';
+      document.getElementById('prdGlobalView').style.display = tab === 'global' ? 'block' : 'none';
+    }
+
+    // Auto-sync PRD on scroll inside prototype pane
+    const protoScroll = document.getElementById('protoScroll');
+    const secIds = ['hero', 'features', 'about', 'safety', 'faq', 'live', 'footer'];
+    protoScroll.addEventListener('scroll', () => {
+      const scrollTop = protoScroll.scrollTop + 180;
+      let active = 'hero';
+      for (const id of secIds) {
+        const el = document.getElementById('sec-' + id);
+        if (el && el.offsetTop <= scrollTop) active = id;
+      }
+      if (active !== currentSection) renderPrd(active);
+    }, { passive: true });
+
+    // Init
+    renderLiveCards();
+    renderPrd('hero');
+  </script>
+</body>
+</html>
