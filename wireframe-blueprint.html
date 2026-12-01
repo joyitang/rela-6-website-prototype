@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>热拉 the L 6.0 官网 · 整站结构框线图与色块节奏蓝图</title>
+  <style>
+    :root {
+      --ink: #161D20;
+      --ink-soft: #5A666B;
+      --ink-faint: #8F9BA0;
+      --cyan: #14CCCC;
+      --cyan-deep: #0C9696;
+      --cyan-tint: #E8F8F7;
+      --cream: #FFF9F0;
+      --line: rgba(22, 29, 32, 0.14);
+      --line-soft: rgba(22, 29, 32, 0.08);
+      --wire-fill: rgba(22, 29, 32, 0.04);
+      --font-sans: "PingFang SC", "Noto Sans SC", "MiSans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: #F3F4F5;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 28px 80px;
+    }
+
+    /* Top Blueprint Header */
+    .bp-header {
+      max-width: 1280px;
+      margin: 0 auto 28px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .bp-header h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+    .bp-header p { margin-top: 5px; font-size: 13px; color: var(--ink-soft); }
+    .rhythm-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+    .swatch i {
+      width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.12); display: inline-block;
+    }
+
+    /* Main Blueprint Column */
+    .bp-stack {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Each Section Blueprint Row: Left 68% Wireframe Diagram + Right 32% Spec Card */
+    .bp-row {
+      display: grid;
+      grid-template-columns: 1.95fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    /* Left Wireframe Canvas */
+    .wire-card {
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+    .wire-bar {
+      padding: 10px 18px;
+      border-bottom: 1px dashed var(--line);
+      background: rgba(255,255,255,0.75);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+    .wire-bar .tag {
+      background: #161D20;
+      color: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .wire-canvas {
+      flex: 1;
+      padding: 28px 32px;
+      position: relative;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Surface Tints matching the proposed Bumble/HER warm chaptering */
+    .bg-photo-warm {
+      background:
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.06) 0 10px, transparent 10px 20px),
+        linear-gradient(135deg, #4B749F 0%, #A98276 55%, #C98B6B 100%);
+      color: #FFFFFF;
+    }
+    .bg-white { background: #FFFFFF; }
+    .bg-cream { background: var(--cream); }
+    .bg-mint { background: var(--cyan-tint); }
+    .bg-photo-dusk {
+      background:
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.05) 0 10px, transparent 10px 20px),
+        linear-gradient(155deg, #27435D 0%, #4C434E 55%, #1A2328 100%);
+      color: #FFFFFF;
+    }
+
+    /* Wireframe Primitive Blocks */
+    .w-box {
+      border: 1.5px dashed rgba(22, 29, 32, 0.28);
+      border-radius: 14px;
+      background: rgba(22, 29, 32, 0.03);
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+    .w-box.solid {
+      border-style: solid;
+      border-color: rgba(22, 29, 32, 0.16);
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+    .w-box.on-dark {
+      border-color: rgba(255,255,255,0.42);
+      background: rgba(255,255,255,0.12);
+      color: #FFFFFF;
+    }
+    .w-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .w-line {
+      height: 1px;
+      background: var(--line);
+      width: 100%;
+    }
+
+    /* Section-specific Wireframe Layouts */
+    /* 1. Hero */
+    .wf-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+    .wf-hero-center {
+      text-align: center;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .wf-hero-center h2 { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+    .wf-hero-center p { font-size: 12px; opacity: 0.85; margin: 8px 0 16px; }
+
+    /* 2. Sticky Phone */
+    .wf-sticky-grid {
+      display: grid;
+      grid-template-columns: 1fr 124px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .wf-phone {
+      height: 210px;
+      border-radius: 24px;
+      border: 3px solid #161D20;
+      background: #F6F8F8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      position: relative;
+    }
+    .wf-phone::before {
+      content: "";
+      width: 34px; height: 5px; border-radius: 99px; background: #161D20;
+      position: absolute; top: 9px;
+    }
+    .wf-beat-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    /* 3. About Option A (Inline Headline + Tilted Collage + Bumble Pills) */
+    .wf-inline-h {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.9;
+      margin-bottom: 22px;
+    }
+    .wf-inline-chip {
+      display: inline-block;
+      padding: 1px 10px;
+      border-radius: 999px;
+      background: var(--cyan);
+      color: #FFFFFF;
+      font-size: 11px;
+      vertical-align: middle;
+      margin: 0 4px;
+    }
+    .wf-inline-chip.photo {
+      background: #E2C6B8;
+      color: #161D20;
+      border: 1px solid #FFFFFF;
+    }
+    .wf-collage {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 4px 8px;
+    }
+    .wf-polaroid {
+      height: 118px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(22, 29, 32, 0.16);
+      background: #FFFFFF;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 11px;
+      box-shadow: 0 8px 20px rgba(22,29,32,0.06);
+    }
+    .wf-polaroid:nth-child(1) { transform: rotate(-3deg); }
+    .wf-polaroid:nth-child(2) { transform: rotate(2deg) translateY(-6px); }
+    .wf-polaroid:nth-child(3) { transform: rotate(-2deg); }
+    .wf-polaroid:nth-child(4) { transform: rotate(3deg) translateY(-4px); }
+    .wf-edge-tag {
+      align-self: flex-start;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--cyan-tint);
+      color: var(--cyan-deep);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    /* 4. Warm Bright Safety (Bumble/HER Lifestyle + Interactive 6.0 Switches) */
+    .wf-safety-grid {
+      display: grid;
+      grid-template-columns: 1fr 164px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .wf-portrait-card {
+      height: 184px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, #E8C7B6 0%, #9E7B73 100%);
+      color: #FFFFFF;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 14px 32px rgba(22, 29, 32, 0.12);
+      font-size: 11px;
+    }
+    .wf-switch-item {
+      background: #FFFFFF;
+      border: 1px solid rgba(22,29,32,0.10);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+    .wf-dot-sw {
+      width: 26px; height: 15px; border-radius: 99px; background: var(--cyan); position: relative;
+    }
+    .wf-dot-sw::after {
+      content: ""; width: 11px; height: 11px; border-radius: 50%; background: #fff;
+      position: absolute; right: 2px; top: 2px;
+    }
+    .wf-dot-sw.off { background: #D2DADC; }
+    .wf-dot-sw.off::after { right: auto; left: 2px; }
+    .wf-safety-4 {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    /* 5. Swiss 12-Column Grid FAQ */
+    .wf-swiss-head {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .wf-swiss-row {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 12px;
+      align-items: center;
+    }
+
+    /* 6. Closing & Footer */
+    .wf-footer-bottom {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    /* Right Spec Annotation Panel */
+    .spec-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+    .spec-card h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .spec-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--cyan-tint);
+      color: var(--cyan-deep);
+    }
+    .spec-group {
+      border-top: 1px solid var(--line-soft);
+      padding-top: 10px;
+    }
+    .spec-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--ink-faint);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+    .spec-group ul {
+      padding-left: 16px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+    .spec-group li { margin-bottom: 3px; }
+    .spec-group strong { color: var(--ink); font-weight: 600; }
+
+    @media (max-width: 980px) {
+      .bp-row { grid-template-columns: 1fr; }
+      .wf-sticky-grid, .wf-safety-grid, .wf-collage, .wf-safety-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header + Color-Block Rhythm Overview -->
+  <header class="bp-header">
+    <div>
+      <h1>热拉 the L 6.0 官网 · 整站结构框线图（融合 Novu + Flashquad + Bumble/HER）</h1>
+      <p>全站共 6 个板块（直播板块已按确认暂移除）· 左侧为空间构图与柔和色块节奏，右侧为组件类型、数据源与关键动效/GEO 配置</p>
+    </div>
+    <div class="rhythm-strip">
+      <span class="swatch"><i style="background:#A98276;"></i>01 暖光人像</span>
+      <span class="swatch"><i style="background:#FFFFFF;"></i>02 纯白真机</span>
+      <span class="swatch"><i style="background:#FFF9F0;"></i>03 暖奶油拼贴</span>
+      <span class="swatch"><i style="background:#E8F8F7;"></i>04 浅薄荷雾安全</span>
+      <span class="swatch"><i style="background:#FFFFFF;"></i>05 瑞士网格 FAQ</span>
+      <span class="swatch"><i style="background:#3B4A5A;"></i>06 黄昏双人收尾</span>
+    </div>
+  </header>
+
+  <main class="bp-stack">
+
+    <!-- ==================== 01 HERO ==================== -->
+    <section class="bp-row">
+      <div class="wire-card">
+        <div class="wire-bar">
+          <span><span class="tag">01</span> HERO · 全屏暖光情绪首屏（参考 Novu + Hinge）</span>
+          <span>100vh · 全出血实拍人像底</span>
+        </div>
+        <div class="wire-canvas bg-photo-warm">
+          <div class="wf-nav">
+            <span class="w-pill">◡ the L</span>
+            <span class="w-pill" style="background:rgba(0,0,0,0.28);border-color:rgba(255,255,255,0.3);">功能 · 关于 · 安全 · FAQ · EN · [下载 App]</span>
+            <span style="width:48px;"></span>
+          </div>
+          <div class="wf-hero-center">
+            <h2>因为相同，所以相遇。</h2>
+            <p>全球高人气多元女性社区 · 全新 6.0，更轻盈、更真实</p>
+            <span class="w-pill" style="background:#FFFFFF;color:#161D20;border-color:#FFFFFF;padding:7px 20px;">下载 the L 6.0 →</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="spec-card">
+        <h3>01 · 首屏 Hero <span class="spec-badge">情绪锚点</span></h3>
+        <div class="spec-group">
+          <div class="spec-label">组件与构图</div>
+          <ul>
+            <li><strong>顶部悬浮毛玻璃胶囊导航</strong>（随下方明暗板块自动切换玻璃底色）</li>
+            <li><strong>全屏暖调自然光女性人像</strong>，不放斜置手机框，第一秒立住社区温度</li>
+            <li>单颗白色主 CTA，桌面端点击弹毛玻璃扫码卡，手机端按 UA 直跳商店</li>
+          </ul>
+        </div>
+        <div class="spec-group">
+          <div class="spec-label">动效与 GEO</div>
+          <ul>
+            <li>入场柔焦展开；滚轮下滚时背景视差下沉、主标淡出</li>
+            <li>唯一 <code>&lt;h1&gt;</code> 服务端直出，配齐 <code>og:*</code> / <code>canonical</code></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== 02 FEATURES ==================== -->
+    <section class="bp-row">
+      <div class="wire-card">
+        <div class="wire-bar">
+          <span><span class="tag">02</span> 热拉功能 · 大圆角白底上浮 + 6.0 真机 Sticky 4 幕（参考 Novu）</span>
+          <span>纯白 #FFFFFF · border-radius: 44px</span>
+        </div>
+        <div class="wire-canvas bg-white">
+          <div class="wf-sticky-grid">
+            <div class="wf-beat-stack">
+              <div class="w-box solid"><strong>01 / 附近的人</strong><br>真实在线 · 精准筛选</div>
+              <div class="w-box"><strong>03 / 轻社交玩法</strong><br>假装情侣 · 心动闪聊</div>
+            </div>
+            <div class="wf-phone">
+              <span>6.0 实稿真机</span>
+              <span style="font-weight:400;color:var(--ink-faint);font-size:10px;">纯正面平置<br>无假 3D 倾斜</span>
+            </div>
+            <div class="wf-beat-stack">
+              <div class="w-box"><strong>02 / 多元社区</strong><br>图文日志 · 兴趣话题</div>
+              <div class="w-box"><strong>04 / 夜间 &amp; 认证</strong><br>专属守护 · 昼夜自在</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="spec-card">
+        <h3>02 · 热拉功能 <span class="spec-badge">6.0 真机核心</span></h3>
+        <div class="spec-group">
+          <div class="spec-label">动效关键配置</div>
+          <ul>
+            <li><strong>进场镜头推近</strong>：白底盖上首屏时，手机先从 <code>scale 0.78 → 1.0</code> 丝滑放大居中锁死</li>
+            <li><strong>禁止假 3D <code>rotateY</code></strong>：纯正面平置，随滚轮切过 4 张 Figma 6.0 实稿（附近的人 / 内容流 / 交友首页 / 夜间资料页）</li>
+          </ul>
+        </div>
+        <div class="spec-group">
+          <div class="spec-label">数据源</div>
+          <ul>
+            <li>直接导出自 Figma <code>热拉6.0</code> 实稿（英文版 <code>/en/</code> 替换英文 UI 图）</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== 03 ABOUT & DATA (OPTION A + BUMBLE TAGS) ==================== -->
+    <section class="bp-row">
+      <div class="wire-card">
+        <div class="wire-bar">
+          <span><span class="tag">03</span> 核心数据 &amp; 关于热拉 · 图文混排大字 + 微倾拼贴（Flashquad + Bumble 胶囊）</span>
+          <span>柔和暖奶油底 #FFF9F0</span>
+        </div>
+        <div class="wire-canvas bg-cream">
+          <div class="wf-inline-h">
+            始于 2014 <span class="wf-inline-chip">◡</span> 两千万 <span class="wf-inline-chip photo">人像胶囊</span> 多元女性<br>
+            在 163 个国家 <span class="wf-inline-chip" style="background:#fff;color:var(--cyan-deep);border:1px solid var(--line);">● 上海 · 东京 · 伦敦</span> 自然相遇。
+          </div>
+          <div class="wf-collage">
+            <div class="wf-polaroid">
+              <span class="wf-edge-tag">EST. 2014</span>
+              <div><strong>12 年纯粹陪伴</strong><br><span style="color:var(--ink-faint);">暖光人像</span></div>
+            </div>
+            <div class="wf-polaroid">
+              <span class="wf-edge-tag">#海边 · 6.0</span>
+              <div><strong>2000 万+ 切片</strong><br><span style="color:var(--ink-faint);">6.0 内容流实稿</span></div>
+            </div>
+            <div class="wf-polaroid">
+              <span class="wf-edge-tag">✓ 女性认证</span>
+              <div><strong>163 个国家</strong><br><span style="color:var(--ink-faint);">双人互动照</span></div>
+            </div>
+            <div class="wf-polaroid">
+              <span class="wf-edge-tag">单身求撩</span>
+              <div><strong>全新 6.0</strong><br><span style="color:var(--ink-faint);">6.0 心情实稿</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="spec-card">
+        <h3>03 · 数据 &amp; 关于 <span class="spec-badge">方案 A + 暖底</span></h3>
+        <div class="spec-group">
+          <div class="spec-label">组件与排版约束</div>
+          <ul>
+            <li><strong>2 行严格不拆词大标题</strong>：嵌入 6.0 笑脸、女性小胶囊图与城市标，弹性入场 + 滚轮微漂移</li>
+            <li><strong>4 张微倾拼贴 + Bumble 式边缘胶囊</strong>：滚轮扇形展开 + 框内图片视差 + 悬停摆正上浮</li>
+            <li><strong>去掉底部多余文字条</strong>：不破坏画面呼吸感，GEO 事实由 JSON-LD / Meta / FAQ / 页脚承接</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== 04 SAFETY (WARM BRIGHT INTERACTIVE — BUMBLE/HER) ==================== -->
+    <section class="bp-row">
+      <div class="wire-card">
+        <div class="wire-bar">
+          <span><span class="tag">04</span> 安全声明 · 温暖亮场互动舞台（Bumble/HER 去暗黑科技化）</span>
+          <span>极淡薄荷雾底 #E8F8F7（取自 6.0 色板）</span>
+        </div>
+        <div class="wire-canvas bg-mint">
+          <div style="text-align:center;margin-bottom:18px;font-size:17px;font-weight:600;">
+            安全，是社区的<span style="font-weight:300;color:var(--ink-soft);">第一底线。</span>
+          </div>
+          <div class="wf-safety-grid">
+            <div class="wf-beat-stack">
+              <div class="wf-switch-item"><span>女性身份认证 V 标</span><span class="wf-dot-sw"></span></div>
+              <div class="wf-switch-item"><span>隐藏精确距离</span><span class="wf-dot-sw off"></span></div>
+            </div>
+            <div class="wf-portrait-card">
+              <div style="display:flex;justify-content:space-between;font-size:10px;">
+                <span style="background:rgba(255,255,255,0.86);color:#161D20;padding:2px 7px;border-radius:99px;font-weight:600;">● 活跃</span>
+                <span style="background:#14CCCC;color:#fff;padding:2px 7px;border-radius:99px;font-weight:600;">✓ 已认证</span>
+              </div>
+              <div>
+                <strong>林雾_</strong><br>
+                <span style="opacity:0.9;font-size:10px;">上海 · 321m（点击开关实时变化）</span>
+              </div>
+            </div>
+            <div class="wf-beat-stack">
+              <div class="wf-switch-item"><span>隐身浏览模式</span><span class="wf-dot-sw off"></span></div>
+              <div class="wf-switch-item" style="opacity:0.75;"><span>全程数据加密</span><span style="font-family:var(--font-mono);font-size:10px;color:var(--cyan-deep);">ON</span></div>
+            </div>
+          </div>
+          <div class="wf-safety-4">
+            <div><strong>01</strong> 女性身份认证</div>
+            <div><strong>02</strong> 多层次数据加密</div>
+            <div><strong>03</strong> 用户数据控制权</div>
+            <div><strong>04</strong> 严格数据共享限制</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="spec-card">
+        <h3>04 · 安全声明 <span class="spec-badge">亮场反 SaaS</span></h3>
+        <div class="spec-group">
+          <div class="spec-label">为什么从暗场改亮场？</div>
+          <ul>
+            <li>借鉴 <strong>Bumble / HER</strong>：女性社区的安全感不是冷冰冰的深黑科技盾牌，而是「在阳光下安心做自己」</li>
+            <li>用 6.0 色板里的<strong>极淡薄荷雾 <code>#E8F8F7</code></strong> 做整屏柔和色块分章，与上下白/暖米底自然衔接</li>
+            <li>保留你认可的<strong>3 组实时隐私开关</strong>，点击直接改变中间真人卡片的认证标、距离隐藏与隐身柔焦</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== 05 FAQ (SWISS 12-COL GRID) ==================== -->
+    <section class="bp-row">
+      <div class="wire-card">
+        <div class="wire-bar">
+          <span><span class="tag">05</span> FAQ（方案 A）· 极简瑞士 12 列网格（参考 HER + Müller-Brockmann）</span>
+          <span>纯白 #FFFFFF · 1px 严格网格线</span>
+        </div>
+        <div class="wire-canvas bg-white">
+          <div class="wf-swiss-head">
+            <span style="grid-column:1/7;">FAQ</span>
+            <span style="grid-column:7/10;font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);">01 — 04</span>
+            <span style="grid-column:10/13;text-align:right;font-size:12px;">全部问题 (/faq) →</span>
+          </div>
+          <div class="wf-swiss-row">
+            <span style="grid-column:1/2;font-family:var(--font-mono);color:var(--ink-faint);">01</span>
+            <span style="grid-column:2/12;font-weight:500;">热拉（the L）和以前的 Rela 是同一个 App 吗？（默认展开 · 直给 GEO 实体定义）</span>
+            <span style="grid-column:12/13;text-align:right;">×</span>
+          </div>
+          <div class="wf-swiss-row">
+            <span style="grid-column:1/2;font-family:var(--font-mono);color:var(--ink-faint);">02</span>
+            <span style="grid-column:2/12;font-weight:500;">热拉如何保障女性社区的真实与安全？</span>
+            <span style="grid-column:12/13;text-align:right;">+</span>
+          </div>
+          <div class="wf-swiss-row">
+            <span style="grid-column:1/2;font-family:var(--font-mono);color:var(--ink-faint);">03</span>
+            <span style="grid-column:2/12;font-weight:500;">热拉 6.0 版本主要升级了什么？</span>
+            <span style="grid-column:12/13;text-align:right;">+</span>
+          </div>
+          <div class="wf-swiss-row">
+            <span style="grid-column:1/2;font-family:var(--font-mono);color:var(--ink-faint);">04</span>
+            <span style="grid-column:2/12;font-weight:500;">支持哪些设备下载？手机和电脑访问有什么区别？</span>
+            <span style="grid-column:12/13;text-align:right;">+</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="spec-card">
+        <h3>05 · FAQ（方案 A）<span class="spec-badge">瑞士 12 列 Grid</span></h3>
+        <div class="spec-group">
+          <div class="spec-label">板式与 GEO 配置</div>
+          <ul>
+            <li>零左侧留白废话，严格 12 列网格对齐，紧凑克制</li>
+            <li>首页只放 4 个最高频核心问句并绑定 <code>FAQPage</code> JSON-LD；长尾问题全部留在独立 <code>/faq</code> 页面</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== 06 CLOSING & FOOTER ==================== -->
+    <section class="bp-row">
+      <div class="wire-card">
+        <div class="wire-bar">
+          <span><span class="tag">06</span> 温暖收尾 &amp; 页脚 · 黄昏双人实拍 + 扫码与合规（参考 Novu 结尾）</span>
+          <span>全出血双人照 · 上方白底大圆角收起</span>
+        </div>
+        <div class="wire-canvas bg-photo-dusk">
+          <div class="wf-hero-center" style="margin-top:10px;">
+            <h2>在这里，遇见同频的她。</h2>
+            <p>下载全新热拉 the L 6.0，开启有温度的多元女性社区</p>
+            <span class="w-pill" style="background:#FFFFFF;color:#161D20;border-color:#FFFFFF;padding:7px 20px;">下载 the L 6.0 →</span>
+          </div>
+          <div class="wf-footer-bottom">
+            <div>
+              首页 · 关于我们 · FAQ · Blog · 用户协议 · 隐私政策 · 自审制度<br>
+              <span style="opacity:0.7;">杭州热澜科技有限公司 · hi@rela.me · © 2026 the L (Rela)</span>
+            </div>
+            <div class="w-box on-dark" style="padding:8px 12px;border-radius:12px;">[ 扫码下载 App ]</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="spec-card">
+        <h3>06 · 收尾 &amp; 页脚 <span class="spec-badge">情感闭环</span></h3>
+        <div class="spec-group">
+          <div class="spec-label">配置与合规口径</div>
+          <ul>
+            <li>上方白底大圆角（<code>44px</code>）向上收起，露出黄昏双人微笑互动实拍，与首屏形成首尾呼应</li>
+            <li>页脚法律主体统一写<strong>杭州热澜科技有限公司</strong>，与 JSON-LD 和 <code>llms.txt</code> 保持 100% 一致</li>
+            <li>待 ICP 审核切回主域名后，统一 <code>rela.me → www.rela.me</code> 301 与 <code>sitemap.xml</code></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+</body>
+</html>
