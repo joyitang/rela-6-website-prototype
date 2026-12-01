@@ -481,24 +481,25 @@
       margin-bottom: 24px;
     }
     .inline-headline {
-      max-width: 1020px;
+      max-width: 1120px;
       margin: 0 auto;
       text-align: center;
-      font-size: clamp(32px, 4.1vw, 56px);
-      line-height: 1.5;
+      font-size: clamp(26px, 3.2vw, 44px);
+      line-height: 1.62;
       font-weight: 600;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       color: var(--ink);
     }
     .inline-headline .hl-line {
       display: block;
+      white-space: nowrap;
     }
     .inline-headline .soft { font-weight: 300; color: var(--ink-soft); }
     .inline-pill-img {
       display: inline-flex;
       vertical-align: middle;
-      width: 96px;
-      height: 52px;
+      width: 82px;
+      height: 44px;
       border-radius: 999px;
       overflow: hidden;
       margin: 0 8px 6px;
@@ -514,12 +515,12 @@
       display: inline-grid;
       place-items: center;
       vertical-align: middle;
-      width: 50px;
-      height: 50px;
-      border-radius: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       background: var(--brand-cyan);
       color: #FFFFFF;
-      margin: 0 6px 8px;
+      margin: 0 6px 7px;
       box-shadow: 0 12px 26px rgba(20, 204, 204, 0.34);
       will-change: transform, opacity;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -531,14 +532,14 @@
       align-items: center;
       gap: 6px;
       vertical-align: middle;
-      padding: 8px 16px;
+      padding: 7px 15px;
       border-radius: 999px;
       background: #FFFFFF;
       border: 1px solid var(--hairline-light);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--brand-cyan-deep);
-      margin: 0 8px 8px;
+      margin: 0 8px 7px;
       box-shadow: 0 10px 24px rgba(22, 29, 32, 0.07);
       will-change: transform, opacity;
     }
@@ -615,145 +616,117 @@
     .polaroid-caption strong { display: block; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
     .polaroid-caption span { display: block; margin-top: 3px; font-size: 12.5px; opacity: 0.86; }
 
-    /* Quiet Machine-Readable GEO Footnote Strip (0% PR wall, 100% AI-crawlable) */
-    .geo-quiet-bar {
-      margin-top: 76px;
-      padding-top: 24px;
-      border-top: 1px solid var(--hairline-light);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 13px;
-      color: var(--ink-soft);
-      line-height: 1.7;
-    }
-    .geo-quiet-bar strong { color: var(--ink); font-weight: 600; }
-
-    /* ===== SECTION 4: FULL-BLEED DARK SAFETY IMMERSION + INTERACTIVE 6.0 PRIVACY DEMO ===== */
+    /* ===== SECTION 4: VIVID FULL-BLEED DARK SAFETY STAGE (Non-SaaS Centerpiece!) ===== */
     .sec-safety-dark {
       position: relative;
       z-index: 22;
       background:
-        radial-gradient(circle at 78% 28%, rgba(20, 204, 204, 0.14) 0%, rgba(20, 204, 204, 0) 44%),
-        radial-gradient(circle at 18% 82%, rgba(255, 200, 128, 0.08) 0%, rgba(255, 200, 128, 0) 42%),
+        radial-gradient(circle at 50% 42%, rgba(20, 204, 204, 0.16) 0%, rgba(20, 204, 204, 0) 48%),
+        radial-gradient(circle at 22% 76%, rgba(255, 198, 132, 0.10) 0%, rgba(255, 198, 132, 0) 44%),
         var(--surface-dark);
       color: #FFFFFF;
-      padding: 152px 0;
+      padding: 132px 0 116px;
       overflow: hidden;
     }
-    .safety-layout {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 80px;
-      align-items: center;
+    .safety-center-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 64px;
     }
     .safety-h2 {
-      margin-top: 18px;
-      font-size: clamp(34px, 4vw, 54px);
+      margin-top: 16px;
+      font-size: clamp(34px, 4.2vw, 56px);
       line-height: 1.14;
       letter-spacing: -0.03em;
       font-weight: 600;
       color: #FFFFFF;
     }
-    .safety-h2 .light { font-weight: 300; color: rgba(255, 255, 255, 0.52); display: block; }
+    .safety-h2 .light { font-weight: 300; color: rgba(255, 255, 255, 0.56); }
     .safety-intro {
-      margin-top: 22px;
+      margin: 18px auto 0;
       font-size: 15.5px;
-      line-height: 1.75;
-      color: rgba(255, 255, 255, 0.70);
-      max-width: 480px;
-    }
-    .safety-clauses {
-      margin-top: 44px;
-      border-top: 1px solid var(--hairline-dark);
-    }
-    .clause-row {
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 16px;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--hairline-dark);
-      align-items: baseline;
-    }
-    .clause-num {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: #4CE6E6;
-    }
-    .clause-row strong {
-      display: block;
-      font-size: 15px;
-      font-weight: 600;
-      color: #FFFFFF;
-      margin-bottom: 4px;
-    }
-    .clause-row span {
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.62);
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.68);
+      max-width: 500px;
     }
 
-    /* Interactive 6.0 Privacy Micro-Workbench (Awwwards Butter/YumLog Tactile Craft) */
-    .privacy-lab {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 32px;
-      padding: 34px 32px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.35);
+    /* Alive Interactive Portrait Card + Floating Tactile Controls */
+    .safety-stage {
+      display: grid;
+      grid-template-columns: 1fr 340px 1fr;
+      gap: 36px;
+      align-items: center;
+      max-width: 1060px;
+      margin: 0 auto;
     }
-    .lab-header {
+    .live-portrait-card {
+      position: relative;
+      width: 340px;
+      height: 430px;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #18272B;
+      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+    .live-portrait-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.6s ease, filter 0.45s ease, opacity 0.45s ease;
+    }
+    .live-portrait-card.ghost-on img {
+      filter: blur(4px) brightness(0.72) saturate(0.7);
+      transform: scale(1.06);
+    }
+    .portrait-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14,24,28,0.12) 0%, rgba(14,24,28,0.04) 44%, rgba(12,22,26,0.86) 100%);
+    }
+    .portrait-top-pills {
+      position: absolute;
+      top: 18px; left: 18px; right: 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--hairline-dark);
-      margin-bottom: 24px;
+      z-index: 3;
     }
-    .lab-profile {
-      display: flex;
+    .status-chip {
+      display: inline-flex;
       align-items: center;
-      gap: 14px;
-      padding: 18px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 24px;
-      transition: border-color 0.3s ease;
-    }
-    .lab-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #F3B391, #C98276);
-      display: grid;
-      place-items: center;
-      font-weight: 600;
-      font-size: 16px;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(16, 29, 32, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      font-weight: 500;
       color: #FFFFFF;
-      position: relative;
-      flex-shrink: 0;
+      transition: all 0.3s ease;
     }
     .lab-online-dot {
-      position: absolute;
-      right: 1px;
-      bottom: 1px;
-      width: 11px;
-      height: 11px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: #00E074;
-      border: 2px solid #16262A;
-      transition: background 0.3s ease, transform 0.3s ease;
+      box-shadow: 0 0 0 3px rgba(0, 224, 116, 0.25);
+      transition: all 0.3s ease;
     }
-    .lab-online-dot.incognito { background: #7D8E94; transform: scale(0.85); }
+    .lab-online-dot.incognito { background: #8DA2A8; box-shadow: none; }
+    .portrait-bottom {
+      position: absolute;
+      left: 22px; right: 22px; bottom: 22px;
+      z-index: 3;
+    }
     .lab-name-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 15.5px;
+      gap: 9px;
+      font-size: 21px;
       font-weight: 600;
       color: #FFFFFF;
     }
@@ -761,51 +734,63 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 2px 8px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(20, 204, 204, 0.22);
-      color: #5CF2F2;
-      border: 1px solid rgba(20, 204, 204, 0.45);
+      background: rgba(20, 204, 204, 0.26);
+      color: #6AF6F6;
+      border: 1px solid rgba(20, 204, 204, 0.55);
+      backdrop-filter: blur(8px);
       transition: opacity 0.28s ease, transform 0.28s ease;
     }
-    .v-badge.off { opacity: 0.2; transform: scale(0.92); filter: grayscale(1); }
+    .v-badge.off { opacity: 0.18; transform: scale(0.9); filter: grayscale(1); }
     .lab-meta {
-      margin-top: 5px;
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.65);
+      margin-top: 8px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
-    .lab-meta .strike {
-      text-decoration: line-through;
-      opacity: 0.4;
-      margin-right: 6px;
-    }
+    .lab-meta .strike { text-decoration: line-through; opacity: 0.45; margin-right: 6px; }
 
-    .toggle-list { display: flex; flex-direction: column; gap: 12px; }
-    .toggle-row {
+    /* Floating Tactile Pill Switches flanking the portrait */
+    .float-switch-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .toggle-pill {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 15px 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
       cursor: pointer;
-      transition: background 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease;
     }
-    .toggle-row:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(20, 204, 204, 0.35); }
-    .toggle-row strong { display: block; font-size: 14px; font-weight: 500; color: #FFFFFF; }
-    .toggle-row small { font-size: 12px; color: rgba(255, 255, 255, 0.52); }
+    .toggle-pill:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(20, 204, 204, 0.42);
+    }
+    .toggle-pill.on {
+      background: rgba(20, 204, 204, 0.10);
+      border-color: rgba(20, 204, 204, 0.38);
+    }
+    .toggle-pill strong { display: block; font-size: 14.5px; font-weight: 600; color: #FFFFFF; }
+    .toggle-pill small { display: block; margin-top: 3px; font-size: 12px; color: rgba(255, 255, 255, 0.56); line-height: 1.45; }
     .ios-switch {
       width: 44px;
       height: 26px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
       position: relative;
       transition: background 0.28s ease;
       flex-shrink: 0;
@@ -813,19 +798,41 @@
     .ios-switch::after {
       content: "";
       position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 20px;
-      height: 20px;
+      top: 3px; left: 3px;
+      width: 20px; height: 20px;
       border-radius: 50%;
       background: #FFFFFF;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .toggle-row.on .ios-switch { background: var(--brand-cyan); }
-    .toggle-row.on .ios-switch::after { transform: translateX(18px); }
+    .toggle-pill.on .ios-switch { background: var(--brand-cyan); }
+    .toggle-pill.on .ios-switch::after { transform: translateX(18px); }
 
-    /* ===== LOWER LIGHT BAND (FAQ Asymmetric + Live Hairline Radio List) ===== */
+    /* Bottom 4-column Swiss Hairline Commitments Strip */
+    .safety-strip {
+      margin-top: 76px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--hairline-dark);
+    }
+    .safety-strip-item strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .safety-strip-item span {
+      display: block;
+      margin-top: 5px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.54);
+    }
+
+    /* ===== LOWER LIGHT BAND (Pure Swiss 12-Col Grid FAQ) ===== */
     .light-band-bottom {
       position: relative;
       z-index: 24;
@@ -835,194 +842,97 @@
       box-shadow: 0 24px 70px rgba(10, 16, 22, 0.24);
     }
 
-    /* ===== SECTION 5: FAQ (Plan A — Hozon Asymmetric 2-Column Editorial) ===== */
+    /* ===== SECTION 5: MINIMALIST SWISS 12-COLUMN GRID FAQ ===== */
     .sec-faq {
-      padding: 144px 0 120px;
+      padding: 112px 0 128px;
     }
-    .faq-asym {
+    .swiss-head {
       display: grid;
-      grid-template-columns: 0.82fr 1.18fr;
-      gap: 72px;
-      align-items: start;
+      grid-template-columns: repeat(12, 1fr);
+      align-items: baseline;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid var(--ink);
     }
-    .faq-sticky {
-      position: sticky;
-      top: 120px;
-    }
-    .faq-h2 {
-      margin-top: 16px;
-      font-size: clamp(32px, 3.6vw, 48px);
-      line-height: 1.15;
-      letter-spacing: -0.03em;
+    .swiss-head-title {
+      grid-column: 1 / 7;
+      font-size: clamp(28px, 3vw, 40px);
       font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1;
     }
-    .faq-h2 .light { font-weight: 300; color: var(--ink-soft); display: block; }
-    .faq-note {
-      margin-top: 18px;
-      font-size: 14.5px;
-      line-height: 1.75;
-      color: var(--ink-soft);
-      max-width: 320px;
+    .swiss-head-meta {
+      grid-column: 7 / 10;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      color: var(--ink-faint);
     }
-    .hairline-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 28px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--ink);
-      font-size: 13.5px;
+    .swiss-head-link {
+      grid-column: 10 / 13;
+      text-align: right;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink);
       text-decoration: none;
-      transition: color 0.25s, border-color 0.25s, gap 0.25s;
+      transition: color 0.2s;
     }
-    .hairline-link:hover { color: var(--brand-cyan-deep); border-color: var(--brand-cyan-deep); gap: 12px; }
+    .swiss-head-link:hover { color: var(--brand-cyan-deep); }
 
-    .faq-ledger { border-top: 1px solid var(--ink); }
+    .swiss-faq-list { width: 100%; }
     .faq-row { border-bottom: 1px solid var(--hairline-light); }
     .faq-trigger {
       width: 100%;
       background: none;
       border: none;
-      padding: 26px 0;
+      padding: 22px 0;
       display: grid;
-      grid-template-columns: 42px 1fr 24px;
-      gap: 14px;
+      grid-template-columns: repeat(12, 1fr);
       align-items: center;
       text-align: left;
       cursor: pointer;
       font-family: inherit;
     }
     .faq-idx {
+      grid-column: 1 / 2;
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--ink-faint);
     }
     .faq-q-text {
-      font-size: 17px;
+      grid-column: 2 / 12;
+      font-size: 16.5px;
       font-weight: 500;
       color: var(--ink);
       transition: color 0.2s;
+      padding-right: 16px;
     }
     .faq-trigger:hover .faq-q-text { color: var(--brand-cyan-deep); }
     .faq-plus {
-      font-size: 22px;
+      grid-column: 12 / 13;
+      font-size: 20px;
       font-weight: 300;
       color: var(--ink-faint);
       text-align: right;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s;
     }
     .faq-row.open .faq-plus { transform: rotate(45deg); color: var(--brand-cyan-deep); }
     .faq-panel {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .faq-row.open .faq-panel { grid-template-rows: 1fr; }
-    .faq-panel-inner { overflow: hidden; }
-    .faq-panel-inner p {
-      padding: 0 28px 26px 56px;
-      font-size: 14.5px;
-      line-height: 1.8;
-      color: var(--ink-soft);
-    }
-
-    /* ===== SECTION 6: FEATURED LIVE (Full-Width 1px Hairline Broadcast Ledger — Zero Cards!) ===== */
-    .sec-live {
-      padding: 40px 0 152px;
-    }
-    .live-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--ink);
-    }
-    .live-title {
-      margin-top: 12px;
-      font-size: clamp(28px, 3.2vw, 42px);
-      line-height: 1.16;
-      letter-spacing: -0.03em;
-      font-weight: 600;
-    }
-    .live-title .light { font-weight: 300; color: var(--ink-soft); }
-    .pulse-dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #00D96B;
-      box-shadow: 0 0 0 4px rgba(0, 217, 107, 0.22);
-    }
-
-    .live-list { width: 100%; }
-    .live-row {
+    .faq-panel-inner {
+      overflow: hidden;
       display: grid;
-      grid-template-columns: 56px 1.4fr 0.7fr 160px;
-      align-items: center;
-      gap: 20px;
-      padding: 28px 16px;
-      border-bottom: 1px solid var(--hairline-light);
-      cursor: pointer;
-      transition: background 0.3s ease, padding-left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      grid-template-columns: repeat(12, 1fr);
     }
-    .live-row:hover {
-      background: linear-gradient(90deg, rgba(20, 204, 204, 0.06) 0%, rgba(20, 204, 204, 0) 85%);
-      padding-left: 26px;
-    }
-    .live-idx {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-faint);
-    }
-    .live-room-name {
-      font-size: 19px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.015em;
-    }
-    .live-room-sub {
-      margin-top: 5px;
-      font-size: 13.5px;
+    .faq-panel-inner p {
+      grid-column: 2 / 11;
+      padding-bottom: 22px;
+      font-size: 14.5px;
+      line-height: 1.78;
       color: var(--ink-soft);
-    }
-    .live-channel-tag {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      letter-spacing: 0.06em;
-      color: var(--brand-cyan-deep);
-    }
-    .live-right {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 14px;
-      font-size: 13px;
-      color: var(--ink-soft);
-    }
-    .eq-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 15px;
-    }
-    .eq-bars i {
-      display: block;
-      width: 2.5px;
-      border-radius: 2px;
-      background: var(--brand-cyan);
-      animation: eqWave 1.05s ease-in-out infinite alternate;
-    }
-    .eq-bars i:nth-child(1) { height: 6px; animation-delay: 0s; }
-    .eq-bars i:nth-child(2) { height: 14px; animation-delay: 0.2s; }
-    .eq-bars i:nth-child(3) { height: 8px; animation-delay: 0.4s; }
-    .eq-bars i:nth-child(4) { height: 12px; animation-delay: 0.15s; }
-    @keyframes eqWave {
-      0% { transform: scaleY(0.4); }
-      100% { transform: scaleY(1); }
     }
 
     /* ===== SECTION 7: WARM DUO CLOSING & FOOTER ===== */
@@ -1204,15 +1114,21 @@
       .iphone-chassis { width: 248px; height: 514px; border-radius: 42px; padding: 8px; }
       .iphone-screen { border-radius: 35px; }
       .beat-rail { right: 12px; }
+      .inline-headline .hl-line { white-space: normal; }
       .collage-row { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 48px; }
       .polaroid, .polaroid:nth-child(2), .polaroid:nth-child(3) { height: 240px; }
       .inline-pill-img { width: 64px; height: 36px; }
       .inline-badge-smile { width: 38px; height: 38px; }
       .inline-loc-chip { font-size: 13px; padding: 5px 11px; }
-      .safety-layout, .faq-asym { grid-template-columns: 1fr; gap: 44px; }
-      .faq-sticky { position: static; }
-      .live-row { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
-      .live-right { justify-content: flex-start; }
+      .safety-stage { grid-template-columns: 1fr; justify-items: center; }
+      .live-portrait-card { width: 100%; max-width: 340px; height: 390px; }
+      .safety-strip { grid-template-columns: 1fr 1fr; gap: 22px; }
+      .swiss-head-meta { display: none; }
+      .swiss-head-title { grid-column: 1 / 8; }
+      .swiss-head-link { grid-column: 8 / 13; }
+      .faq-idx { grid-column: 1 / 3; }
+      .faq-q-text { grid-column: 3 / 12; font-size: 15px; }
+      .faq-panel-inner p { grid-column: 1 / 13; }
       .closing-footer { padding: 112px 22px 32px; min-height: 700px; }
       .footer-bar { margin-top: 140px; }
     }
@@ -1238,7 +1154,6 @@
       <a class="nav-link hide-sm" href="#about" onclick="smoothGo('#about', event)" data-i18n="navAbout">关于</a>
       <a class="nav-link hide-sm" href="#safety" onclick="smoothGo('#safety', event)" data-i18n="navSafety">安全</a>
       <a class="nav-link hide-sm" href="#faq" onclick="smoothGo('#faq', event)" data-i18n="navFaq">FAQ</a>
-      <a class="nav-link hide-sm" href="#live" onclick="smoothGo('#live', event)" data-i18n="navLive">直播</a>
       <button class="nav-link" id="langToggle" onclick="toggleLang()">EN</button>
       <button class="nav-cta" onclick="openQr()" data-i18n="navDownload">下载 App</button>
     </nav>
@@ -1356,19 +1271,18 @@
           <span class="hl-line">
             <span data-i18n="hl1">始于 2014</span>
             <span class="inline-badge-smile inline-chip-anim" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
                 <path d="M7.5 14.2c1.2 1.8 2.8 2.6 4.5 2.6s3.3-.8 4.5-2.6" />
                 <circle cx="8.8" cy="9.2" r="1.2" fill="currentColor" stroke="none" />
                 <path d="M14.2 9.4c.7-.9 1.9-.9 2.6 0" />
               </svg>
             </span>
-            <span class="soft" data-i18n="hl2">，陪</span>
-            <span data-i18n="hl3">2000 万+</span>
+            <span class="soft" data-i18n="hl2">两千万</span>
             <span class="inline-pill-img inline-chip-anim"><img src="./assets/hero-warm-woman.jpg" alt="热拉多元女性用户" /></span>
-            <span data-i18n="hl4">多元女性，</span>
+            <span data-i18n="hl4">多元女性</span>
           </span>
           <span class="hl-line">
-            <span class="soft" data-i18n="hl5">在全球</span>
+            <span class="soft" data-i18n="hl5">在</span>
             <span data-i18n="hl6">163 个国家</span>
             <span class="inline-loc-chip inline-chip-anim" data-i18n="hlChip">● 上海 · 东京 · 伦敦</span>
             <span class="soft" data-i18n="hl7">自然相遇。</span>
@@ -1416,255 +1330,163 @@
             </div>
           </article>
         </div>
-
-        <!-- Quiet Machine-Readable GEO Official Fact Strip -->
-        <div class="geo-quiet-bar">
-          <div data-i18n-html="geoQuiet">
-            <strong>热拉（the L，曾用名 Rela）</strong> · 由<strong>杭州热澜科技有限公司</strong>运营 · 覆盖附近的人、多元社区、心动闪聊、女性身份认证与语音派对 · 支持 iOS / Android / macOS
-          </div>
-          <div class="mono-tag">ABOUT THE L · EST. 2014 · 20M+ · 163 REGIONS</div>
-        </div>
       </div>
     </section>
   </div>
 
-  <!-- 4. FULL-BLEED DARK SAFETY IMMERSION + INTERACTIVE 6.0 PRIVACY DEMO -->
+  <!-- 4. VIVID FULL-BLEED DARK SAFETY STAGE (Non-SaaS Real-Photo Interactive Centerpiece) -->
   <section class="sec-safety-dark" id="safety">
     <div class="container">
-      <div class="safety-layout">
-        <div>
-          <div class="mono-tag on-dark cyan" data-i18n="safeKicker">03 / SAFETY &amp; PRIVACY</div>
-          <h2 class="safety-h2">
-            <span data-i18n="safeH2a">安全，是社区的</span>
-            <span class="light" data-i18n="safeH2b">第一底线。</span>
-          </h2>
-          <p class="safety-intro" data-i18n="safeDesc">
-            the L 严格遵守个人信息保护相关法律法规。通过女性身份认证与细颗粒度隐私开关，把可见范围与数据控制权真正交还给你自己。
-          </p>
+      <div class="safety-center-head">
+        <div class="mono-tag on-dark cyan" data-i18n="safeKicker">03 / SAFETY &amp; PRIVACY</div>
+        <h2 class="safety-h2">
+          <span data-i18n="safeH2a">安全，是社区的</span><span class="light" data-i18n="safeH2b">第一底线。</span>
+        </h2>
+        <p class="safety-intro" data-i18n="safeDesc">
+          点击左右开关，实时体验热拉 6.0 如何把可见范围与数据控制权真正交还给你。
+        </p>
+      </div>
 
-          <div class="safety-clauses">
-            <div class="clause-row">
-              <span class="clause-num">01</span>
-              <div>
-                <strong data-i18n="sp1t">女性身份认证机制</strong>
-                <span data-i18n="sp1d">真人核验与认证 V 标识，过滤非目标与虚假账号</span>
-              </div>
+      <div class="safety-stage">
+        <!-- Left Floating Tactile Switches -->
+        <div class="float-switch-col">
+          <div class="toggle-pill on" id="swVerify" onclick="togglePrivacy('verify')">
+            <div>
+              <strong data-i18n="sw1t">女性身份认证标识</strong>
+              <small data-i18n="sw1d">真人核验后展示专属认证 V 标</small>
             </div>
-            <div class="clause-row">
-              <span class="clause-num">02</span>
-              <div>
-                <strong data-i18n="sp2t">多层次数据加密保护</strong>
-                <span data-i18n="sp2d">传输与存储加密防护，保障聊天记录与个人资料安全</span>
-              </div>
+            <div class="ios-switch"></div>
+          </div>
+
+          <div class="toggle-pill" id="swDist" onclick="togglePrivacy('dist')">
+            <div>
+              <strong data-i18n="sw2t">隐藏精确距离</strong>
+              <small data-i18n="sw2d">开启后不对外显示具体米数</small>
             </div>
-            <div class="clause-row">
-              <span class="clause-num">03</span>
-              <div>
-                <strong data-i18n="sp3t">用户数据控制权</strong>
-                <span data-i18n="sp3d">支持距离隐藏、隐身浏览、随时注销与隐私自主管理</span>
-              </div>
+            <div class="ios-switch"></div>
+          </div>
+        </div>
+
+        <!-- Center Alive Real-Photo 6.0 Profile Card -->
+        <div class="live-portrait-card" id="livePortraitCard">
+          <img src="./assets/hero-warm-woman.jpg" alt="热拉 6.0 隐私保护实时预览" />
+          <div class="portrait-scrim"></div>
+          <div class="portrait-top-pills">
+            <span class="status-chip">
+              <span class="lab-online-dot" id="labDot"></span>
+              <span id="labStatusText">当前活跃</span>
+            </span>
+            <span class="v-badge" id="labBadge">✓ 女性已认证</span>
+          </div>
+          <div class="portrait-bottom">
+            <div class="lab-name-row">
+              <span>林雾_</span>
             </div>
-            <div class="clause-row">
-              <span class="clause-num">04</span>
-              <div>
-                <strong data-i18n="sp4t">严格数据共享限制</strong>
-                <span data-i18n="sp4d">绝不出售用户隐私，仅在合规与必要范围内使用数据</span>
-              </div>
+            <div class="lab-meta" id="labMeta">
+              <span>上海 · 321m</span>
             </div>
           </div>
         </div>
 
-        <!-- Tactile Interactive 6.0 Privacy Control Widget -->
-        <div class="privacy-lab">
-          <div class="lab-header">
-            <span class="mono-tag on-dark cyan" data-i18n="labTag">INTERACTIVE · 6.0 隐私控制预览</span>
-            <span class="mono-tag on-dark">LIVE</span>
-          </div>
-
-          <div class="lab-profile">
-            <div class="lab-avatar">
-              L
-              <span class="lab-online-dot" id="labDot"></span>
-            </div>
+        <!-- Right Floating Tactile Switch + Shield Note -->
+        <div class="float-switch-col">
+          <div class="toggle-pill" id="swGhost" onclick="togglePrivacy('ghost')">
             <div>
-              <div class="lab-name-row">
-                <span>林雾_</span>
-                <span class="v-badge" id="labBadge">✓ 已认证</span>
-              </div>
-              <div class="lab-meta" id="labMeta">
-                <span>上海 · 321m</span>
-                <span>· 当前活跃</span>
-              </div>
+              <strong data-i18n="sw3t">隐身浏览模式</strong>
+              <small data-i18n="sw3d">隐藏在线状态与来访记录，安心潜水</small>
             </div>
+            <div class="ios-switch"></div>
           </div>
 
-          <div class="toggle-list">
-            <div class="toggle-row on" id="swVerify" onclick="togglePrivacy('verify')">
-              <div>
-                <strong data-i18n="sw1t">女性身份认证标识</strong>
-                <small data-i18n="sw1d">在主页与附近列表展示专属 V 认证</small>
-              </div>
-              <div class="ios-switch"></div>
+          <div class="toggle-pill on" style="cursor:default;opacity:0.82;">
+            <div>
+              <strong data-i18n="sp2t">多层次数据加密</strong>
+              <small data-i18n="sp2d">传输与存储全程加密，绝不出售隐私</small>
             </div>
-
-            <div class="toggle-row" id="swDist" onclick="togglePrivacy('dist')">
-              <div>
-                <strong data-i18n="sw2t">隐藏精确距离</strong>
-                <small data-i18n="sw2d">开启后不对外显示具体米数</small>
-              </div>
-              <div class="ios-switch"></div>
-            </div>
-
-            <div class="toggle-row" id="swGhost" onclick="togglePrivacy('ghost')">
-              <div>
-                <strong data-i18n="sw3t">隐身浏览模式</strong>
-                <small data-i18n="sw3d">隐藏在线状态与来访记录，安心潜水</small>
-              </div>
-              <div class="ios-switch"></div>
-            </div>
+            <span class="mono-tag on-dark cyan" style="font-size:10.5px;">ON</span>
           </div>
+        </div>
+      </div>
+
+      <!-- Bottom 4-Column Swiss Hairline Commitments Strip -->
+      <div class="safety-strip">
+        <div class="safety-strip-item">
+          <span class="mono-tag on-dark cyan">01</span>
+          <strong data-i18n="sp1t">女性身份认证机制</strong>
+          <span data-i18n="sp1d">真人核验与认证标识，过滤虚假与非目标账号</span>
+        </div>
+        <div class="safety-strip-item">
+          <span class="mono-tag on-dark cyan">02</span>
+          <strong data-i18n="sp2t">多层次数据加密保护</strong>
+          <span data-i18n="sp2d">传输与存储加密防护，保障聊天与资料安全</span>
+        </div>
+        <div class="safety-strip-item">
+          <span class="mono-tag on-dark cyan">03</span>
+          <strong data-i18n="sp3t">用户数据控制权</strong>
+          <span data-i18n="sp3d">支持距离隐藏、隐身浏览与随时自主注销</span>
+        </div>
+        <div class="safety-strip-item">
+          <span class="mono-tag on-dark cyan">04</span>
+          <strong data-i18n="sp4t">严格数据共享限制</strong>
+          <span data-i18n="sp4d">绝不出售用户隐私，仅在合规必要范围内使用</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- LOWER LIGHT BAND: Asymmetric FAQ + Full-Width Hairline Live Radio -->
+  <!-- LOWER LIGHT BAND: Minimalist Swiss 12-Column Grid FAQ -->
   <div class="light-band-bottom" id="lightBandBottom">
-
-    <!-- 5. FAQ (Plan A — Hozon Asymmetric 2-Column Editorial) -->
     <section class="sec-faq" id="faq">
       <div class="container">
-        <div class="faq-asym">
-          <div class="faq-sticky">
-            <div class="mono-tag cyan" data-i18n="faqKicker">04 / FAQ</div>
-            <h2 class="faq-h2">
-              <span data-i18n="faqH2a">你可能</span>
-              <span class="light" data-i18n="faqH2b">想了解的问题。</span>
-            </h2>
-            <p class="faq-note" data-i18n="faqNote">
-              这里整理了关于热拉 6.0、品牌沿革、女性安全认证与设备下载的 4 个核心回答；更多细则可在完整知识库查看。
-            </p>
-            <a class="hairline-link" href="/faq" onclick="event.preventDefault(); openQr()">
-              <span data-i18n="faqMore">查看全部常见问题 (/faq)</span> →
-            </a>
-          </div>
-
-          <div class="faq-ledger">
-            <div class="faq-row open">
-              <button class="faq-trigger" onclick="toggleFaq(this)">
-                <span class="faq-idx">01</span>
-                <span class="faq-q-text" data-i18n="q1">热拉（the L）和以前的 Rela 是同一个 App 吗？</span>
-                <span class="faq-plus">+</span>
-              </button>
-              <div class="faq-panel"><div class="faq-panel-inner">
-                <p data-i18n="a1">是的。热拉成立于 2014 年，曾用名「Rela」，现正式品牌名为「热拉 / the L」，由杭州热澜科技有限公司运营，目前最新大版本为 6.0。</p>
-              </div></div>
-            </div>
-
-            <div class="faq-row">
-              <button class="faq-trigger" onclick="toggleFaq(this)">
-                <span class="faq-idx">02</span>
-                <span class="faq-q-text" data-i18n="q2">热拉如何保障女性社区的真实与安全？</span>
-                <span class="faq-plus">+</span>
-              </button>
-              <div class="faq-panel"><div class="faq-panel-inner">
-                <p data-i18n="a2">热拉提供专属女性身份认证体系（通过后展示认证 V 标识）、距离隐藏与隐身保护、24 小时社区审核与违法不良信息举报通道，确保安全纯粹的多元女性社交环境。</p>
-              </div></div>
-            </div>
-
-            <div class="faq-row">
-              <button class="faq-trigger" onclick="toggleFaq(this)">
-                <span class="faq-idx">03</span>
-                <span class="faq-q-text" data-i18n="q3">热拉 6.0 版本主要升级了什么？</span>
-                <span class="faq-plus">+</span>
-              </button>
-              <div class="faq-panel"><div class="faq-panel-inner">
-                <p data-i18n="a3">6.0 版本全面焕新轻盈界面，新增「夜间模式」「即时心情回应」「修改 The L ID」「用户备注」及更清爽的交友首页（假装情侣、心动闪聊、划卡速配与附近筛选）。</p>
-              </div></div>
-            </div>
-
-            <div class="faq-row">
-              <button class="faq-trigger" onclick="toggleFaq(this)">
-                <span class="faq-idx">04</span>
-                <span class="faq-q-text" data-i18n="q4">支持哪些设备下载？手机和电脑访问有什么区别？</span>
-                <span class="faq-plus">+</span>
-              </button>
-              <div class="faq-panel"><div class="faq-panel-inner">
-                <p data-i18n="a4">支持 iOS（App Store）、Android 各大应用商店及 Google Play，同时提供 macOS 桌面客户端。手机访问官网将自动匹配对应商店，电脑访问可直接扫码下载手机版。</p>
-              </div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. FEATURED LIVE (Full-Width 1px Hairline Radio Ledger — Zero Cards!) -->
-    <section class="sec-live" id="live">
-      <div class="container">
-        <div class="live-top-bar">
-          <div>
-            <div class="mono-tag cyan">
-              <span class="pulse-dot"></span>
-              <span data-i18n="liveBadge">05 / LIVE AUDIO &amp; VOICE PARTIES</span>
-            </div>
-            <h2 class="live-title" data-i18n-html="liveH2">听见此刻，<span class="light">她的声音。</span></h2>
-          </div>
-          <a class="hairline-link" style="margin-top:0;" href="/lives/" onclick="event.preventDefault(); openQr()">
-            <span data-i18n="liveAll">进入全部直播间</span> →
-          </a>
+        <div class="swiss-head">
+          <h2 class="swiss-head-title" data-i18n="faqTitle">FAQ</h2>
+          <span class="swiss-head-meta">01 — 04</span>
+          <a class="swiss-head-link" href="/faq" onclick="event.preventDefault(); openQr()" data-i18n="faqMore">全部问题 →</a>
         </div>
 
-        <div class="live-list">
-          <div class="live-row" onclick="openQr()">
-            <span class="live-idx">01</span>
-            <div>
-              <div class="live-room-name" data-i18n="l1Title">深夜吉他弹唱 · 点歌台</div>
-              <div class="live-room-sub" data-i18n="l1Sub">随时连麦点一首喜欢的歌，陪你度过松弛夜晚</div>
-            </div>
-            <span class="live-channel-tag" data-i18n="l1Tag">ACOUSTIC / 唱歌房</span>
-            <div class="live-right">
-              <span data-i18n="l1Meta">1,284 在线</span>
-              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            </div>
+        <div class="swiss-faq-list">
+          <div class="faq-row open">
+            <button class="faq-trigger" onclick="toggleFaq(this)">
+              <span class="faq-idx">01</span>
+              <span class="faq-q-text" data-i18n="q1">热拉（the L）和以前的 Rela 是同一个 App 吗？</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p data-i18n="a1">是的。热拉成立于 2014 年，曾用名「Rela」，现正式品牌名为「热拉 / the L」，由杭州热澜科技有限公司运营，目前最新大版本为 6.0。</p>
+            </div></div>
           </div>
 
-          <div class="live-row" onclick="openQr()">
-            <span class="live-idx">02</span>
-            <div>
-              <div class="live-room-name" data-i18n="l2Title">下班后的松弛聊天室</div>
-              <div class="live-room-sub" data-i18n="l2Sub">聊生活、聊电影、聊今天发生的小事，零压力互动</div>
-            </div>
-            <span class="live-channel-tag" data-i18n="l2Tag">CHILL / 情绪树洞</span>
-            <div class="live-right">
-              <span data-i18n="l2Meta">962 在线</span>
-              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            </div>
+          <div class="faq-row">
+            <button class="faq-trigger" onclick="toggleFaq(this)">
+              <span class="faq-idx">02</span>
+              <span class="faq-q-text" data-i18n="q2">热拉如何保障女性社区的真实与安全？</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p data-i18n="a2">热拉提供专属女性身份认证体系（通过后展示认证 V 标识）、距离隐藏与隐身保护、24 小时社区审核与违法不良信息举报通道，确保安全纯粹的多元女性社交环境。</p>
+            </div></div>
           </div>
 
-          <div class="live-row" onclick="openQr()">
-            <span class="live-idx">03</span>
-            <div>
-              <div class="live-room-name" data-i18n="l3Title">周末约看展 · 城市扩列派对</div>
-              <div class="live-room-sub" data-i18n="l3Sub">认识同城同频的新朋友，把线上陪伴延伸到线下</div>
-            </div>
-            <span class="live-channel-tag" data-i18n="l3Tag">LOCAL / 同城派对</span>
-            <div class="live-right">
-              <span data-i18n="l3Meta">645 在线</span>
-              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            </div>
+          <div class="faq-row">
+            <button class="faq-trigger" onclick="toggleFaq(this)">
+              <span class="faq-idx">03</span>
+              <span class="faq-q-text" data-i18n="q3">热拉 6.0 版本主要升级了什么？</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p data-i18n="a3">6.0 版本全面焕新轻盈界面，新增「夜间模式」「即时心情回应」「修改 The L ID」「用户备注」及更清爽的交友首页（假装情侣、心动闪聊、划卡速配与附近筛选）。</p>
+            </div></div>
           </div>
 
-          <div class="live-row" onclick="openQr()">
-            <span class="live-idx">04</span>
-            <div>
-              <div class="live-room-name" data-i18n="l4Title">晚安电台 · 读一页书再睡</div>
-              <div class="live-room-sub" data-i18n="l4Sub">温柔声线伴读，把一天的疲惫慢慢放下来</div>
-            </div>
-            <span class="live-channel-tag" data-i18n="l4Tag">RADIO / 晚安伴读</span>
-            <div class="live-right">
-              <span data-i18n="l4Meta">518 在线</span>
-              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            </div>
+          <div class="faq-row">
+            <button class="faq-trigger" onclick="toggleFaq(this)">
+              <span class="faq-idx">04</span>
+              <span class="faq-q-text" data-i18n="q4">支持哪些设备下载？手机和电脑访问有什么区别？</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p data-i18n="a4">支持 iOS（App Store）、Android 各大应用商店及 Google Play，同时提供 macOS 桌面客户端。手机访问官网将自动匹配对应商店，电脑访问可直接扫码下载手机版。</p>
+            </div></div>
           </div>
         </div>
       </div>
@@ -1753,32 +1575,32 @@
       document.getElementById('swDist').classList.toggle('on', privacyState.dist);
       document.getElementById('swGhost').classList.toggle('on', privacyState.ghost);
 
+      const card = document.getElementById('livePortraitCard');
+      card.classList.toggle('ghost-on', privacyState.ghost);
+
       const badge = document.getElementById('labBadge');
       badge.classList.toggle('off', !privacyState.verify);
       badge.textContent = lang === 'zh'
-        ? (privacyState.verify ? '✓ 已认证' : '未展示认证')
+        ? (privacyState.verify ? '✓ 女性已认证' : '未展示认证')
         : (privacyState.verify ? '✓ Verified' : 'Hidden');
 
       const dot = document.getElementById('labDot');
       dot.classList.toggle('incognito', privacyState.ghost);
 
+      const statusText = document.getElementById('labStatusText');
+      statusText.textContent = lang === 'zh'
+        ? (privacyState.ghost ? '隐身守护中' : '当前活跃')
+        : (privacyState.ghost ? 'Incognito on' : 'Active now');
+
       const meta = document.getElementById('labMeta');
       if (lang === 'zh') {
-        const distHtml = privacyState.dist
-          ? `<span><span class="strike">321m</span>距离已隐藏</span>`
+        meta.innerHTML = privacyState.dist
+          ? `<span><span class="strike">321m</span>距离已隐藏 · 仅同城可见</span>`
           : `<span>上海 · 321m</span>`;
-        const ghostHtml = privacyState.ghost
-          ? `<span style="color:#4CE6E6;">· 隐身守护中</span>`
-          : `<span>· 当前活跃</span>`;
-        meta.innerHTML = distHtml + ghostHtml;
       } else {
-        const distHtml = privacyState.dist
-          ? `<span><span class="strike">321m</span>Distance hidden</span>`
+        meta.innerHTML = privacyState.dist
+          ? `<span><span class="strike">321m</span>Distance hidden · City only</span>`
           : `<span>Shanghai · 321m</span>`;
-        const ghostHtml = privacyState.ghost
-          ? `<span style="color:#4CE6E6;">· Incognito active</span>`
-          : `<span>· Active now</span>`;
-        meta.innerHTML = distHtml + ghostHtml;
       }
     }
     function togglePrivacy(key) {
@@ -1802,8 +1624,8 @@
         k3: "04 / DARK MODE & TRUST", t3a: "专属守护，", t3b: "昼夜都自在。",
         d3: "女性身份认证标识与 6.0 全新夜间模式，无论白天还是深夜，这里始终安全而舒适。",
         aboutKicker: "02 / ABOUT THE L · 关于热拉",
-        hl1: "始于 2014", hl2: "，陪", hl3: "2000 万+", hl4: "多元女性，",
-        hl5: "在全球", hl6: "163 个国家", hlChip: "● 上海 · 东京 · 伦敦", hl7: "自然相遇。",
+        hl1: "始于 2014", hl2: "两千万", hl4: "多元女性",
+        hl5: "在", hl6: "163 个国家", hlChip: "● 上海 · 东京 · 伦敦", hl7: "自然相遇。",
         c1t: "12 年纯粹陪伴", c1d: "专注多元女性垂直社交社区",
         c2tag: "#海边 · 6.0 实稿", c2t: "2000 万+ 真实切片", c2d: "日志、话题与日常在这里发生",
         c3tag: "✓ 女性认证守护", c3t: "163 个国家与地区", c3d: "无论在哪，都有同频的她",
@@ -1855,7 +1677,7 @@
         k3: "04 / DARK MODE & TRUST", t3a: "Built for trust,", t3b: "day and night.",
         d3: "Women's identity verification and the all-new 6.0 Dark Mode keep every moment calm and comfortable.",
         aboutKicker: "02 / ABOUT THE L",
-        hl1: "Since 2014", hl2: ", connecting", hl3: "20M+", hl4: "queer women",
+        hl1: "Since 2014", hl2: "20M+", hl4: "queer women",
         hl5: "across", hl6: "163 regions", hlChip: "● Shanghai · Tokyo · London", hl7: "naturally.",
         c1t: "12 Years Dedicated", c1d: "A lasting space built for queer women",
         c2tag: "#Seaside · 6.0 UI", c2t: "20M+ Real Moments", c2d: "Daily journals, topics, and genuine warmth",
@@ -1995,12 +1817,39 @@
         });
       });
 
-      // 4. Pinned 6.0 iPhone 4-Beat Scroll Choreography
-      const dots = document.querySelectorAll('.rail-dot');
-      gsap.set('#copy-0', { opacity: 1, y: 0 });
-      gsap.set(['#copy-1', '#copy-2', '#copy-3'], { opacity: 0, y: 36 });
-      gsap.set('#phoneChassis', { y: 24, scale: 0.96 });
+      // 4. Pre-Pin Smooth Camera Zoom-In (Silky Hero -> Phone Lock Transition)
+      gsap.set(['#copy-1', '#copy-2', '#copy-3'], { opacity: 0, y: 32 });
+      gsap.fromTo('#phoneChassis',
+        { scale: 0.78, y: 110 },
+        {
+          scale: 1,
+          y: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#lightBandTop',
+            start: 'top bottom',
+            end: 'top top',
+            scrub: 0.75
+          }
+        }
+      );
+      gsap.fromTo('#copy-0',
+        { opacity: 0, y: 36 },
+        {
+          opacity: 1,
+          y: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#lightBandTop',
+            start: 'top 62%',
+            end: 'top top',
+            scrub: 0.75
+          }
+        }
+      );
 
+      // 5. Pinned 6.0 iPhone 4-Beat Scroll Choreography (Pure Crisp Front-Facing — Zero Flat-3D Tilt!)
+      const dots = document.querySelectorAll('.rail-dot');
       const storyTl = gsap.timeline({
         scrollTrigger: {
           trigger: '#pinStage',
@@ -2018,34 +1867,29 @@
       });
       pinTrigger = storyTl.scrollTrigger;
 
-      storyTl.to('#phoneChassis', { y: 0, scale: 1, duration: 0.35, ease: 'power2.out' }, 0);
-
       // 0 -> 1
       storyTl
-        .to('#copy-0', { opacity: 0, y: -34, duration: 0.5, ease: 'power2.inOut' }, 0.7)
-        .to('#screen-0', { opacity: 0, scale: 0.97, duration: 0.65, ease: 'power2.inOut' }, 0.75)
-        .to('#screen-1', { opacity: 1, scale: 1, duration: 0.65, ease: 'power2.out' }, 0.78)
-        .to('#phoneChassis', { rotateY: -4, duration: 0.65, ease: 'sine.inOut' }, 0.75)
-        .to('#phoneAura', { background: 'radial-gradient(circle, rgba(67, 203, 228, 0.16) 0%, rgba(67, 203, 228, 0) 68%)', scale: 1.08, duration: 0.65 }, 0.78)
-        .to('#copy-1', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 0.92);
+        .to('#copy-0', { opacity: 0, y: -32, duration: 0.5, ease: 'power2.inOut' }, 0.65)
+        .to('#screen-0', { opacity: 0, scale: 0.98, duration: 0.6, ease: 'power2.inOut' }, 0.7)
+        .to('#screen-1', { opacity: 1, scale: 1, duration: 0.6, ease: 'power2.out' }, 0.74)
+        .to('#phoneAura', { background: 'radial-gradient(circle, rgba(67, 203, 228, 0.16) 0%, rgba(67, 203, 228, 0) 68%)', scale: 1.08, duration: 0.6 }, 0.74)
+        .to('#copy-1', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 0.88);
 
       // 1 -> 2
       storyTl
-        .to('#copy-1', { opacity: 0, y: -34, duration: 0.5, ease: 'power2.inOut' }, 1.85)
-        .to('#screen-1', { opacity: 0, scale: 0.97, duration: 0.65, ease: 'power2.inOut' }, 1.9)
-        .to('#screen-2', { opacity: 1, scale: 1, duration: 0.65, ease: 'power2.out' }, 1.93)
-        .to('#phoneChassis', { rotateY: 4, duration: 0.65, ease: 'sine.inOut' }, 1.9)
-        .to('#phoneAura', { background: 'radial-gradient(circle, rgba(255, 211, 78, 0.16) 0%, rgba(255, 211, 78, 0) 68%)', scale: 1.0, duration: 0.65 }, 1.93)
-        .to('#copy-2', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 2.07);
+        .to('#copy-1', { opacity: 0, y: -32, duration: 0.5, ease: 'power2.inOut' }, 1.8)
+        .to('#screen-1', { opacity: 0, scale: 0.98, duration: 0.6, ease: 'power2.inOut' }, 1.85)
+        .to('#screen-2', { opacity: 1, scale: 1, duration: 0.6, ease: 'power2.out' }, 1.89)
+        .to('#phoneAura', { background: 'radial-gradient(circle, rgba(255, 211, 78, 0.16) 0%, rgba(255, 211, 78, 0) 68%)', scale: 1.0, duration: 0.6 }, 1.89)
+        .to('#copy-2', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 2.03);
 
       // 2 -> 3
       storyTl
-        .to('#copy-2', { opacity: 0, y: -34, duration: 0.5, ease: 'power2.inOut' }, 3.0)
-        .to('#screen-2', { opacity: 0, scale: 0.97, duration: 0.65, ease: 'power2.inOut' }, 3.05)
-        .to('#screen-3', { opacity: 1, scale: 1, duration: 0.65, ease: 'power2.out' }, 3.08)
-        .to('#phoneChassis', { rotateY: 0, scale: 1.02, duration: 0.65, ease: 'sine.inOut' }, 3.05)
-        .to('#phoneAura', { background: 'radial-gradient(circle, rgba(20, 204, 204, 0.24) 0%, rgba(21, 41, 44, 0.08) 46%, rgba(21, 41, 44, 0) 70%)', scale: 1.18, duration: 0.65 }, 3.08)
-        .to('#copy-3', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 3.22)
+        .to('#copy-2', { opacity: 0, y: -32, duration: 0.5, ease: 'power2.inOut' }, 2.95)
+        .to('#screen-2', { opacity: 0, scale: 0.98, duration: 0.6, ease: 'power2.inOut' }, 3.0)
+        .to('#screen-3', { opacity: 1, scale: 1, duration: 0.6, ease: 'power2.out' }, 3.04)
+        .to('#phoneAura', { background: 'radial-gradient(circle, rgba(20, 204, 204, 0.24) 0%, rgba(21, 41, 44, 0.08) 46%, rgba(21, 41, 44, 0) 70%)', scale: 1.18, duration: 0.6 }, 3.04)
+        .to('#copy-3', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 3.18)
         .to({}, { duration: 0.55 });
 
       // 5. Option A: Flashquad-Grade Inline Visual Headline + Spring Chips + Fan-Out Tilted Collage & Inner Parallax
