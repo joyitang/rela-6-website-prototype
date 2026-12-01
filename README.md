@@ -16,5 +16,3 @@
 python3 -m http.server 8765
 # 浏览器打开 http://localhost:8765/
 ```
-
-> 本仓库为 **Private 私有仓库**，内含 6.0 未上线设计稿素材，请勿转为 Public。
