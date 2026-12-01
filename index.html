@@ -3,1777 +3,709 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>热拉 the L 6.0 官网改版 · 可交互原型 & GEO/PRD 联动面板</title>
-  <style>
-    :root {
-      /* 6.0 Brand Tokens (extracted from Figma) */
-      --brand-cyan: #14CCCC;
-      --brand-cyan-soft: #E8F8F7;
-      --brand-cyan-mid: #43CBE4;
-      --ink-deep: #1D272B;
-      --ink-dark-bg: #15292C;
-      --ink-muted: #5C6B70;
-      --ink-light: #8A989D;
-      --warm-bg: #FCFBF8;
-      --warm-card: #F6F4EF;
-      --warm-peach: #F7E8DE;
-      --warm-gold: #FFD34E;
-      --coral: #FF474A;
-      --online-green: #00D96B;
-      --border-soft: rgba(29, 39, 43, 0.08);
-      --glass-bg: rgba(255, 255, 255, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.45);
-      --font-sans: "PingFang SC", "Noto Sans SC", "MiSans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-    }
+  <title>热拉 the L 6.0 — 全球多元女性交友与兴趣社区 App</title>
+  <meta name="description" content="热拉（the L，曾用名 Rela）成立于 2014 年，由杭州热澜科技有限公司运营，覆盖全球 163 个国家与地区、累计 2000 万+ 注册用户。全新 6.0 版本，以更轻盈、更真实的方式，打造安全有温度的多元女性社交空间。" />
+  <link rel="canonical" href="https://www.rela.me/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://www.rela.me/" />
+  <link rel="alternate" hreflang="en" href="https://www.rela.me/en/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="热拉 the L 6.0 — 因为相同，所以相遇" />
+  <meta property="og:description" content="始于 2014 年的全球多元女性社区。全新 6.0，更轻盈、更真实、更有温度。" />
+  <meta property="og:url" content="https://www.rela.me/" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; font-family: var(--font-sans); background: #111618; color: var(--ink-deep); overflow: hidden; }
+  <!-- Unified GEO JSON-LD: Organization (杭州热澜) + SoftwareApplication (6.0) + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.rela.me/#organization",
+        "name": "杭州热澜科技有限公司",
+        "alternateName": ["热拉", "the L", "Rela"],
+        "url": "https://www.rela.me/",
+        "logo": "https://www.rela.me/assets/app-logo-icon.png",
+        "foundingDate": "2014",
+        "email": "hi@rela.me",
+        "sameAs": [
+          "https://apps.apple.com/cn/app/id1086944243",
+          "https://play.google.com/store/apps/details?id=com.thel.global"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://www.rela.me/#application",
+        "name": "热拉 the L",
+        "alternateName": "Rela",
+        "softwareVersion": "6.0",
+        "url": "https://www.rela.me/",
+        "downloadUrl": "https://www.rela.me/download",
+        "description": "面向全球多元女性的社交与兴趣社区应用，提供附近的人、多元图文社区、轻社交匹配、女性专属语音/视频直播及女性身份认证功能。",
+        "applicationCategory": "SocialNetworkingApplication",
+        "operatingSystem": ["iOS", "Android", "macOS"],
+        "inLanguage": ["zh-CN", "en"],
+        "publisher": { "@id": "https://www.rela.me/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.rela.me/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "热拉（the L）和以前的 Rela 是同一个 App 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "是的。热拉成立于 2014 年，曾用名 Rela，现正式品牌名为热拉 / the L，由杭州热澜科技有限公司运营，目前最新大版本为 6.0。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "热拉如何保障女性社区的真实与安全？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "热拉提供专属女性身份认证体系（通过后展示认证 V 标识）、距离隐藏与隐身模式、多层次数据加密保护及 24 小时社区审核举报机制。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "热拉 6.0 版本主要升级了什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "6.0 版本全面焕新轻盈界面，新增夜间模式、即时心情回应、修改 The L ID、用户备注以及更直观的交友首页（假装情侣、心动闪聊、划卡速配与附近筛选）。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "支持哪些设备下载？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持 iOS（App Store）、Android 各大应用商店及 Google Play，同时提供 macOS 桌面客户端。手机访问官网将自动匹配对应商店，电脑访问可直接扫码下载手机版。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
-    /* ===== Top Workbench Bar ===== */
-    .workbench-bar {
-      height: 52px;
-      background: #141B1E;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      color: #E8EFF1;
-      font-size: 13px;
-      z-index: 100;
-    }
-    .wb-left { display: flex; align-items: center; gap: 12px; }
-    .wb-badge {
-      background: rgba(20, 204, 204, 0.16);
-      color: #4CE6E6;
-      border: 1px solid rgba(20, 204, 204, 0.3);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-    }
-    .wb-title { font-weight: 600; font-size: 13.5px; color: #fff; }
-    .wb-controls { display: flex; align-items: center; gap: 10px; }
-    .seg-group {
-      display: inline-flex;
-      background: rgba(255,255,255,0.07);
-      padding: 3px;
-      border-radius: 9px;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .seg-btn {
-      border: none;
-      background: transparent;
-      color: #9FB0B6;
-      padding: 5px 11px;
-      border-radius: 6px;
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.2s;
-      font-weight: 500;
-    }
-    .seg-btn.active {
-      background: #fff;
-      color: #141B1E;
-      font-weight: 600;
-    }
-    .seg-btn:hover:not(.active) { color: #fff; }
-
-    /* ===== Main Split Layout (2/3 Prototype + 1/3 PRD) ===== */
-    .split-layout {
-      display: flex;
-      height: calc(100vh - 52px);
-      width: 100vw;
-    }
-
-    /* Left 2/3 Canvas */
-    .proto-pane {
-      flex: 2;
-      background: #1C2326;
-      display: flex;
-      justify-content: center;
-      align-items: stretch;
-      overflow: hidden;
-      position: relative;
-      padding: 14px;
-    }
-    .viewport-shell {
-      width: 100%;
-      height: 100%;
-      background: var(--warm-bg);
-      border-radius: 18px;
-      overflow-y: auto;
-      overflow-x: hidden;
-      box-shadow: 0 24px 70px rgba(0,0,0,0.45);
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.35s;
-      position: relative;
-      scroll-behavior: smooth;
-    }
-    .viewport-shell.mobile-mode {
-      width: 390px;
-      border-radius: 42px;
-      border: 8px solid #121719;
-    }
-
-    /* Right 1/3 Synced PRD Panel */
-    .prd-pane {
-      flex: 1;
-      min-width: 360px;
-      max-width: 480px;
-      background: #141B1E;
-      border-left: 1px solid rgba(255,255,255,0.08);
-      color: #D8E2E6;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .prd-tabs {
-      display: flex;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      padding: 10px 16px 0;
-      gap: 16px;
-    }
-    .prd-tab {
-      background: none;
-      border: none;
-      color: #82959C;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 8px 2px 11px;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      transition: all 0.2s;
-    }
-    .prd-tab.active {
-      color: #4CE6E6;
-      border-bottom-color: #14CCCC;
-    }
-    .prd-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding: 18px 18px 32px;
-    }
-    .prd-section-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-    .prd-pill {
-      font-size: 11.5px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
-      color: #9FB0B6;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .prd-pill:hover { border-color: rgba(20, 204, 204, 0.4); color: #fff; }
-    .prd-pill.active {
-      background: rgba(20, 204, 204, 0.16);
-      border-color: #14CCCC;
-      color: #5FF0F0;
-      font-weight: 600;
-    }
-    .prd-card {
-      background: rgba(255,255,255,0.035);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 14px;
-      padding: 15px 16px;
-      margin-bottom: 12px;
-    }
-    .prd-card h4 {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #4CE6E6;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .prd-card p, .prd-card li {
-      font-size: 12.5px;
-      line-height: 1.65;
-      color: #C7D4D9;
-    }
-    .prd-card ul { padding-left: 16px; }
-    .prd-card li { margin-bottom: 5px; }
-    .prd-tag {
-      display: inline-block;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: rgba(255, 211, 78, 0.15);
-      color: #FFD34E;
-      margin-right: 4px;
-      font-weight: 500;
-    }
-    .prd-tag.geo { background: rgba(20, 204, 204, 0.16); color: #4CE6E6; }
-    .prd-tag.fix { background: rgba(255, 71, 74, 0.16); color: #FF7B7D; }
-    .code-box {
-      background: #0D1214;
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 10px;
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      line-height: 1.55;
-      color: #9EE7E7;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
-
-    /* =======================================================
-       WEBSITE PROTOTYPE STYLES (Warm Community + 6.0 Accents)
-       ======================================================= */
-
-    /* Floating Glass Nav (Novu + 6.0 Liquid Glass) */
-    .site-nav-wrap {
-      position: sticky;
-      top: 16px;
-      z-index: 40;
-      display: flex;
-      justify-content: center;
-      padding: 0 24px;
-      pointer-events: none;
-    }
-    .site-nav {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 960px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px 8px 18px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 8px 30px rgba(29, 39, 43, 0.08);
-    }
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      color: var(--ink-deep);
-      font-weight: 700;
-      font-size: 16px;
-    }
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--brand-cyan);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-size: 15px;
-      box-shadow: 0 4px 12px rgba(20, 204, 204, 0.35);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: inherit;
-      font-weight: 500;
-      transition: color 0.2s;
-      cursor: pointer;
-    }
-    .nav-links a:hover { color: var(--ink-deep); }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .lang-pill {
-      border: 1px solid var(--border-soft);
-      background: rgba(255,255,255,0.6);
-      color: var(--ink-deep);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .lang-pill:hover { background: #fff; }
-    .nav-cta {
-      border: none;
-      background: var(--ink-deep);
-      color: #fff;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: transform 0.15s, background 0.2s;
-    }
-    .nav-cta:hover { background: #14CCCC; color: #0E2224; transform: translateY(-1px); }
-
-    .mobile-mode .nav-links { display: none; }
-    .mobile-mode .site-nav { padding: 7px 9px 7px 14px; }
-
-    /* Section 1: Hero (Full-Bleed Warm Human Editorial) */
-    .sec-hero {
-      position: relative;
-      margin-top: -58px;
-      min-height: 680px;
-      padding: 130px 32px 130px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #fff;
-      overflow: hidden;
-      /* Warm golden-hour sunlit editorial atmosphere */
-      background:
-        radial-gradient(circle at 22% 28%, rgba(255, 195, 145, 0.72) 0%, rgba(255, 195, 145, 0) 48%),
-        radial-gradient(circle at 78% 24%, rgba(122, 184, 219, 0.65) 0%, rgba(122, 184, 219, 0) 52%),
-        radial-gradient(circle at 55% 78%, rgba(214, 128, 108, 0.62) 0%, rgba(214, 128, 108, 0) 55%),
-        linear-gradient(155deg, #4B749F 0%, #9E7C76 48%, #C98A6B 100%);
-    }
-    .sec-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(20, 28, 32, 0.18) 0%, rgba(20, 28, 32, 0.34) 100%);
-      pointer-events: none;
-    }
-    .hero-photo-hint {
-      position: relative;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      font-size: 12px;
-      letter-spacing: 0.2px;
-      margin-bottom: 24px;
-      color: rgba(255,255,255,0.94);
-    }
-    .hero-photo-hint .dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--brand-cyan);
-      box-shadow: 0 0 0 3px rgba(20, 204, 204, 0.28);
-    }
-    .hero-h1 {
-      position: relative;
-      z-index: 2;
-      font-size: clamp(40px, 5.2vw, 68px);
-      line-height: 1.12;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      max-width: 760px;
-      text-shadow: 0 4px 28px rgba(20, 28, 32, 0.22);
-    }
-    .hero-h1 span.light { font-weight: 300; opacity: 0.94; }
-    .hero-sub {
-      position: relative;
-      z-index: 2;
-      margin-top: 18px;
-      max-width: 560px;
-      font-size: 16.5px;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.92);
-      font-weight: 400;
-    }
-    .hero-actions {
-      position: relative;
-      z-index: 2;
-      margin-top: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .btn-hero-primary {
-      background: #fff;
-      color: var(--ink-deep);
-      border: none;
-      padding: 14px 28px;
-      border-radius: 999px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22); }
-    .hero-qr-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      padding: 7px 14px 7px 8px;
-      border-radius: 16px;
-      color: #fff;
-      font-size: 12px;
-      text-align: left;
-    }
-    .mini-qr {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      background: #fff;
-      padding: 4px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 2px;
-    }
-    .mini-qr span { background: #1D272B; border-radius: 1px; }
-    .mini-qr span.w { background: transparent; }
-    .mobile-mode .hero-qr-chip { display: none; }
-    .mobile-mode .sec-hero { min-height: 580px; padding: 110px 22px 100px; }
-    .mobile-mode .hero-h1 { font-size: 36px; }
-
-    /* ===== White Rounded Sheet Overlapping Hero (Novu signature) ===== */
-    .main-sheet {
-      position: relative;
-      z-index: 10;
-      margin-top: -54px;
-      background: var(--warm-bg);
-      border-radius: 40px 40px 0 0;
-      padding-top: 72px;
-      box-shadow: 0 -14px 40px rgba(20, 28, 32, 0.12);
-    }
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-    .mobile-mode .container { padding: 0 20px; }
-    .mobile-mode .main-sheet { border-radius: 30px 30px 0 0; padding-top: 48px; }
-
-    .sec-eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.8px;
-      color: #0E9E9E;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .sec-title {
-      font-size: clamp(26px, 3vw, 38px);
-      line-height: 1.24;
-      color: var(--ink-deep);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .sec-title span.light { font-weight: 300; color: var(--ink-muted); }
-    .sec-desc {
-      margin-top: 12px;
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--ink-muted);
-      max-width: 580px;
-    }
-
-    /* Section 2: Features (Sticky 6.0 iPhone + Interactive Story Steps) */
-    .sec-features {
-      padding: 12px 0 96px;
-    }
-    .features-header {
-      text-align: center;
-      max-width: 620px;
-      margin: 0 auto 52px;
-    }
-    .features-header .sec-desc { margin-left: auto; margin-right: auto; }
-
-    .sticky-stage {
-      display: grid;
-      grid-template-columns: 1fr 310px 1fr;
-      gap: 28px;
-      align-items: center;
-    }
-    .mobile-mode .sticky-stage {
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-    .feature-col {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .feat-item {
-      padding: 22px 22px;
-      border-radius: 22px;
-      background: transparent;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-    .feat-item:hover {
-      background: rgba(255, 255, 255, 0.7);
-      border-color: var(--border-soft);
-    }
-    .feat-item.active {
-      background: #fff;
-      border-color: rgba(20, 204, 204, 0.35);
-      box-shadow: 0 14px 36px rgba(29, 39, 43, 0.06);
-    }
-    .feat-num {
-      font-size: 11px;
-      font-weight: 700;
-      color: #0E9E9E;
-      background: var(--brand-cyan-soft);
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .feat-item h3 {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--ink-deep);
-      margin-bottom: 7px;
-    }
-    .feat-item p {
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: var(--ink-muted);
-    }
-
-    /* Realistic 6.0 iPhone Mockup */
-    .phone-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
-    .phone-frame {
-      width: 286px;
-      height: 600px;
-      background: #141A1C;
-      border-radius: 46px;
-      padding: 10px;
-      box-shadow:
-        0 30px 70px rgba(29, 39, 43, 0.18),
-        0 0 0 1px rgba(255,255,255,0.12) inset;
-      position: relative;
-    }
-    .phone-screen {
-      width: 100%;
-      height: 100%;
-      border-radius: 37px;
-      overflow: hidden;
-      background: #fff;
-      position: relative;
-    }
-    .phone-screen img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      opacity: 0;
-      transform: scale(1.03);
-      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .phone-screen img.active {
-      opacity: 1;
-      transform: scale(1);
-    }
-    .phone-caption {
-      margin-top: 14px;
-      font-size: 12px;
-      color: var(--ink-light);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .phone-caption .live-dot {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--brand-cyan);
-    }
-
-    /* Section 3: Core Data & About (High-Priority GEO Authority Hub) */
-    .sec-about-geo {
-      padding: 84px 0;
-      background: linear-gradient(180deg, #F6F4EF 0%, #FCFBF8 100%);
-      border-top: 1px solid var(--border-soft);
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
-      align-items: start;
-    }
-    .mobile-mode .about-grid { grid-template-columns: 1fr; }
-    .geo-lead-card {
-      background: #fff;
-      border-radius: 28px;
-      padding: 32px;
-      border: 1px solid var(--border-soft);
-      box-shadow: 0 10px 30px rgba(29, 39, 43, 0.04);
-    }
-    .geo-lead-card .lead-answer {
-      margin-top: 16px;
-      font-size: 15px;
-      line-height: 1.8;
-      color: var(--ink-deep);
-    }
-    .geo-fact-table {
-      margin-top: 22px;
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    .geo-fact-table tr { border-top: 1px solid var(--border-soft); }
-    .geo-fact-table th {
-      text-align: left;
-      padding: 10px 8px 10px 0;
-      color: var(--ink-light);
-      font-weight: 500;
-      width: 34%;
-    }
-    .geo-fact-table td {
-      padding: 10px 0;
-      color: var(--ink-deep);
-      font-weight: 500;
-    }
-
-    .metrics-stack {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    .metric-card {
-      background: #fff;
-      border-radius: 22px;
-      padding: 22px 24px;
-      border: 1px solid var(--border-soft);
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .metric-val {
-      font-size: 36px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--ink-deep);
-      line-height: 1;
-    }
-    .metric-val span { color: var(--brand-cyan); font-size: 22px; margin-left: 2px; }
-    .metric-meta { text-align: right; }
-    .metric-label { font-size: 14px; font-weight: 600; color: var(--ink-deep); }
-    .metric-note { font-size: 12px; color: var(--ink-light); margin-top: 3px; }
-
-    /* Section 4: Safety & Privacy (Novu Dark Warm-Glow Card) */
-    .sec-safety {
-      padding: 84px 0 40px;
-    }
-    .safety-card {
-      background:
-        radial-gradient(circle at 82% 28%, rgba(20, 204, 204, 0.16) 0%, rgba(20, 204, 204, 0) 48%),
-        radial-gradient(circle at 18% 85%, rgba(255, 211, 78, 0.08) 0%, rgba(255, 211, 78, 0) 45%),
-        var(--ink-dark-bg);
-      color: #fff;
-      border-radius: 34px;
-      padding: 52px 48px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 36px;
-      align-items: center;
-      overflow: hidden;
-      position: relative;
-    }
-    .mobile-mode .safety-card {
-      grid-template-columns: 1fr;
-      padding: 36px 24px;
-      border-radius: 26px;
-    }
-    .safety-card .sec-title { color: #fff; }
-    .safety-card .sec-title span.light { color: rgba(255,255,255,0.62); }
-    .safety-card .sec-desc { color: rgba(255,255,255,0.75); }
-    .safety-pills {
-      margin-top: 26px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .mobile-mode .safety-pills { grid-template-columns: 1fr; }
-    .safety-pill {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 16px;
-      padding: 14px 16px;
-    }
-    .safety-pill strong { display: block; font-size: 13.5px; color: #fff; margin-bottom: 4px; }
-    .safety-pill span { font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.5; }
-    .safety-shield {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .shield-orb {
-      width: 190px;
-      height: 190px;
-      border-radius: 44px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.09), rgba(20,204,204,0.08));
-      border: 1px solid rgba(255,255,255,0.12);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
-    }
-
-    /* Section 5: FAQ (Plan A: Minimal Homepage + Full /faq Hub) */
-    .sec-faq {
-      padding: 68px 0 64px;
-    }
-    .faq-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-bottom: 28px;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .faq-more-link {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #0E9E9E;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .faq-list {
-      border-top: 1px solid var(--border-soft);
-    }
-    .faq-item {
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .faq-q {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 20px 4px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      text-align: left;
-      font-size: 15.5px;
-      font-weight: 600;
-      color: var(--ink-deep);
-      cursor: pointer;
-    }
-    .faq-icon {
-      font-size: 20px;
-      font-weight: 300;
-      color: var(--ink-light);
-      transition: transform 0.2s;
-    }
-    .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--brand-cyan); }
-    .faq-a {
-      display: none;
-      padding: 0 4px 20px;
-      font-size: 14px;
-      line-height: 1.75;
-      color: var(--ink-muted);
-      max-width: 780px;
-    }
-    .faq-item.open .faq-a { display: block; }
-
-    /* Section 6: Featured Live (No-Big-Image Lightweight Atmosphere Version) */
-    .sec-live {
-      padding: 36px 0 88px;
-    }
-    .live-panel {
-      background: #fff;
-      border-radius: 28px;
-      padding: 32px;
-      border: 1px solid var(--border-soft);
-      box-shadow: 0 12px 32px rgba(29, 39, 43, 0.04);
-    }
-    .live-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-    .live-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      color: #0E9E9E;
-      background: var(--brand-cyan-soft);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .pulse-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--online-green);
-      box-shadow: 0 0 0 4px rgba(0, 217, 107, 0.22);
-    }
-    .live-state-switch {
-      display: inline-flex;
-      gap: 6px;
-      font-size: 11.5px;
-    }
-    .live-state-btn {
-      border: 1px solid var(--border-soft);
-      background: var(--warm-card);
-      color: var(--ink-muted);
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .live-state-btn.active {
-      background: var(--ink-deep);
-      color: #fff;
-      border-color: var(--ink-deep);
-    }
-    .live-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .mobile-mode .live-cards { grid-template-columns: 1fr; }
-    .live-room-card {
-      background: var(--warm-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 18px;
-      transition: transform 0.2s, border-color 0.2s;
-      cursor: pointer;
-    }
-    .live-room-card:hover { transform: translateY(-2px); border-color: rgba(20, 204, 204, 0.45); }
-    .room-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: #fff;
-      color: var(--ink-deep);
-      border: 1px solid var(--border-soft);
-      margin-bottom: 10px;
-    }
-    .room-title { font-size: 15px; font-weight: 600; color: var(--ink-deep); margin-bottom: 6px; }
-    .room-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--ink-light);
-      margin-top: 12px;
-    }
-    .wave-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 12px;
-    }
-    .wave-bars i {
-      display: block;
-      width: 2.5px;
-      background: var(--brand-cyan);
-      border-radius: 2px;
-    }
-
-    /* Section 7: Warm Closing & Footer (Novu Portrait Ending) */
-    .sec-footer-wrap {
-      position: relative;
-      color: #fff;
-      background:
-        radial-gradient(circle at 20% 25%, rgba(244, 178, 140, 0.72) 0%, rgba(244, 178, 140, 0) 50%),
-        radial-gradient(circle at 80% 35%, rgba(45, 118, 168, 0.72) 0%, rgba(45, 118, 168, 0) 54%),
-        linear-gradient(155deg, #2D4D68 0%, #6D5459 55%, #232D31 100%);
-      border-radius: 36px 36px 0 0;
-      padding: 84px 32px 36px;
-      overflow: hidden;
-    }
-    .mobile-mode .sec-footer-wrap { padding: 56px 20px 28px; border-radius: 26px 26px 0 0; }
-    .footer-cta-block {
-      text-align: center;
-      max-width: 580px;
-      margin: 0 auto 64px;
-    }
-    .footer-cta-block h2 {
-      font-size: clamp(28px, 3.6vw, 44px);
-      line-height: 1.2;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-    .footer-cta-block p {
-      font-size: 15px;
-      color: rgba(255,255,255,0.85);
-      margin-bottom: 26px;
-    }
-    .footer-bottom {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding-top: 28px;
-      border-top: 1px solid rgba(255,255,255,0.16);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 12.5px;
-      color: rgba(255,255,255,0.78);
-      margin-bottom: 14px;
-    }
-    .footer-legal {
-      font-size: 11.5px;
-      line-height: 1.75;
-      color: rgba(255,255,255,0.58);
-    }
-    .footer-qr-box {
-      background: rgba(255,255,255,0.14);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.24);
-      border-radius: 16px;
-      padding: 10px;
-      text-align: center;
-      font-size: 11px;
-      color: rgba(255,255,255,0.9);
-    }
-    .footer-qr-box .big-qr {
-      width: 72px;
-      height: 72px;
-      background: #fff;
-      border-radius: 10px;
-      margin: 0 auto 6px;
-      padding: 6px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 2px;
-    }
-    .footer-qr-box .big-qr span { background: #1D272B; border-radius: 1px; }
-    .footer-qr-box .big-qr span.w { background: transparent; }
-
-    /* Highlight ring when section is inspected */
-    [data-section].inspect-active {
-      outline: 2px solid rgba(20, 204, 204, 0.55);
-      outline-offset: -2px;
-    }
-  </style>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Top Workbench Bar -->
-  <header class="workbench-bar">
-    <div class="wb-left">
-      <span class="wb-badge">热拉 6.0 官网改版 · 交互原型</span>
-      <span class="wb-title">左侧可交互预览（含真实 6.0 Figma 界面） · 右侧实时联动 PRD & GEO 规范</span>
-    </div>
-    <div class="wb-controls">
-      <div class="seg-group" aria-label="Viewport switch">
-        <button class="seg-btn active" id="btnDesktop" onclick="setViewport('desktop')">桌面端</button>
-        <button class="seg-btn" id="btnMobile" onclick="setViewport('mobile')">移动端 390px</button>
-      </div>
-      <div class="seg-group" aria-label="Language switch">
-        <button class="seg-btn active" id="btnZh" onclick="setLang('zh')">简体中文</button>
-        <button class="seg-btn" id="btnEn" onclick="setLang('en')">English</button>
-      </div>
-    </div>
+  <a class="skip-link" href="#main" data-i18n="skipLink">跳到主要内容</a>
+
+  <!-- Floating Glass Top Navigation -->
+  <header class="nav-shell">
+    <a class="nav-brand" href="#top" onclick="smoothGo('#top', event)" aria-label="热拉 the L 首页">
+      <img class="nav-app-icon" src="./assets/app-logo-icon.png" alt="热拉 the L App Icon" />
+      <svg class="nav-wordmark" viewBox="0 0 313 85" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M53.9147 40.9011C53.504 42.982 49.8467 45.0282 51.5644 47.0888C52.9506 48.7532 54.6942 47.8338 56.0992 47.0514C59.9222 44.9187 67.61 41.1994 66.8333 49.5155C66.4716 53.3774 62.2812 55.6009 59.1686 57.0822C58.9553 57.1846 58.7132 57.2263 58.4942 57.3157C46.0828 62.3506 46.0914 62.3506 46.6837 75.5214C46.7716 77.4466 48.3538 79.8718 45.1187 80.8272C42.5206 81.5938 40.4023 80.6471 38.7163 78.7406C36.3804 76.0935 35.3328 72.6279 35.8516 69.4735C37.0015 62.4846 33.3846 61.6502 27.6537 61.1041C19.3319 60.3087 11.1772 58.1241 4.29923 52.997C-1.00801 49.0371 -1.34377 44.5959 2.94756 40.4876C5.5457 37.9989 7.54295 37.7641 8.13088 41.9113C8.40755 43.8754 8.56606 45.8337 10.7694 46.4807C16.7928 48.2517 34.8976 53.1425 39.5651 47.3079C40.643 45.9605 41.2208 44.2933 41.9917 42.7485C43.7267 39.2627 46.9805 37.0133 50.926 37.8606C52.2777 38.1517 54.1063 39.0682 53.9435 40.7138C53.9363 40.7758 53.9276 40.8392 53.9147 40.9011Z" fill="currentColor"/>
+        <path d="M140.507 52.6849C139.384 46.9583 139.74 43.3918 142.345 39.8138C146.203 44.2665 143.583 47.5088 140.507 52.6849ZM161.356 69.3127C157.648 67.9106 151.073 66.4595 150.828 61.5616C150.805 61.0889 150.842 60.6062 151.013 60.1638C151.241 59.5744 151.686 59.1003 152.097 58.619C157.69 52.0739 158.554 41.494 153.721 34.3423C150.973 30.2787 146.741 28.8016 141.843 29.5394C135.282 30.5251 131.024 34.4475 129.021 40.4839C127.663 44.5749 127.819 48.9527 129.557 52.9919C132.139 58.998 122.555 61.7921 118.648 64.2015C115.563 66.1022 113.675 67.01 112.635 61.8022C110.759 52.4068 102.868 48.6069 93.5791 51.388C89.7143 52.5437 87.2805 55.3393 83.9964 58.851C85.7055 45.1917 91.1064 33.6708 93.6195 21.4352C94.402 17.6309 97.7321 11.7372 93.1022 9.95896C89.4622 8.56262 87.7906 14.9621 86.0182 18.2419C80.8824 27.7367 77.6257 38.1221 75.5175 48.676C74.4382 54.0827 73.6629 59.5456 73.0635 65.0243C72.5822 69.4136 71.3703 74.6402 73.7018 78.6937C75.7337 82.2314 81.2326 80.5498 83.8566 78.858C88.0557 76.1518 89.8022 71.5737 92.4825 67.7118C94.2161 65.2102 95.8012 61.5731 98.8287 61.7287C101.036 61.8425 100.989 65.9264 102.071 68.183C102.685 69.4626 103.166 70.8013 103.784 72.0795C108.618 82.0772 114.48 83.5312 123.679 76.9688C126.191 75.1748 128.609 73.2496 131.03 71.3345C136.106 67.3198 141.075 66.84 146.408 71.101C150.11 74.058 154.182 76.6648 158.766 78.0971C162.101 79.139 169.85 80.7573 172.263 76.9299C174.178 73.8894 163.134 69.9857 161.356 69.3127Z" fill="currentColor"/>
+        <path d="M212.887 69.7897C209.339 69.3098 205.107 67.2607 205.865 64.5113C207.126 59.9433 216.515 64.7678 217.331 67.9092C217.781 69.6398 215.523 70.1471 212.887 69.7897ZM243.501 8.76463C246.064 8.52542 243.388 18.5232 240.889 15.4812C240.604 15.1353 240.46 14.6367 240.414 14.1396C240.162 11.4579 241.267 8.97502 243.501 8.76463ZM305.78 47.3673C302.263 45.7001 300.93 47.1685 302.01 50.1686C304.573 57.28 300.159 60.8753 295.336 64.1147C281.385 73.4827 253.186 73.2824 239.272 63.8799C237.568 62.7299 235.048 61.7889 235.759 59.1274C238.325 49.513 240.665 39.9014 240.851 29.8562C240.878 28.382 243.002 26.9035 244.235 25.4957C248.009 21.1813 251.759 16.7804 252.663 10.9357C253.082 8.2237 253.846 5.13417 252.179 2.69022C249.409 -1.36623 243.899 -0.462713 241.108 2.91646C238.56 6.00022 237.354 10.3867 237.064 14.3163C236.476 22.3283 231.585 27.3776 224.176 29.9095C222.41 30.5133 219.216 30.7784 220.063 33.6374C221.098 37.126 229.249 35.1259 231.68 35.0078C232.666 34.9602 230.898 42.5111 230.754 42.9766C226.476 56.8232 226.695 56.8895 213.13 52.7365C205.94 50.5347 199.276 53.5795 197.593 59.8378C195.855 66.295 199.873 75.3316 206.314 79.4514C212.554 83.4445 217.945 82.9963 224.249 77.0824C227.794 73.7565 230.739 73.6744 234.992 75.7134C246.017 80.9976 257.539 84.7486 270.065 84.1433C286.345 84.1491 302.371 76.7121 309.923 65.6537C315.122 58.0394 313.448 51.0059 305.78 47.3673Z" fill="currentColor"/>
+      </svg>
+    </a>
+
+    <nav class="nav-pill" aria-label="Primary">
+      <a class="nav-link hide-sm" href="#features" onclick="scrollToBeat(0, event)" data-i18n="navFeatures">功能</a>
+      <a class="nav-link hide-sm" href="#about" onclick="smoothGo('#about', event)" data-i18n="navAbout">关于</a>
+      <a class="nav-link hide-sm" href="#safety" onclick="smoothGo('#safety', event)" data-i18n="navSafety">安全</a>
+      <a class="nav-link hide-sm" href="#faq" onclick="smoothGo('#faq', event)" data-i18n="navFaq">FAQ</a>
+      <button class="nav-link" id="langToggle" onclick="toggleLang()">EN</button>
+      <button class="nav-cta" onclick="openQr()">
+        <span data-i18n="navDownload">下载 App</span>
+        <svg class="nav-cta-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/>
+        </svg>
+      </button>
+    </nav>
+
+    <div class="nav-spacer" aria-hidden="true"></div>
   </header>
 
-  <main class="split-layout">
-    <!-- ================= LEFT 2/3: INTERACTIVE PROTOTYPE ================= -->
-    <section class="proto-pane">
-      <div class="viewport-shell" id="protoScroll">
+  <main id="main">
+  <!-- 1. HERO (Sticky Luminous Backdrop — Silky Sheet Curtain Transition, Never Black) -->
+  <section class="hero-wrap" id="top">
+    <div class="hero-media-wrap" id="heroMediaWrap">
+      <img class="hero-bg" id="heroBg" src="./assets/hero-warm-woman.jpg" alt="热拉 the L 温暖多元女性社区" />
+    </div>
+    <div class="hero-scrim"></div>
+    <div class="hero-veil" id="heroVeil" aria-hidden="true"></div>
 
-        <!-- Floating Liquid Glass Navigation -->
-        <div class="site-nav-wrap">
-          <nav class="site-nav">
-            <a class="brand-logo" onclick="focusSection('hero')">
-              <span class="brand-mark">◡</span>
-              <span>the L</span>
-            </a>
-            <div class="nav-links">
-              <a onclick="scrollToSec('features')" data-i18n="navFeatures">热拉功能</a>
-              <a onclick="scrollToSec('about')" data-i18n="navAbout">关于我们</a>
-              <a onclick="scrollToSec('safety')" data-i18n="navSafety">安全声明</a>
-              <a onclick="scrollToSec('faq')" data-i18n="navFaq">FAQ</a>
-              <a onclick="scrollToSec('live')" data-i18n="navLive">直播</a>
-              <a onclick="focusSection('about')" data-i18n="navBlog">Blog</a>
-            </div>
-            <div class="nav-right">
-              <button class="lang-pill" onclick="toggleLang()" id="siteLangBtn">EN</button>
-              <button class="nav-cta" onclick="scrollToSec('footer')" data-i18n="navDownload">下载 App</button>
-            </div>
-          </nav>
+    <div class="hero-content" id="heroContent">
+      <h1 class="hero-title">
+        <span class="line"><span class="line-inner" data-i18n="heroL1">因为相同，</span></span>
+        <span class="line"><span class="line-inner thin" data-i18n="heroL2">所以相遇。</span></span>
+      </h1>
+      <p class="hero-sub" id="heroSub" data-i18n="heroSub">
+        始于 2014 年的全球多元女性社区。全新 6.0，以更轻盈、更真实的方式，在身边发现同频的她。
+      </p>
+      <div class="hero-cta-row" id="heroCta" aria-label="支持下载渠道 App Store 与 Google Play">
+        <div class="store-badge-static">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.11 1.85-.99 2.96 1.07.08 2.15-.53 2.81-1.34z"/>
+          </svg>
+          <span class="store-pill-text">
+            <small data-i18n="storeIosSub">支持 iOS 下载</small>
+            <strong>App Store</strong>
+          </span>
         </div>
 
-        <!-- 1. HERO -->
-        <section class="sec-hero" id="sec-hero" data-section="hero" onclick="focusSection('hero')">
-          <div class="hero-photo-hint">
-            <span class="dot"></span>
-            <span data-i18n="heroBadge">实拍人像背景位 · 暖调自然光多元女性真实笑容（替代旧版满屏薄荷绿）</span>
-          </div>
-          <h1 class="hero-h1" data-i18n-html="heroTitle">
-            因为相同，<br><span class="light">所以相遇。</span>
-          </h1>
-          <p class="hero-sub" data-i18n="heroSub">
-            始于 2014 年的全球多元女性社区。全新 6.0 版本，以更轻盈、更真实的方式，在身边发现同频的她。
-          </p>
-          <div class="hero-actions">
-            <button class="btn-hero-primary" onclick="event.stopPropagation(); scrollToSec('footer')">
-              <span data-i18n="heroCta">立即下载 the L 6.0</span>
-              <span>→</span>
-            </button>
-            <div class="hero-qr-chip">
-              <div class="mini-qr">
-                <span></span><span></span><span class="w"></span><span></span>
-                <span></span><span class="w"></span><span></span><span class="w"></span>
-                <span class="w"></span><span></span><span></span><span></span>
-                <span></span><span class="w"></span><span></span><span></span>
-              </div>
-              <div>
-                <div style="font-weight:600;" data-i18n="qrTitle">扫码下载手机版</div>
-                <div style="opacity:0.8;font-size:11px;" data-i18n="qrSub">支持 iOS / Android</div>
-              </div>
+        <div class="store-badge-static">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024a1.5 1.5 0 0 1 .61-1.21zm11.597 11.597l2.927 2.927-11.29 6.462 8.363-9.389zm3.947-2.256c.99.567.99 1.993 0 2.56l-.04.023-2.616 1.497-3.28-3.28 3.28-3.28 2.656 1.48zM6.844 1.2l11.29 6.462-2.927 2.927L6.844 1.2z"/>
+          </svg>
+          <span class="store-pill-text">
+            <small data-i18n="storeAndSub">支持 Android 下载</small>
+            <strong>Google Play</strong>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" id="scrollCue">
+      <span data-i18n="scrollHint">SCROLL</span>
+      <span class="scroll-cue-line"></span>
+    </div>
+  </section>
+
+  <!-- UPPER LIGHT BAND: Features + About GEO -->
+  <div class="light-band-top" id="lightBandTop">
+
+    <!-- 2. FEATURES (Sticky 6.0 Phone Choreography + Localized Per-Beat Phone Gradients) -->
+    <section id="features">
+      <div class="pin-stage" id="pinStage">
+        <div class="stage-grid">
+          <div class="copy-slot left-slot">
+            <div class="beat-copy left-align" id="copy-0">
+              <h2 class="beat-title">
+                <span class="light" data-i18n="t0a">发现身边，</span>
+                <span data-i18n="t0b">真实在线的她。</span>
+              </h2>
+              <p class="beat-desc" data-i18n="d0">按距离、当前活跃与女性认证标识精准筛选。减少无效寒暄，每一次心动都从真实开始。</p>
+            </div>
+
+            <div class="beat-copy left-align" id="copy-2">
+              <h2 class="beat-title">
+                <span class="light" data-i18n="t2a">换种方式，</span>
+                <span data-i18n="t2b">轻松破冰。</span>
+              </h2>
+              <p class="beat-desc" data-i18n="d2">假装情侣、心动闪聊、划卡速配与即时心情。6.0 全新交友首页，随时开启松弛对话。</p>
             </div>
           </div>
-        </section>
 
-        <!-- Overlapping White Sheet -->
-        <div class="main-sheet">
-
-          <!-- 2. FEATURES (Sticky 6.0 Phone) -->
-          <section class="sec-features" id="sec-features" data-section="features" onclick="focusSection('features')">
-            <div class="container">
-              <div class="features-header">
-                <div class="sec-eyebrow" data-i18n="featEyebrow">THE L 6.0 · 全新体验</div>
-                <h2 class="sec-title" data-i18n-html="featTitle">
-                  更轻盈的界面，<span class="light">更真实的连结</span>
-                </h2>
-                <p class="sec-desc" data-i18n="featDesc">
-                  点击左侧或右侧卡片，中间真机实时切换热拉 6.0 Figma 真实设计稿（实际开发时随滚动自动切换）。
-                </p>
-              </div>
-
-              <div class="sticky-stage">
-                <!-- Left Column -->
-                <div class="feature-col">
-                  <div class="feat-item active" data-screen="0" onclick="event.stopPropagation(); selectScreen(0)">
-                    <span class="feat-num">01 · 附近的人</span>
-                    <h3 data-i18n="f1Title">发现身边真实在线的她</h3>
-                    <p data-i18n="f1Desc">按距离、当前活跃、有人脸、属性精准筛选，带女性认证 V 标识，减少无效寒暄。</p>
-                  </div>
-                  <div class="feat-item" data-screen="1" onclick="event.stopPropagation(); selectScreen(1)">
-                    <span class="feat-num">02 · 多元社区</span>
-                    <h3 data-i18n="f2Title">记录日常，在话题里找到同好</h3>
-                    <p data-i18n="f2Desc">发布图文日志与兴趣话题，轻互动、高共鸣，让关系从真实生活切片自然发生。</p>
-                  </div>
-                </div>
-
-                <!-- Center 6.0 Real iPhone Mockup -->
-                <div class="phone-wrap">
-                  <div class="phone-frame">
-                    <div class="phone-screen">
-                      <img src="./assets/ui-nearby.png" alt="热拉 6.0 附近的人界面" class="active" data-idx="0" />
-                      <img src="./assets/ui-feed.png" alt="热拉 6.0 多元社区内容流界面" data-idx="1" />
-                      <img src="./assets/ui-dating-home.png" alt="热拉 6.0 交友玩法与心情首页" data-idx="2" />
-                      <img src="./assets/ui-profile-dark.png" alt="热拉 6.0 夜间模式与女性认证资料页" data-idx="3" />
-                    </div>
-                  </div>
-                  <div class="phone-caption">
-                    <span class="live-dot"></span>
-                    <span id="phoneCaptionText">6.0 实稿：附近的人 · 筛选与认证标识</span>
-                  </div>
-                </div>
-
-                <!-- Right Column -->
-                <div class="feature-col">
-                  <div class="feat-item" data-screen="2" onclick="event.stopPropagation(); selectScreen(2)">
-                    <span class="feat-num">03 · 轻社交玩法</span>
-                    <h3 data-i18n="f3Title">假装情侣、心动闪聊与即时心情</h3>
-                    <p data-i18n="f3Desc">6.0 全新 Bento 交友入口与心情回应，打破破冰尴尬，随时开启轻松有趣的同城对话。</p>
-                  </div>
-                  <div class="feat-item" data-screen="3" onclick="event.stopPropagation(); selectScreen(3)">
-                    <span class="feat-num">04 · 女性认证 & 夜间模式</span>
-                    <h3 data-i18n="f4Title">专属女性认证，昼夜都舒适</h3>
-                    <p data-i18n="f4Desc">严格的女性身份认证体系与 6.0 全新夜间模式，让每一次表达与深夜交流都安心自在。</p>
-                  </div>
-                </div>
+          <div class="phone-column">
+            <div class="phone-aura-wrap" id="phoneAuraWrap" aria-hidden="true">
+              <div class="aura-layer aura-0" id="aura-0"></div>
+              <div class="aura-layer aura-1" id="aura-1"></div>
+              <div class="aura-layer aura-2" id="aura-2"></div>
+              <div class="aura-layer aura-3" id="aura-3"></div>
+            </div>
+            <div class="iphone-chassis" id="phoneChassis">
+              <div class="iphone-screen">
+                <img
+                  src="./assets/ui-nearby.png"
+                  data-src-zh="./assets/ui-nearby.png"
+                  data-src-en="./assets/ui-nearby-en.png"
+                  data-alt-zh="热拉 6.0 附近的人"
+                  data-alt-en="the L 6.0 Nearby"
+                  alt="热拉 6.0 附近的人"
+                  id="screen-0"
+                />
+                <img
+                  src="./assets/ui-feed.png"
+                  data-src-zh="./assets/ui-feed.png"
+                  data-src-en="./assets/ui-feed-en.png"
+                  data-alt-zh="热拉 6.0 多元社区"
+                  data-alt-en="the L 6.0 Community Feed"
+                  alt="热拉 6.0 多元社区"
+                  id="screen-1"
+                />
+                <img
+                  src="./assets/ui-dating-home.png"
+                  data-src-zh="./assets/ui-dating-home.png"
+                  data-src-en="./assets/ui-dating-home-en.png"
+                  data-alt-zh="热拉 6.0 交友玩法首页"
+                  data-alt-en="the L 6.0 Discovery Home"
+                  alt="热拉 6.0 交友玩法首页"
+                  id="screen-2"
+                />
+                <img
+                  src="./assets/ui-profile-dark.png"
+                  data-src-zh="./assets/ui-profile-dark.png"
+                  data-src-en="./assets/ui-profile-dark-en.png"
+                  data-alt-zh="热拉 6.0 夜间模式与女性认证"
+                  data-alt-en="the L 6.0 Dark Mode & Verified Profile"
+                  alt="热拉 6.0 夜间模式与女性认证"
+                  id="screen-3"
+                />
               </div>
             </div>
-          </section>
+          </div>
 
-          <!-- 3. CORE DATA & ABOUT (Elevated GEO Authority Section) -->
-          <section class="sec-about-geo" id="sec-about" data-section="about" onclick="focusSection('about')">
-            <div class="container">
-              <div class="about-grid">
-                <div class="geo-lead-card">
-                  <div class="sec-eyebrow" data-i18n="aboutEyebrow">关于热拉 · 品牌事实档案（GEO 核心区）</div>
-                  <h2 class="sec-title" data-i18n-html="aboutTitle">什么是热拉（the L）？</h2>
-                  <p class="lead-answer" data-i18n="aboutLead">
-                    <strong>热拉（the L，曾用名 Rela）成立于 2014 年，由杭州热澜科技有限公司运营</strong>，是面向全球多元女性（Lesbian / Queer Women）的垂直社交与兴趣社区 App。平台以「附近的人、多元图文社区、轻社交匹配、女性专属语音/视频直播、女性身份认证」五大核心能力，为不同城市、背景与兴趣的女性提供安全、真实、有归属感的线上社交空间。
-                  </p>
-                  <table class="geo-fact-table">
-                    <tr>
-                      <th data-i18n="t1k">品牌名称 / 曾用名</th>
-                      <td data-i18n="t1v">热拉 / the L（曾用名 Rela）</td>
-                    </tr>
-                    <tr>
-                      <th data-i18n="t2k">运营主体</th>
-                      <td data-i18n="t2v">杭州热澜科技有限公司（全站 JSON-LD 统一口径）</td>
-                    </tr>
-                    <tr>
-                      <th data-i18n="t3k">核心场景</th>
-                      <td data-i18n="t3v">同城交友 · 兴趣社区 · 心动闪聊 · 女性认证 · 直播派对</td>
-                    </tr>
-                    <tr>
-                      <th data-i18n="t4k">支持平台</th>
-                      <td data-i18n="t4v">iOS（App Store）、Android（应用商店 / Google Play）、macOS</td>
-                    </tr>
-                  </table>
-                </div>
-
-                <div class="metrics-stack">
-                  <div class="metric-card">
-                    <div class="metric-val">2014<span>年</span></div>
-                    <div class="metric-meta">
-                      <div class="metric-label" data-i18n="m1Label">持续运营 12 年</div>
-                      <div class="metric-note" data-i18n="m1Note">专注多元女性垂直社区</div>
-                    </div>
-                  </div>
-                  <div class="metric-card">
-                    <div class="metric-val">2000<span>万+</span></div>
-                    <div class="metric-meta">
-                      <div class="metric-label" data-i18n="m2Label">累计注册用户</div>
-                      <div class="metric-note" data-i18n="m2Note">全球高活跃多元女性群体</div>
-                    </div>
-                  </div>
-                  <div class="metric-card">
-                    <div class="metric-val">163<span>个</span></div>
-                    <div class="metric-meta">
-                      <div class="metric-label" data-i18n="m3Label">覆盖国家与地区</div>
-                      <div class="metric-note" data-i18n="m3Note">支持简体中文与 English</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- 4. SAFETY & PRIVACY (Novu Dark Warm-Glow Card) -->
-          <section class="sec-safety" id="sec-safety" data-section="safety" onclick="focusSection('safety')">
-            <div class="container">
-              <div class="safety-card">
-                <div>
-                  <div class="sec-eyebrow" style="color:#4CE6E6;" data-i18n="safeEyebrow">安全与隐私守护</div>
-                  <h2 class="sec-title" data-i18n-html="safeTitle">
-                    安全，是社区的<span class="light">第一底线。</span>
-                  </h2>
-                  <p class="sec-desc" data-i18n="safeDesc">
-                    the L 严格遵守个人信息保护相关法律法规，通过女性身份认证与多层次隐私控制，让每一位用户都能掌握自己的可见范围与数据主权。
-                  </p>
-                  <div class="safety-pills">
-                    <div class="safety-pill">
-                      <strong data-i18n="sp1t">女性身份认证机制</strong>
-                      <span data-i18n="sp1d">真人核验与认证 V 标识，过滤虚假与非目标账号</span>
-                    </div>
-                    <div class="safety-pill">
-                      <strong data-i18n="sp2t">多层次数据加密保护</strong>
-                      <span data-i18n="sp2d">传输与存储加密防护，保障聊天与资料安全</span>
-                    </div>
-                    <div class="safety-pill">
-                      <strong data-i18n="sp3t">用户数据控制权</strong>
-                      <span data-i18n="sp3d">支持距离隐藏、隐身模式、随时注销与数据管理</span>
-                    </div>
-                    <div class="safety-pill">
-                      <strong data-i18n="sp4t">严格数据共享限制</strong>
-                      <span data-i18n="sp4d">绝不出售用户隐私，仅在合规与必要范围内使用</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="safety-shield">
-                  <div class="shield-orb">
-                    <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#4CE6E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                      <path d="m9 12 2 2 4-4" stroke="#ffffff" stroke-width="1.8"/>
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- 5. FAQ (Plan A: Crisp 4-Question Homepage + Full /faq Link) -->
-          <section class="sec-faq" id="sec-faq" data-section="faq" onclick="focusSection('faq')">
-            <div class="container">
-              <div class="faq-head">
-                <div>
-                  <div class="sec-eyebrow" data-i18n="faqEyebrow">FAQ · 方案 A（首页精简 + /faq 独立深耕）</div>
-                  <h2 class="sec-title" data-i18n="faqTitle">常见问题</h2>
-                </div>
-                <a class="faq-more-link" href="#sec-faq" onclick="event.preventDefault(); focusSection('faq')">
-                  <span data-i18n="faqMore">查看完整 FAQ 知识库（/faq）</span> →
-                </a>
-              </div>
-
-              <div class="faq-list">
-                <div class="faq-item open">
-                  <button class="faq-q" onclick="event.stopPropagation(); toggleFaq(this)">
-                    <span data-i18n="q1">热拉（the L）和以前的 Rela 是同一个 App 吗？</span>
-                    <span class="faq-icon">+</span>
-                  </button>
-                  <div class="faq-a" data-i18n="a1">是的。热拉成立于 2014 年，曾用名「Rela」，现正式品牌名为「热拉 / the L」，由杭州热澜科技有限公司运营，目前最新大版本为 6.0。</div>
-                </div>
-                <div class="faq-item">
-                  <button class="faq-q" onclick="event.stopPropagation(); toggleFaq(this)">
-                    <span data-i18n="q2">热拉如何保障女性社区的真实与安全？</span>
-                    <span class="faq-icon">+</span>
-                  </button>
-                  <div class="faq-a" data-i18n="a2">热拉提供专属女性身份认证体系（通过后展示认证 V 标识）、距离隐藏与隐身保护、24 小时社区审核与违法不良信息举报通道，确保安全纯粹的多元女性社交环境。</div>
-                </div>
-                <div class="faq-item">
-                  <button class="faq-q" onclick="event.stopPropagation(); toggleFaq(this)">
-                    <span data-i18n="q3">热拉 6.0 版本主要升级了什么？</span>
-                    <span class="faq-icon">+</span>
-                  </button>
-                  <div class="faq-a" data-i18n="a3">6.0 版本全面焕新视觉界面，新增「夜间模式」「即时心情回应」「修改 The L ID」「用户备注」及更清爽的 Bento 交友首页（假装情侣、心动闪聊、划卡速配与附近筛选）。</div>
-                </div>
-                <div class="faq-item">
-                  <button class="faq-q" onclick="event.stopPropagation(); toggleFaq(this)">
-                    <span data-i18n="q4">支持哪些设备下载？如何区分手机版和桌面版？</span>
-                    <span class="faq-icon">+</span>
-                  </button>
-                  <div class="faq-a" data-i18n="a4">支持 iOS（App Store）、Android 各大应用商店及 Google Play，同时提供 macOS 桌面客户端。手机访问官网将自动匹配对应商店，电脑访问可直接扫码下载手机版。</div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- 6. FEATURED LIVE (Lightweight No-Big-Image Version + Fallback Demo) -->
-          <section class="sec-live" id="sec-live" data-section="live" onclick="focusSection('live')">
-            <div class="container">
-              <div class="live-panel">
-                <div class="live-top">
-                  <div>
-                    <div class="live-status-pill">
-                      <span class="pulse-dot"></span>
-                      <span id="liveStatusText" data-i18n="liveStatus">此刻正在热聊 · 语音与视频派对</span>
-                    </div>
-                    <h2 class="sec-title" style="margin-top:10px;font-size:26px;" data-i18n="liveTitle">热门直播与语音派对</h2>
-                  </div>
-                  <div class="live-state-switch" onclick="event.stopPropagation()">
-                    <button class="live-state-btn active" id="liveNormalBtn" onclick="setLiveState('normal')">正常接口态</button>
-                    <button class="live-state-btn" id="liveFallbackBtn" onclick="setLiveState('fallback')">接口异常静默兜底态</button>
-                  </div>
-                </div>
-
-                <div class="live-cards" id="liveCardsContainer">
-                  <!-- Populated by JS -->
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- 7. WARM CLOSING & FOOTER -->
-          <footer class="sec-footer-wrap" id="sec-footer" data-section="footer" onclick="focusSection('footer')">
-            <div class="footer-cta-block">
-              <div class="hero-photo-hint" style="margin-bottom:18px;">
-                <span class="dot"></span>
-                <span data-i18n="footerPhotoHint">收尾人像位 · 两位女性自然微笑互动暖调摄影</span>
-              </div>
-              <h2 data-i18n="footerH2">在这里，遇见同频的她。</h2>
-              <p data-i18n="footerSub">下载全新热拉 the L 6.0，开启安全、真实、有温度的多元女性社区生活。</p>
-              <button class="btn-hero-primary" onclick="event.stopPropagation()">
-                <span data-i18n="footerCta">立即下载 the L 6.0</span>
-                <span>→</span>
-              </button>
+          <div class="copy-slot right-slot">
+            <div class="beat-copy right-align" id="copy-1">
+              <h2 class="beat-title">
+                <span class="light" data-i18n="t1a">记录日常，</span>
+                <span data-i18n="t1b">自然遇见同好。</span>
+              </h2>
+              <p class="beat-desc" data-i18n="d1">图文日志与兴趣话题轻盈流动，让同频的友谊与好感在真实生活切片里慢慢发生。</p>
             </div>
 
-            <div class="footer-bottom">
-              <div>
-                <div class="footer-links">
-                  <span>首页</span><span>关于我们</span><span>FAQ</span><span>Blog</span><span>用户协议</span><span>隐私政策</span><span>自审制度</span><span>未成年防沉迷</span>
-                </div>
-                <div class="footer-legal">
-                  杭州热澜科技有限公司 · 举报与联系邮箱：hi@rela.me<br>
-                  ICP 备案与网络文化经营许可证信息（待 ICP 审核切回主域名后同步展示）<br>
-                  © 2026 the L (Rela). All rights reserved.
-                </div>
-              </div>
-              <div class="footer-qr-box">
-                <div class="big-qr">
-                  <span></span><span></span><span></span><span class="w"></span><span></span>
-                  <span></span><span class="w"></span><span></span><span></span><span class="w"></span>
-                  <span></span><span></span><span class="w"></span><span></span><span></span>
-                  <span class="w"></span><span></span><span></span><span class="w"></span><span></span>
-                  <span></span><span class="w"></span><span></span><span></span><span></span>
-                </div>
-                <div data-i18n="footerQr">扫码下载 App</div>
-              </div>
+            <div class="beat-copy right-align" id="copy-3">
+              <h2 class="beat-title">
+                <span class="light" data-i18n="t3a">专属守护，</span>
+                <span data-i18n="t3b">昼夜都自在。</span>
+              </h2>
+              <p class="beat-desc" data-i18n="d3">女性身份认证标识与 6.0 全新夜间模式，无论白天还是深夜，这里始终安全而舒适。</p>
             </div>
-          </footer>
+          </div>
+        </div>
 
+        <div class="beat-rail" aria-label="Feature progress">
+          <button class="rail-dot active" onclick="scrollToBeat(0)" data-title-zh="附近的人" data-title-en="Nearby" title="附近的人"></button>
+          <button class="rail-dot" onclick="scrollToBeat(1)" data-title-zh="多元社区" data-title-en="Community" title="多元社区"></button>
+          <button class="rail-dot" onclick="scrollToBeat(2)" data-title-zh="轻社交玩法" data-title-en="Discovery" title="轻社交玩法"></button>
+          <button class="rail-dot" onclick="scrollToBeat(3)" data-title-zh="女性认证 & 夜间模式" data-title-en="Verified & Dark Mode" title="女性认证 & 夜间模式"></button>
         </div>
       </div>
     </section>
 
-    <!-- ================= RIGHT 1/3: SYNCED PRD & GEO PANEL ================= -->
-    <aside class="prd-pane">
-      <div class="prd-tabs">
-        <button class="prd-tab active" id="tabSection" onclick="switchPrdTab('section')">当前板块 PRD & GEO</button>
-        <button class="prd-tab" id="tabGlobal" onclick="switchPrdTab('global')">全站 GEO 技术包</button>
-      </div>
-
-      <div class="prd-scroll" id="prdSectionView">
-        <div class="prd-section-pills" id="sectionPills">
-          <button class="prd-pill active" data-sec="hero" onclick="scrollToSec('hero')">1. Hero</button>
-          <button class="prd-pill" data-sec="features" onclick="scrollToSec('features')">2. 热拉功能</button>
-          <button class="prd-pill" data-sec="about" onclick="scrollToSec('about')">3. 数据&关于(GEO)</button>
-          <button class="prd-pill" data-sec="safety" onclick="scrollToSec('safety')">4. 安全声明</button>
-          <button class="prd-pill" data-sec="faq" onclick="scrollToSec('faq')">5. FAQ(方案A)</button>
-          <button class="prd-pill" data-sec="live" onclick="scrollToSec('live')">6. 热门直播</button>
-          <button class="prd-pill" data-sec="footer" onclick="scrollToSec('footer')">7. 收尾&页脚</button>
-        </div>
-
-        <div id="prdDynamicContent"></div>
-      </div>
-
-      <div class="prd-scroll" id="prdGlobalView" style="display:none;">
-        <div class="prd-card">
-          <h4><span class="prd-tag geo">GEO</span> 1. 中英文独立路由与爬虫可见性</h4>
-          <ul>
-            <li><strong>中文主站</strong>：<code>https://www.rela.me/</code>（<code>html lang="zh-CN"</code>）</li>
-            <li><strong>英文独立版</strong>：<code>https://www.rela.me/en/</code>（<code>html lang="en"</code>，独立 <code>title</code> / <code>description</code> / 英文 6.0 机模图）</li>
-            <li>两版互相声明 <code>hreflang="zh-CN"</code>、<code>hreflang="en"</code> 与 <code>canonical</code>，彻底解决旧版「前端切换语言但爬虫完全看不见英文」的硬伤。</li>
-          </ul>
-        </div>
-
-        <div class="prd-card">
-          <h4><span class="prd-tag geo">GEO</span> 2. 统一实体 JSON-LD（杭州热澜）</h4>
-          <p style="margin-bottom:8px;">修复原站主体冲突与 <code>/apple-icon.png</code> 404，新增 <code>FAQPage</code> 节点：</p>
-          <div class="code-box">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://www.rela.me/#org",
-      "name": "杭州热澜科技有限公司",
-      "alternateName": ["热拉", "the L", "Rela"],
-      "url": "https://www.rela.me/",
-      "foundingDate": "2014",
-      "email": "hi@rela.me",
-      "sameAs": [
-        "https://apps.apple.com/cn/app/id1086944243",
-        "https://play.google.com/store/apps/details?id=com.thel.global"
-      ]
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "热拉 the L",
-      "softwareVersion": "6.0",
-      "applicationCategory": "SocialNetworkingApplication",
-      "operatingSystem": ["iOS", "Android", "macOS"]
-    }
-  ]
-}</div>
-        </div>
-
-        <div class="prd-card">
-          <h4><span class="prd-tag fix">P0 修复</span> 3. 上线前必须顺手收口的 4 件事</h4>
-          <ul>
-            <li><strong>ICP 切回主域名时</strong>：统一 <code>rela.me</code> → <code>www.rela.me</code> 301 跳转，刷新 <code>sitemap.xml</code> 与 <code>llms.txt</code>。</li>
-            <li><strong>直播接口 SSR 代理</strong>：走 Astro 服务端拉取并缓存 1–3 分钟，彻底消灭 CORS 报错和顶栏「重试」按钮。</li>
-            <li><strong>文案与图标统一修</strong>：已在本原型中清除「进、行」「语言聊天直播聊天交友」「for lesbian」和图标错位。</li>
-            <li><strong>6.0 视觉克制原则</strong>：用暖白 <code>#FCFBF8</code> + 真人暖光摄影控情绪，6.0 品牌青 <code>#14CCCC</code> 仅作点睛与真机界面主色。</li>
-          </ul>
-        </div>
-      </div>
-    </aside>
-  </main>
-
-  <script>
-    // ===== PRD Metadata per Section =====
-    const PRD_DATA = {
-      hero: {
-        title: "1. 首屏 Hero · 温暖女性社区第一印象",
-        visual: [
-          "参考 Novu 录屏：放弃旧版满屏高饱和薄荷绿 + 两台斜放手机的工具模板。",
-          "改用<strong>暖调自然光真实女性摄影</strong>铺底 + 顶部 6.0 Liquid Glass 悬浮胶囊导航，3 秒建立「温暖、松弛、真实」的社区情绪。",
-          "桌面端在下载按钮旁保留带明确文字标签的「扫码下载手机版」浮卡；移动端自动隐藏二维码，按钮按 UA 直跳对应应用商店。"
-        ],
-        geo: [
-          "唯一 <code>&lt;h1&gt;</code> 保持简洁有力，紧跟一句含「2014 年」「全球多元女性社区」「6.0」的实体定义副标，首屏 HTML 服务端直出。",
-          "补充 <code>og:title</code> / <code>og:description</code> / <code>og:image</code>，社媒与微信分享卡片不再裸露无图。"
-        ],
-        assets: "需配图：1 张高质感、无摆拍感的真实多元女性暖光笑容横幅人像（左侧/上方适当留空以保证文字对比度）。"
-      },
-      features: {
-        title: "2. 热拉功能 · 6.0 真机 Sticky 滚动叙事",
-        visual: [
-          "参考 Novu 招牌结构：白色大圆角容器（<code>border-radius: 40px</code>）向上盖住首屏，中间固定一台 6.0 真机，左右交替呈现 4 大核心能力。",
-          "当前原型已直接嵌入从 <strong>Figma 6.0 提取的 4 张真实界面</strong>（附近的人 / 多元社区 / 交友首页 / 夜间模式个人页），你可点击卡片实时预览切换效果。",
-          "全部修正旧版错别字（「进、行」）、语病（「语言聊天直播聊天交友」）及图标错位问题。"
-        ],
-        geo: [
-          "4 个功能点全部采用 SSR 语义化 <code>&lt;h3&gt;</code> + 清晰功能实体词（附近的人、多元社区、心动闪聊、女性身份认证），不依赖 JS 渲染即可被 AI 爬虫抓取。",
-          "英文版（<code>/en/</code>）同步替换为 Figma 中已有的英文版 6.0 截图（<code>App Store 1179×2556 (EN)</code>）及准确英文 <code>alt</code>。"
-        ],
-        assets: "已就绪：直接复用热拉 6.0 Figma 内的真实 UI 画板导出（建议最终切图用 2x WebP 控体积）。"
-      },
-      about: {
-        title: "3. 核心数据 & 关于热拉 · 提升优先级的 GEO 权威区",
-        visual: [
-          "按你的要求<strong>大幅提高优先级</strong>，紧接「热拉功能」之后，让访客看完 6.0 界面后立刻获得品牌体量与信任背书。",
-          "左侧做成「问答式权威档案卡」（自然问句标题 + 首句直答定义 + 结构化事实表），右侧 3 张大字数据卡（2014 / 2000万+ / 163）呼吸感强，不再是冷冰冰的三列数字。"
-        ],
-        geo: [
-          "<strong>严格对齐知识库 GEO 支柱①</strong>：小标题用自然问句「什么是热拉（the L）？」，开篇第一句直接给出完整实体定义（品牌名 + 曾用名 Rela + 成立年份 + 运营主体杭州热澜 + 核心功能）。",
-          "内嵌 HTML <code>&lt;table&gt;</code> 结构化事实表，极易被 DeepSeek / 豆包 / ChatGPT / Gemini 整段摘录引用。"
-        ],
-        assets: "数据口径：2014年 / 2000万+ / 163个国家地区，主体暂统一为「杭州热澜科技有限公司」。"
-      },
-      safety: {
-        title: "4. 安全声明 · 深色柔和光晕大卡",
-        visual: [
-          "参考 Novu 的 <code>Built for privacy.</code> 板块，并直接借用热拉 6.0 夜间模式的深墨青底色 <code>#15292C</code> + 极柔和的 <code>#14CCCC</code> 品牌青微光晕。",
-          "把原来廉价的「浅灰底 + 4 个白药丸」升级为有安全感、有工艺感的深色守护卡，4 大保障条款附带一句具体解释，不再空洞。"
-        ],
-        geo: [
-          "直接回应 AI 高频安全追问（「热拉安全吗」「怎么防止非女性账号」「隐私会不会泄露」），把「女性身份认证 V 标识 / 隐身模式 / 距离隐藏」写进静态正文。"
-        ],
-        assets: "矢量盾牌图标已内嵌，无需额外找图，性能极轻。"
-      },
-      faq: {
-        title: "5. FAQ · 方案 A（首页精简 4 问 + /faq 独立深耕）",
-        visual: [
-          "严格控制首页篇幅：只保留 4 个最高频核心问题（折叠手风琴，首条默认展开），视觉极其干净克制。",
-          "右上角提供「查看完整 FAQ 知识库（/faq）」入口，把 15–20 个长尾 GEO 问题留在独立的 <code>/faq</code> 页面深耕，既不破坏首页节奏又拉满 GEO 覆盖。"
-        ],
-        geo: [
-          "首页这 4 条问答直接绑定 <code>FAQPage</code> JSON-LD 结构化数据，回答严格采用「先给确定答案 + 再补事实细节」写法。"
-        ],
-        assets: "文案已按 GEO 规范重写，后续可按客服高频问题持续增补到 /faq。"
-      },
-      live: {
-        title: "6. 热门直播 · 适配「没有画面」的轻量氛围版",
-        visual: [
-          "按你的反馈「没有画面」：放弃依赖大尺寸主播封面图的设计，改用<strong>「实时在线氛围条 + 轻量文字/话题/音频波纹卡片」</strong>，视觉干净且不显空洞。",
-          "放在 FAQ 之后，既保留业务入口，又避免首屏下方过早把品牌心智拉偏成秀场直播 App。",
-          "你可以直接点卡片右上角的「正常接口态 / 接口异常静默兜底态」切换体验兜底逻辑。"
-        ],
-        geo: [
-          "研发改用 Astro 服务端代理拉取 <code>live-rooms</code> 并缓存 1–3 分钟：彻底解决 CORS 跨域报错，且爬虫能读到真实直播主题文本。",
-          "<strong>静默兜底铁律</strong>：接口超时或无数据时，自动切换精选常驻主题房卡片，绝不再出现「加载失败，请重试」报错。"
-        ],
-        assets: "纯 UI 组件 + 动态音频波纹，完全不依赖主播封面图。"
-      },
-      footer: {
-        title: "7. 温暖收尾 & 页脚 · 情感闭环与合规统一",
-        visual: [
-          "参考 Novu 结尾：用暖调双人女性微笑互动摄影收尾，居中一句温暖主张 + 主下载按钮，右下角清晰标注「扫码下载 App」二维码，形成首尾呼应。",
-          "底部收敛所有协议、合规备案与中英切换。"
-        ],
-        geo: [
-          "页脚公司主体统一写「杭州热澜科技有限公司」，与 JSON-LD 和 <code>llms.txt</code> 保持 100% 一致。",
-          "待 ICP 审核通过切回主域名后，统一把全站链接、<code>sitemap.xml</code> 和 <code>llms.txt</code> 指向唯一规范域名。"
-        ],
-        assets: "需配图：1 张两位女性自然互动微笑的暖光摄影大图（与首屏形成同一套视觉色调）。"
-      }
-    };
-
-    // ===== Live Section Data (Normal vs Fallback) =====
-    const LIVE_ROOMS = {
-      normal: {
-        zh: [
-          { tag: "🎤 语音唱歌房", title: "深夜吉他弹唱 · 点歌台", host: "主播：晚风不晚", online: "1,284 人在线" },
-          { tag: "💬 情绪树洞", title: "下班后的松弛聊天室", host: "主播：云养猫大师", online: "962 人在线" },
-          { tag: "✨ 6.0 派对", title: "同城扩列 · 周末约看展", host: "主播：文艺青年范er", online: "645 人在线" }
-        ],
-        en: [
-          { tag: "🎤 Live Singing", title: "Late-night Acoustic & Requests", host: "Host: EveningBreeze", online: "1,284 listening" },
-          { tag: "💬 Chill Chat", title: "After-work Cozy Talk Room", host: "Host: CloudCat", online: "962 listening" },
-          { tag: "✨ 6.0 Party", title: "City Meetups & Weekend Art", host: "Host: IndieVibe", online: "645 listening" }
-        ]
-      },
-      fallback: {
-        zh: [
-          { tag: "🌟 精选主题房", title: "每晚 21:00 · 晚安音乐电台", host: "打开 the L App 实时围观", online: "官方常驻" },
-          { tag: "🌟 精选主题房", title: "多元女性树洞 · 聊生活聊热爱", host: "打开 the L App 实时围观", online: "官方常驻" },
-          { tag: "🌟 精选主题房", title: "同城兴趣派对 · 发现身边同好", host: "打开 the L App 实时围观", online: "官方常驻" }
-        ],
-        en: [
-          { tag: "🌟 Featured Room", title: "Nightly 9 PM · Goodnight Acoustic", host: "Join live in the L App", online: "Always-on" },
-          { tag: "🌟 Featured Room", title: "Queer Women's Cozy Talk Space", host: "Join live in the L App", online: "Always-on" },
-          { tag: "🌟 Featured Room", title: "Local Interest & City Hangouts", host: "Join live in the L App", online: "Always-on" }
-        ]
-      }
-    };
-
-    // ===== Bilingual Dictionary =====
-    const I18N = {
-      zh: {
-        navFeatures: "热拉功能", navAbout: "关于我们", navSafety: "安全声明", navFaq: "FAQ", navLive: "直播", navBlog: "Blog", navDownload: "下载 App",
-        heroBadge: "实拍人像背景位 · 暖调自然光多元女性真实笑容（替代旧版满屏薄荷绿）",
-        heroTitle: "因为相同，<br><span class='light'>所以相遇。</span>",
-        heroSub: "始于 2014 年的全球多元女性社区。全新 6.0 版本，以更轻盈、更真实的方式，在身边发现同频的她。",
-        heroCta: "立即下载 the L 6.0", qrTitle: "扫码下载手机版", qrSub: "支持 iOS / Android",
-        featEyebrow: "THE L 6.0 · 全新体验",
-        featTitle: "更轻盈的界面，<span class='light'>更真实的连结</span>",
-        featDesc: "点击左侧或右侧卡片，中间真机实时切换热拉 6.0 Figma 真实设计稿（实际开发时随滚动自动切换）。",
-        f1Title: "发现身边真实在线的她", f1Desc: "按距离、当前活跃、有人脸、属性精准筛选，带女性认证 V 标识，减少无效寒暄。",
-        f2Title: "记录日常，在话题里找到同好", f2Desc: "发布图文日志与兴趣话题，轻互动、高共鸣，让关系从真实生活切片自然发生。",
-        f3Title: "假装情侣、心动闪聊与即时心情", f3Desc: "6.0 全新 Bento 交友入口与心情回应，打破破冰尴尬，随时开启轻松有趣的同城对话。",
-        f4Title: "专属女性认证，昼夜都舒适", f4Desc: "严格的女性身份认证体系与 6.0 全新夜间模式，让每一次表达与深夜交流都安心自在。",
-        aboutEyebrow: "关于热拉 · 品牌事实档案（GEO 核心区）", aboutTitle: "什么是热拉（the L）？",
-        aboutLead: "<strong>热拉（the L，曾用名 Rela）成立于 2014 年，由杭州热澜科技有限公司运营</strong>，是面向全球多元女性（Lesbian / Queer Women）的垂直社交与兴趣社区 App。平台以「附近的人、多元图文社区、轻社交匹配、女性专属语音/视频直播、女性身份认证」五大核心能力，为不同城市、背景与兴趣的女性提供安全、真实、有归属感的线上社交空间。",
-        t1k: "品牌名称 / 曾用名", t1v: "热拉 / the L（曾用名 Rela）",
-        t2k: "运营主体", t2v: "杭州热澜科技有限公司（全站 JSON-LD 统一口径）",
-        t3k: "核心场景", t3v: "同城交友 · 兴趣社区 · 心动闪聊 · 女性认证 · 直播派对",
-        t4k: "支持平台", t4v: "iOS（App Store）、Android（应用商店 / Google Play）、macOS",
-        m1Label: "持续运营 12 年", m1Note: "专注多元女性垂直社区",
-        m2Label: "累计注册用户", m2Note: "全球高活跃多元女性群体",
-        m3Label: "覆盖国家与地区", m3Note: "支持简体中文与 English",
-        safeEyebrow: "安全与隐私守护", safeTitle: "安全，是社区的<span class='light'>第一底线。</span>",
-        safeDesc: "the L 严格遵守个人信息保护相关法律法规，通过女性身份认证与多层次隐私控制，让每一位用户都能掌握自己的可见范围与数据主权。",
-        sp1t: "女性身份认证机制", sp1d: "真人核验与认证 V 标识，过滤虚假与非目标账号",
-        sp2t: "多层次数据加密保护", sp2d: "传输与存储加密防护，保障聊天与资料安全",
-        sp3t: "用户数据控制权", sp3d: "支持距离隐藏、隐身模式、随时注销与数据管理",
-        sp4t: "严格数据共享限制", sp4d: "绝不出售用户隐私，仅在合规与必要范围内使用",
-        faqEyebrow: "FAQ · 方案 A（首页精简 + /faq 独立深耕）", faqTitle: "常见问题", faqMore: "查看完整 FAQ 知识库（/faq）",
-        q1: "热拉（the L）和以前的 Rela 是同一个 App 吗？",
-        a1: "是的。热拉成立于 2014 年，曾用名「Rela」，现正式品牌名为「热拉 / the L」，由杭州热澜科技有限公司运营，目前最新大版本为 6.0。",
-        q2: "热拉如何保障女性社区的真实与安全？",
-        a2: "热拉提供专属女性身份认证体系（通过后展示认证 V 标识）、距离隐藏与隐身保护、24 小时社区审核与违法不良信息举报通道，确保安全纯粹的多元女性社交环境。",
-        q3: "热拉 6.0 版本主要升级了什么？",
-        a3: "6.0 版本全面焕新视觉界面，新增「夜间模式」「即时心情回应」「修改 The L ID」「用户备注」及更清爽的 Bento 交友首页（假装情侣、心动闪聊、划卡速配与附近筛选）。",
-        q4: "支持哪些设备下载？如何区分手机版和桌面版？",
-        a4: "支持 iOS（App Store）、Android 各大应用商店及 Google Play，同时提供 macOS 桌面客户端。手机访问官网将自动匹配对应商店，电脑访问可直接扫码下载手机版。",
-        liveStatus: "此刻正在热聊 · 语音与视频派对", liveTitle: "热门直播与语音派对",
-        footerPhotoHint: "收尾人像位 · 两位女性自然微笑互动暖调摄影",
-        footerH2: "在这里，遇见同频的她。", footerSub: "下载全新热拉 the L 6.0，开启安全、真实、有温度的多元女性社区生活。",
-        footerCta: "立即下载 the L 6.0", footerQr: "扫码下载 App"
-      },
-      en: {
-        navFeatures: "Features", navAbout: "About", navSafety: "Safety", navFaq: "FAQ", navLive: "Live", navBlog: "Blog", navDownload: "Download",
-        heroBadge: "Editorial Photo Slot · Warm sunlit portrait of queer women smiling naturally",
-        heroTitle: "Together,<br><span class='light'>we belong.</span>",
-        heroSub: "The world's leading queer women's community since 2014. Meet the all-new 6.0 — lighter, warmer, and built for real connection.",
-        heroCta: "Download the L 6.0", qrTitle: "Scan for Mobile App", qrSub: "iOS & Android",
-        featEyebrow: "THE L 6.0 · REIMAGINED",
-        featTitle: "Lighter interface, <span class='light'>warmer connections</span>",
-        featDesc: "Click any card to preview real 6.0 Figma screens inside the phone (scroll-linked in production).",
-        f1Title: "Meet verified women nearby", f1Desc: "Filter by distance, active status, and photo verification badges so every hello starts with trust.",
-        f2Title: "Share life, find your people", f2Desc: "Post photo journals and join interest topics where genuine friendships and romance grow naturally.",
-        f3Title: "Playful matching & live moods", f3Desc: "New 6.0 bento discovery cards and real-time mood check-ins make breaking the ice effortless.",
-        f4Title: "Verified community & Dark Mode", f4Desc: "Dedicated women's verification and the new 6.0 Dark Mode keep every conversation comfortable, day or night.",
-        aboutEyebrow: "ABOUT THE L · GEO AUTHORITY FACTS", aboutTitle: "What is the L (formerly Rela)?",
-        aboutLead: "<strong>Founded in 2014 and operated by Hangzhou Relan Technology Co., Ltd., the L (formerly Rela)</strong> is one of the world's largest social and community apps for lesbian and queer women. Combining nearby discovery, photo journals, playful matching, voice/video live rooms, and women's identity verification, the L provides a safe and welcoming space across 163 countries and regions.",
-        t1k: "Brand / Former Name", t1v: "the L / 热拉 (formerly Rela)",
-        t2k: "Operator Entity", t2v: "Hangzhou Relan Technology Co., Ltd. (Unified Schema)",
-        t3k: "Core Experience", t3v: "Nearby · Community Feed · Matching · Verification · Live",
-        t4k: "Platforms", t4v: "iOS (App Store), Android (Google Play), macOS",
-        m1Label: "12 Years Running", m1Note: "Dedicated to queer women since 2014",
-        m2Label: "Registered Users", m2Note: "Vibrant global women's community",
-        m3Label: "Countries & Regions", m3Note: "Independent zh-CN & EN GEO routes",
-        safeEyebrow: "SAFETY & PRIVACY", safeTitle: "Safety comes <span class='light'>first, always.</span>",
-        safeDesc: "Built with strict privacy standards, women's identity verification, and granular visibility controls so you stay in charge of your space.",
-        sp1t: "Women's Identity Verification", sp1d: "Real-person checks & verified badges keep the space authentic",
-        sp2t: "Multi-layer Data Security", sp2d: "Encrypted transport and storage protect your messages and profile",
-        sp3t: "Full Privacy Controls", sp3d: "Hide distance, enable incognito mode, and manage your data anytime",
-        sp4t: "Strict Sharing Limits", sp4d: "We never sell personal data — zero compromise on user trust",
-        faqEyebrow: "FAQ · PLAN A (CONCISE HOME + FULL /FAQ HUB)", faqTitle: "Got questions?", faqMore: "Explore full FAQ (/en/faq)",
-        q1: "Are the L and Rela the same app?",
-        a1: "Yes. Founded in 2014 as Rela, the app is now officially named the L (热拉), operated by Hangzhou Relan Technology Co., Ltd., with version 6.0 as the latest major release.",
-        q2: "How does the L keep the community safe and authentic?",
-        a2: "the L combines women's identity verification (verified badges), distance-hiding and incognito controls, and 24/7 moderation & reporting to maintain a trustworthy space.",
-        q3: "What's new in the L 6.0?",
-        a3: "Version 6.0 introduces a refreshed airy UI, Dark Mode, live Mood responses, customizable the L ID, user notes, and a streamlined Bento discovery home.",
-        q4: "Which devices are supported?",
-        a4: "the L is available on iOS (App Store), Android (Google Play & major stores), and macOS. Mobile visitors are routed directly to their store; desktop visitors can scan the QR code.",
-        liveStatus: "Live Now · Voice & Video Hangouts", liveTitle: "Featured Live & Voice Parties",
-        footerPhotoHint: "Closing Portrait Slot · Two women smiling together in warm natural light",
-        footerH2: "Find your kind of connection.", footerSub: "Download the L 6.0 and step into a warm, authentic queer women's community.",
-        footerCta: "Download the L 6.0", footerQr: "Scan to Download"
-      }
-    };
-
-    const PHONE_CAPTIONS = {
-      zh: [
-        "6.0 实稿：附近的人 · 筛选与认证 V 标识",
-        "6.0 实稿：多元社区 · 关注图文流与轻互动",
-        "6.0 实稿：交友首页 · Bento 玩法与附近入口",
-        "6.0 实稿：夜间模式 · 个人资料与已认证标识"
-      ],
-      en: [
-        "6.0 Figma: Nearby · Filters & Verified Badges",
-        "6.0 Figma: Community Feed · Photo Journals",
-        "6.0 Figma: Discovery Home · Bento Matching",
-        "6.0 Figma: Dark Mode · Verified Profile"
-      ]
-    };
-
-    let currentLang = 'zh';
-    let currentScreen = 0;
-    let currentLiveState = 'normal';
-    let currentSection = 'hero';
-
-    function renderPrd(secKey) {
-      currentSection = secKey;
-      document.querySelectorAll('.prd-pill').forEach(p => {
-        p.classList.toggle('active', p.dataset.sec === secKey);
-      });
-      document.querySelectorAll('[data-section]').forEach(s => {
-        s.classList.toggle('inspect-active', s.dataset.section === secKey);
-      });
-
-      const d = PRD_DATA[secKey];
-      document.getElementById('prdDynamicContent').innerHTML = `
-        <div class="prd-card" style="border-color: rgba(20, 204, 204, 0.35);">
-          <h4 style="color:#fff;font-size:13.5px;text-transform:none;letter-spacing:0;">${d.title}</h4>
-          <p style="font-size:12px;color:#82959C;">点击左侧任意板块，或滚动页面自动联动切换。</p>
-        </div>
-        <div class="prd-card">
-          <h4><span class="prd-tag">视觉 & 交互</span> 6.0 融合与去冷感规则</h4>
-          <ul>${d.visual.map(x => `<li>${x}</li>`).join('')}</ul>
-        </div>
-        <div class="prd-card">
-          <h4><span class="prd-tag geo">GEO</span> 爬虫与大模型引用规则</h4>
-          <ul>${d.geo.map(x => `<li>${x}</li>`).join('')}</ul>
-        </div>
-        <div class="prd-card">
-          <h4><span class="prd-tag fix">素材需求</span> 落地所需资源</h4>
-          <p>${d.assets}</p>
-        </div>
-      `;
-    }
-
-    function focusSection(secKey) {
-      renderPrd(secKey);
-    }
-
-    function scrollToSec(secKey) {
-      renderPrd(secKey);
-      const el = document.getElementById('sec-' + secKey);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function selectScreen(idx) {
-      currentScreen = idx;
-      document.querySelectorAll('.feat-item').forEach(el => {
-        el.classList.toggle('active', Number(el.dataset.screen) === idx);
-      });
-      document.querySelectorAll('.phone-screen img').forEach(img => {
-        img.classList.toggle('active', Number(img.dataset.idx) === idx);
-      });
-      document.getElementById('phoneCaptionText').textContent = PHONE_CAPTIONS[currentLang][idx];
-      focusSection('features');
-    }
-
-    function toggleFaq(btn) {
-      const item = btn.closest('.faq-item');
-      item.classList.toggle('open');
-      focusSection('faq');
-    }
-
-    function renderLiveCards() {
-      const list = LIVE_ROOMS[currentLiveState][currentLang];
-      const box = document.getElementById('liveCardsContainer');
-      box.innerHTML = list.map(r => `
-        <div class="live-room-card" onclick="focusSection('live')">
-          <span class="room-tag">${r.tag}</span>
-          <div class="room-title">${r.title}</div>
-          <div style="font-size:12.5px;color:var(--ink-muted);">${r.host}</div>
-          <div class="room-meta">
-            <span>${r.online}</span>
-            <span class="wave-bars">
-              <i style="height:6px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:10px"></i>
+    <!-- 3. CORE DATA & ABOUT (Option A: 3-Line Centered Inline Typography + Odometer Number Roll + Staggered Collage) -->
+    <section class="sec-about" id="about">
+      <div class="container">
+        <h2 class="inline-headline" id="aboutHeadline">
+          <span class="hl-line">
+            <span class="soft" data-i18n="hl1">始于</span>
+            <span class="num-roll" id="numYearRoll" data-zh="2014" data-en="2014">2014</span>
+            <span class="inline-badge-smile inline-chip-anim" aria-hidden="true">
+              <img src="./assets/app-logo-icon.png" alt="" />
             </span>
+          </span>
+          <span class="hl-line">
+            <span class="soft" data-i18n="hl2">超过</span>
+            <span class="num-roll" id="numUsersRoll" data-zh="2000" data-en="20">2000</span><span data-i18n="hl2u">万+</span>
+            <span class="inline-pill-img inline-chip-anim"><img src="./assets/hero-warm-woman.jpg" alt="热拉多元女性用户" /></span>
+            <span data-i18n="hl4">多元女性</span>
+          </span>
+          <span class="hl-line">
+            <span class="soft" data-i18n="hl5">在全球</span>
+            <span class="num-roll" id="numRegionsRoll" data-zh="163" data-en="163">163</span>
+            <span data-i18n="hl6">个国家</span>
+            <span class="inline-loc-chip inline-chip-anim" data-i18n="hlChip">● 上海 · 东京 · 伦敦</span>
+            <span class="soft" data-i18n="hl7">自然相遇。</span>
+          </span>
+        </h2>
+
+        <div class="section-cta-center" id="aboutCtaWrap">
+          <a class="spark-cta" href="/about">
+            <span class="spark-cta-circle spark-cta-left" aria-hidden="true">
+              <svg class="spark-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+            </span>
+            <span class="spark-cta-main" data-i18n="aboutBtn">了解关于热拉</span>
+            <span class="spark-cta-circle spark-cta-right" aria-hidden="true">
+              <svg class="spark-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="collage-row" id="collageRow">
+          <article class="polaroid" data-tilt="-3.5" data-y="10">
+            <div class="polaroid-img-wrap"><img src="./assets/hero-warm-woman.jpg" alt="始于 2014 十二年陪伴" /></div>
+            <div class="polaroid-scrim"></div>
+            <span class="polaroid-chip">EST. 2014</span>
+            <div class="polaroid-caption">
+              <strong data-i18n="c1t">12 年纯粹陪伴</strong>
+              <span data-i18n="c1d">专注多元女性垂直社交社区</span>
+            </div>
+          </article>
+
+          <article class="polaroid" data-tilt="2.2" data-y="-14">
+            <div class="polaroid-img-wrap"><img src="./assets/ui-feed.png" data-src-zh="./assets/ui-feed.png" data-src-en="./assets/ui-feed-en.png" data-alt-zh="热拉 6.0 真实社区生活切片" data-alt-en="the L 6.0 Community Moments" alt="热拉 6.0 真实社区生活切片" style="object-position: top;" /></div>
+            <div class="polaroid-scrim"></div>
+            <span class="polaroid-chip" data-i18n="c2tag">#海边 · 6.0 实稿</span>
+            <div class="polaroid-caption">
+              <strong data-i18n="c2t">2000 万+ 真实切片</strong>
+              <span data-i18n="c2d">日志、话题与日常在这里发生</span>
+            </div>
+          </article>
+
+          <article class="polaroid" data-tilt="-2.0" data-y="8">
+            <div class="polaroid-img-wrap"><img src="./assets/footer-warm-duo.jpg" alt="覆盖 163 个国家与地区" /></div>
+            <div class="polaroid-scrim"></div>
+            <span class="polaroid-chip" data-i18n="c3tag">✓ 女性认证守护</span>
+            <div class="polaroid-caption">
+              <strong data-i18n="c3t">163 个国家与地区</strong>
+              <span data-i18n="c3d">无论在哪，都有同频的她</span>
+            </div>
+          </article>
+
+          <article class="polaroid" data-tilt="3.2" data-y="-8">
+            <div class="polaroid-img-wrap"><img src="./assets/ui-mood.png" data-src-zh="./assets/ui-mood.png" data-src-en="./assets/ui-mood-en.png" data-alt-zh="热拉 6.0 即时心情回应" data-alt-en="the L 6.0 Mood Stories" alt="热拉 6.0 即时心情回应" style="object-position: center;" /></div>
+            <div class="polaroid-scrim"></div>
+            <span class="polaroid-chip" data-i18n="c4tag">单身求撩 · 心情</span>
+            <div class="polaroid-caption">
+              <strong data-i18n="c4t">全新 6.0 轻盈上线</strong>
+              <span data-i18n="c4d">更松弛的破冰与即时回应</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 4. SAFETY & PRIVACY (Spark-Style Left Accordion List + Right Oversized Overflow Canvas) -->
+  <section class="sec-safety-warm" id="safety">
+    <div class="container">
+      <div class="safety-head-row">
+        <div>
+          <h2 class="safety-h2" style="margin-top:0;">
+            <span data-i18n="safeH2a">安全，让你在阳光下</span>
+            <span class="light" data-i18n="safeH2b">安心做自己。</span>
+          </h2>
+        </div>
+
+        <div class="safety-head-cta">
+          <a class="spark-cta" href="/policies/privacy">
+            <span class="spark-cta-circle spark-cta-left" aria-hidden="true">
+              <svg class="spark-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+            </span>
+            <span class="spark-cta-main" data-i18n="safeBtn">了解安全与隐私规范</span>
+            <span class="spark-cta-circle spark-cta-right" aria-hidden="true">
+              <svg class="spark-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="safety-spark-layout">
+        <!-- Left: Clean Hairline Feature Switcher (Zero AI Cards) -->
+        <div class="safety-tab-list" role="tablist" aria-label="热拉 6.0 安全机制">
+          <button type="button" class="safety-tab-item active" role="tab" aria-selected="true" onclick="selectSafetyTab(0)">
+            <div class="safety-tab-top">
+              <span class="safety-tab-title" data-i18n="sc1Title">女性身份验证</span>
+              <span class="safety-tab-arrow" aria-hidden="true">→</span>
+            </div>
+            <p class="safety-tab-desc" data-i18n="sc1Desc">仅限成年女性的真人面部核验，通过后点亮专属女性认证标识，从源头守护纯粹社区氛围。</p>
+          </button>
+
+          <button type="button" class="safety-tab-item" role="tab" aria-selected="false" onclick="selectSafetyTab(1)">
+            <div class="safety-tab-top">
+              <span class="safety-tab-title" data-i18n="sc2Title">隐藏访问</span>
+              <span class="safety-tab-arrow" aria-hidden="true">→</span>
+            </div>
+            <p class="safety-tab-desc" data-i18n="sc2Desc">开启「隐身访问中」无痕浏览，查看主页或日志时不出现在访客记录里，安静浏览零压力。</p>
+          </button>
+
+          <button type="button" class="safety-tab-item" role="tab" aria-selected="false" onclick="selectSafetyTab(2)">
+            <div class="safety-tab-top">
+              <span class="safety-tab-title" data-i18n="sc3Title">24 小时在线客服</span>
+              <span class="safety-tab-arrow" aria-hidden="true">→</span>
+            </div>
+            <p class="safety-tab-desc" data-i18n="sc3Desc">帮助中心与认证页直达官方人工客服，提供身份人工复核与全天候咨询支持。</p>
+          </button>
+
+          <button type="button" class="safety-tab-item" role="tab" aria-selected="false" onclick="selectSafetyTab(3)">
+            <div class="safety-tab-top">
+              <span class="safety-tab-title" data-i18n="sc4Title">举报 24h 内响应机制</span>
+              <span class="safety-tab-arrow" aria-hidden="true">→</span>
+            </div>
+            <p class="safety-tab-desc" data-i18n="sc4Desc">私信、主页与动态支持一键提交举报与图片证据，专项审核团队 24 小时内响应处置。</p>
+          </button>
+        </div>
+
+        <!-- Right: SparkPlugin-style Soft Backdrop + Left Floating Icon Cluster + Right Overflowing 6.0 Sheet -->
+        <div class="safety-stage" id="safetyStage">
+          <!-- Panel 0: Women-Only Verification -->
+          <div class="safety-scene active" id="safe-scene-0">
+            <div class="scene-cluster">
+              <div class="cluster-orb orb-sm orb-cyan" style="top:16px;left:18px;">✓</div>
+              <div class="cluster-orb orb-sm orb-pink" style="top:0px;left:112px;">♀</div>
+              <div class="cluster-orb orb-sm orb-ink" style="top:46px;left:186px;">18+</div>
+              <div class="cluster-orb orb-lg">
+                <img src="./assets/hero-warm-woman.jpg" alt="" />
+                <span class="orb-badge-dot green"></span>
+              </div>
+            </div>
+            <div class="scene-sheet">
+              <div class="sheet-top-bar"><span>← Back</span><span class="sheet-pill-tag" data-i18n="sc1SheetTag">女性认证</span></div>
+              <div class="sheet-heading" data-i18n="sc1Title">女性身份验证</div>
+              <div class="sheet-row">
+                <span data-i18n="sc1Row1">真人面部核验</span>
+                <span class="sheet-toggle on"><i></i></span>
+              </div>
+              <div class="sheet-row">
+                <span data-i18n="sc1Row2">点亮女性认证标识</span>
+                <span class="sheet-toggle on"><i></i></span>
+              </div>
+              <div class="sheet-row">
+                <span data-i18n="sc1Row3">成年女性专属校验</span>
+                <span class="sheet-chip-ok" data-i18n="sc1Badge">♀ 已认证</span>
+              </div>
+              <div class="sheet-field">
+                <small data-i18n="sc1FieldLbl">认证方式</small>
+                <div class="sheet-input-mock" data-i18n="sc1Btn">光速验证</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 1: Incognito Visit -->
+          <div class="safety-scene" id="safe-scene-1">
+            <div class="scene-cluster">
+              <div class="cluster-orb orb-sm orb-sky" style="top:16px;left:18px;">👁</div>
+              <div class="cluster-orb orb-sm orb-cyan" style="top:0px;left:112px;">🔒</div>
+              <div class="cluster-orb orb-sm orb-ink" style="top:46px;left:186px;">km</div>
+              <div class="cluster-orb orb-lg">
+                <span style="font-size:38px;">👻</span>
+                <span class="orb-badge-dot cyan"></span>
+              </div>
+            </div>
+            <div class="scene-sheet">
+              <div class="sheet-top-bar"><span>← Back</span><span class="sheet-pill-tag" data-i18n="sc2Chip">隐身访问中</span></div>
+              <div class="sheet-heading" data-i18n="sc2Title">隐藏访问</div>
+              <div class="sheet-row">
+                <span data-i18n="sc2Row1">隐身访问她</span>
+                <span class="sheet-toggle on"><i></i></span>
+              </div>
+              <div class="sheet-row">
+                <span data-i18n="sc2Row2">隐藏访客足迹</span>
+                <span class="sheet-toggle on"><i></i></span>
+              </div>
+              <div class="sheet-row">
+                <span data-i18n="sc2Row3">隐藏精确距离</span>
+                <span class="sheet-toggle on"><i></i></span>
+              </div>
+              <div class="sheet-field">
+                <small data-i18n="sc2FieldLbl">当前可见范围</small>
+                <div class="sheet-input-mock" data-i18n="sc2City">仅同城可见</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: 24h Live Support (Exact SparkPlugin Composition) -->
+          <div class="safety-scene" id="safe-scene-2">
+            <div class="scene-cluster">
+              <div class="cluster-orb orb-sm orb-sky" style="top:16px;left:18px;">💬</div>
+              <div class="cluster-orb orb-sm orb-green" style="top:0px;left:112px;">🎧</div>
+              <div class="cluster-orb orb-sm orb-ink" style="top:46px;left:186px;">✉</div>
+              <div class="cluster-orb orb-lg">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+                </svg>
+                <span class="orb-badge-dot red"></span>
+              </div>
+            </div>
+            <div class="scene-sheet">
+              <div class="sheet-top-bar"><span>← Back</span><span class="sheet-pill-tag" data-i18n="sc3Status">7×24h 在线</span></div>
+              <div class="sheet-heading" data-i18n="sc3Btn2">联系客服</div>
+              <div class="sheet-row">
+                <span data-i18n="sc3Row1">7×24h 在线客服</span>
+                <span class="sheet-toggle on"><i></i></span>
+              </div>
+              <div class="sheet-row">
+                <span data-i18n="sc3Row2">人工审核认证</span>
+                <span class="sheet-toggle on"><i></i></span>
+              </div>
+              <div class="sheet-field">
+                <small data-i18n="sc3Field1">官方联系邮箱</small>
+                <div class="sheet-input-mock">hi@rela.me</div>
+              </div>
+              <div class="sheet-field">
+                <small data-i18n="sc3Field2">响应时段</small>
+                <div class="sheet-input-mock" data-i18n="sc3Time">全天候实时响应</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Report 24h Response -->
+          <div class="safety-scene" id="safe-scene-3">
+            <div class="scene-cluster">
+              <div class="cluster-orb orb-sm orb-red" style="top:16px;left:18px;">!</div>
+              <div class="cluster-orb orb-sm orb-amber" style="top:0px;left:112px;">🖼</div>
+              <div class="cluster-orb orb-sm orb-ink" style="top:46px;left:186px;">24h</div>
+              <div class="cluster-orb orb-lg">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M12 8v4"/><path d="M12 16h.01"/>
+                </svg>
+                <span class="orb-badge-dot red"></span>
+              </div>
+            </div>
+            <div class="scene-sheet">
+              <div class="sheet-top-bar"><span>← Back</span><span class="sheet-pill-tag red" data-i18n="sc4Sla">24h 内响应</span></div>
+              <div class="sheet-heading" data-i18n="sc4UiTitle">举报</div>
+              <div class="sheet-row">
+                <span data-i18n="sc4R1">骚扰辱骂</span>
+                <span class="sheet-toggle on red"><i></i></span>
+              </div>
+              <div class="sheet-row">
+                <span data-i18n="sc4R2">虚假资料</span>
+                <span class="sheet-toggle"><i></i></span>
+              </div>
+              <div class="sheet-row">
+                <span data-i18n="sc4R3">广告诈骗</span>
+                <span class="sheet-toggle"><i></i></span>
+              </div>
+              <div class="sheet-field">
+                <small data-i18n="sc4FieldLbl">审核时效承诺</small>
+                <div class="sheet-input-mock" data-i18n="sc4SlaFull">提交证据后 24h 内核查处置</div>
+              </div>
+            </div>
           </div>
         </div>
-      `).join('');
-    }
+      </div>
+    </div>
+  </section>
 
-    function setLiveState(state) {
-      currentLiveState = state;
-      document.getElementById('liveNormalBtn').classList.toggle('active', state === 'normal');
-      document.getElementById('liveFallbackBtn').classList.toggle('active', state === 'fallback');
-      renderLiveCards();
-      focusSection('live');
-    }
+  <!-- LOWER LIGHT BAND: Spark-Style 2-Column Thick-Ring Card FAQ -->
+  <div class="light-band-bottom" id="lightBandBottom">
+    <section class="sec-faq" id="faq">
+      <div class="container">
+        <div class="faq-spark-grid">
+          <div class="faq-spark-left">
+            <p class="faq-spark-helper" data-i18n="faqHelper">
+              还没找到想了解的答案？欢迎前往完整帮助中心，或随时联系我们。
+            </p>
+            <a class="spark-cta" href="/faq">
+              <span class="spark-cta-circle spark-cta-left" aria-hidden="true">
+                <svg class="spark-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+              </span>
+              <span class="spark-cta-main" data-i18n="faqMore">查看全部问题</span>
+              <span class="spark-cta-circle spark-cta-right" aria-hidden="true">
+                <svg class="spark-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+              </span>
+            </a>
+          </div>
 
-    function setViewport(mode) {
-      const shell = document.getElementById('protoScroll');
-      shell.classList.toggle('mobile-mode', mode === 'mobile');
-      document.getElementById('btnDesktop').classList.toggle('active', mode === 'desktop');
-      document.getElementById('btnMobile').classList.toggle('active', mode === 'mobile');
-    }
+          <div class="faq-spark-right">
+            <h2 class="faq-spark-heading" data-i18n="faqHeading">常见问题解答。</h2>
 
-    function setLang(lang) {
-      currentLang = lang;
-      document.getElementById('btnZh').classList.toggle('active', lang === 'zh');
-      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
-      document.getElementById('siteLangBtn').textContent = lang === 'zh' ? 'EN' : '中文';
+            <div class="spark-faq-list">
+              <div class="spark-faq-card open">
+                <button type="button" class="spark-faq-trigger" aria-expanded="true" onclick="toggleFaq(this)">
+                  <span class="spark-faq-q" data-i18n="q1">热拉（the L）和以前的 Rela 是同一个 App 吗？</span>
+                  <span class="spark-plus-icon" aria-hidden="true"></span>
+                </button>
+                <div class="spark-faq-panel"><div class="spark-faq-panel-inner">
+                  <p data-i18n="a1">是的。热拉成立于 2014 年，曾用名「Rela」，现正式品牌名为「热拉 / the L」，由杭州热澜科技有限公司运营，目前最新大版本为 6.0。</p>
+                </div></div>
+              </div>
 
-      const dict = I18N[lang];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.textContent = dict[key];
-      });
-      document.querySelectorAll('[data-i18n-html]').forEach(el => {
-        const key = el.getAttribute('data-i18n-html');
-        if (dict[key]) el.innerHTML = dict[key];
-      });
-      document.getElementById('phoneCaptionText').textContent = PHONE_CAPTIONS[lang][currentScreen];
-      renderLiveCards();
-    }
+              <div class="spark-faq-card">
+                <button type="button" class="spark-faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+                  <span class="spark-faq-q" data-i18n="q2">热拉如何保障女性社区的真实与安全？</span>
+                  <span class="spark-plus-icon" aria-hidden="true"></span>
+                </button>
+                <div class="spark-faq-panel"><div class="spark-faq-panel-inner">
+                  <p data-i18n="a2">热拉提供专属女性身份认证体系（通过后展示认证 V 标识）、距离隐藏与隐身保护、24 小时社区审核与违法不良信息举报通道，确保安全纯粹的多元女性社交环境。</p>
+                </div></div>
+              </div>
 
-    function toggleLang() {
-      setLang(currentLang === 'zh' ? 'en' : 'zh');
-    }
+              <div class="spark-faq-card">
+                <button type="button" class="spark-faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+                  <span class="spark-faq-q" data-i18n="q3">热拉 6.0 版本主要升级了什么？</span>
+                  <span class="spark-plus-icon" aria-hidden="true"></span>
+                </button>
+                <div class="spark-faq-panel"><div class="spark-faq-panel-inner">
+                  <p data-i18n="a3">6.0 版本全面焕新轻盈界面，新增「夜间模式」「即时心情回应」「修改 The L ID」「用户备注」及更清爽的交友首页（假装情侣、心动闪聊、划卡速配与附近筛选）。</p>
+                </div></div>
+              </div>
 
-    function switchPrdTab(tab) {
-      document.getElementById('tabSection').classList.toggle('active', tab === 'section');
-      document.getElementById('tabGlobal').classList.toggle('active', tab === 'global');
-      document.getElementById('prdSectionView').style.display = tab === 'section' ? 'block' : 'none';
-      document.getElementById('prdGlobalView').style.display = tab === 'global' ? 'block' : 'none';
-    }
+              <div class="spark-faq-card">
+                <button type="button" class="spark-faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+                  <span class="spark-faq-q" data-i18n="q4">支持哪些设备下载？手机和电脑访问有什么区别？</span>
+                  <span class="spark-plus-icon" aria-hidden="true"></span>
+                </button>
+                <div class="spark-faq-panel"><div class="spark-faq-panel-inner">
+                  <p data-i18n="a4">支持 iOS（App Store）、Android 各大应用商店及 Google Play，同时提供 macOS 桌面客户端。手机访问官网将自动匹配对应商店，电脑访问可直接扫码下载手机版。</p>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  </main>
 
-    // Auto-sync PRD on scroll inside prototype pane
-    const protoScroll = document.getElementById('protoScroll');
-    const secIds = ['hero', 'features', 'about', 'safety', 'faq', 'live', 'footer'];
-    protoScroll.addEventListener('scroll', () => {
-      const scrollTop = protoScroll.scrollTop + 180;
-      let active = 'hero';
-      for (const id of secIds) {
-        const el = document.getElementById('sec-' + id);
-        if (el && el.offsetTop <= scrollTop) active = id;
-      }
-      if (active !== currentSection) renderPrd(active);
-    }, { passive: true });
+  <!-- 7. WARM DUO CLOSING & FOOTER -->
+  <footer class="closing-footer" id="footer">
+    <img class="closing-bg" id="closingBg" src="./assets/footer-warm-duo.jpg" alt="两位女性在暖光下微笑互动" />
+    <div class="closing-scrim"></div>
 
-    // Init
-    renderLiveCards();
-    renderPrd('hero');
-  </script>
+    <div class="closing-cta">
+      <h2>
+        <span data-i18n="closeL1">在这里，</span>
+        <span class="light" data-i18n="closeL2">遇见同频的她。</span>
+      </h2>
+      <p data-i18n="closeSub">下载全新热拉 the L 6.0，开启安全、真实、有温度的多元女性社区生活。</p>
+      <button type="button" class="spark-cta spark-cta-lg" onclick="openQr()">
+        <span class="spark-cta-circle spark-cta-left" aria-hidden="true">
+          <svg class="spark-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+        </span>
+        <span class="spark-cta-main" data-i18n="closeBtn">下载 the L 6.0</span>
+        <span class="spark-cta-circle spark-cta-right" aria-hidden="true">
+          <svg class="spark-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+        </span>
+      </button>
+    </div>
+
+    <div class="footer-bar">
+      <div>
+        <div class="footer-nav">
+          <a href="#top" onclick="smoothGo('#top', event)" data-i18n="fn1">首页</a>
+          <a href="#about" onclick="smoothGo('#about', event)" data-i18n="fn2">关于我们</a>
+          <a href="#faq" onclick="smoothGo('#faq', event)" data-i18n="fn3">FAQ</a>
+          <a href="/blog" onclick="event.preventDefault()">Blog</a>
+          <a href="/policies/terms" onclick="event.preventDefault()" data-i18n="fn4">用户协议</a>
+          <a href="/policies/privacy" onclick="event.preventDefault()" data-i18n="fn5">隐私政策</a>
+          <a href="/policies/review" onclick="event.preventDefault()" data-i18n="fn6">自审制度</a>
+          <a href="/policies/minor" onclick="event.preventDefault()" data-i18n="fn7">未成年防沉迷</a>
+        </div>
+        <div class="footer-legal" data-i18n-html="footerLegal">
+          杭州热澜科技有限公司 · 联系与举报邮箱：hi@rela.me<br>
+          违法和不良信息举报：请联系 the L 在线客服 / 微信公众号「热拉女孩」<br>
+          © 2026 the L (Rela). All rights reserved.
+        </div>
+      </div>
+
+      <div class="footer-qr">
+        <div class="footer-qr-grid" aria-hidden="true">
+          <span></span><span></span><span></span><span class="w"></span><span></span>
+          <span></span><span class="w"></span><span></span><span></span><span class="w"></span>
+          <span></span><span></span><span class="c"></span><span></span><span></span>
+          <span class="w"></span><span></span><span></span><span class="w"></span><span></span>
+          <span></span><span class="w"></span><span></span><span></span><span></span>
+        </div>
+        <div data-i18n="footerQr">扫码下载 App</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Clean QR Modal -->
+  <div class="qr-popover" id="qrPopover" onclick="closeQr()">
+    <div class="qr-modal" onclick="event.stopPropagation()">
+      <h3 data-i18n="qrH3">扫码下载 the L 6.0</h3>
+      <p data-i18n="qrP">使用手机相机扫描二维码，自动跳转 App Store 或 Android 商店</p>
+      <div class="qr-graphic" aria-hidden="true">
+        <span></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span>
+        <span></span><span class="w"></span><span></span><span class="w"></span><span></span><span class="w"></span><span></span>
+        <span></span><span></span><span></span><span class="c"></span><span></span><span></span><span></span>
+        <span class="w"></span><span class="w"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="w"></span><span class="w"></span>
+        <span></span><span></span><span></span><span class="c"></span><span></span><span class="w"></span><span></span>
+        <span></span><span class="w"></span><span></span><span class="w"></span><span class="w"></span><span></span><span></span>
+        <span></span><span></span><span></span><span class="w"></span><span></span><span></span><span></span>
+      </div>
+      <div class="qr-mac-link" onclick="closeQr()" data-i18n="qrClose">返回浏览页面</div>
+    </div>
+  </div>
+
+  <!-- GSAP 3 + ScrollTrigger + Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <script src="./i18n.js"></script>
+  <script src="./motion.js"></script>
 </body>
 </html>
