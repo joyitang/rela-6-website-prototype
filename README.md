@@ -4,7 +4,10 @@
 
 ## 核心文件说明
 
-- `rela-6-v2.html` — **最新版完整官网动效样板（主推荐）**：包含首屏双商店渠道标（App Store / Google Play）、真机 Sticky 液态玻璃 4 幕滚动叙事、3 行居中大字数字跳动入场 + 4 卡微倾拼贴、色块 + 6.0 实时隐私 UI 交互安全区、极简瑞士 12 列网格 FAQ（方案 A）及黄昏双人收尾页脚；已内置中英双语切换与完整 GEO Meta / JSON-LD。
+- `rela-6-v2.html` — **最新版完整官网页面结构（主入口，支持直接双击打开或本地服务访问）**：含 Sticky 丝滑帘幕转场 Hero、全站统一品牌青 Spark 双段式动态 CTA 按钮、真机 Sticky 4 幕局部光晕滚动叙事、机械滚轮数字动效 + 跳转 `/about` 按钮 + 4 卡拼贴、4 卡非对称 Bento 安全介绍区、Spark 风格双栏厚框卡片手风琴 FAQ 及黄昏双人收尾页脚；内置完整 GEO Meta / JSON-LD。
+- `styles.css` — **全局视觉样式表**：色彩/字体变量、导航明暗切换、真机四幕独立局部光晕、机械数字滚轮样式、响应式断点规则。
+- `i18n.js` — **中英双语词典与隐私交互状态**：`I18N.zh` / `I18N.en` 对照文案表、真机中英文截图切换与安全区胶囊状态联动。
+- `motion.js` — **滚轮与数字动效脚本**：Lenis 惯性滚动、GSAP ScrollTrigger 真机缩放钉住叙事、纵向机械滚轮数字动效与手风琴/弹窗交互。
 - `DESIGN.md` — **官网设计约束规范**：记录色彩/字体原语、反 AI 模板硬规则、动效原则与 GEO 结构化硬约束，供研发与 AI 协作直接加载。
 - `about-layouts-gallery.html` — 「核心数据 & 关于热拉」4 套去 AI 化板式视觉对比页。
 - `wireframe-blueprint.html` / `wireframe-dating-style.html` — 整站结构框线图与 Bumble/HER 社交社区型参考框线图。
