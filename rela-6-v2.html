@@ -288,7 +288,45 @@
       color: rgba(255, 255, 255, 0.9);
       text-shadow: 0 2px 18px rgba(10, 16, 22, 0.3);
     }
-    .hero-cta-row { margin-top: 32px; }
+    .hero-cta-row {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .store-pill {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background 0.25s ease;
+      font-family: inherit;
+    }
+    .store-pill:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+      background: #FFFFFF;
+    }
+    .store-pill.glass {
+      background: rgba(20, 28, 32, 0.42);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border-color: rgba(255, 255, 255, 0.34);
+      color: #FFFFFF;
+    }
+    .store-pill.glass:hover { background: rgba(20, 28, 32, 0.62); }
+    .store-pill-text { display: flex; flex-direction: column; line-height: 1.18; }
+    .store-pill-text small { font-size: 10px; opacity: 0.72; font-weight: 500; letter-spacing: 0.02em; }
+    .store-pill-text strong { font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; }
     .btn-white-pill {
       border: none;
       background: #FFFFFF;
@@ -345,7 +383,7 @@
       box-shadow: 0 -20px 60px rgba(10, 16, 22, 0.16);
     }
 
-    /* ===== SECTION 2: PINNED 6.0 PHONE CHOREOGRAPHY ===== */
+    /* ===== SECTION 2: PINNED 6.0 PHONE CHOREOGRAPHY (Brand Cyan Gradient + Liquid Glass Backdrop) ===== */
     .pin-stage {
       position: relative;
       width: 100%;
@@ -355,17 +393,37 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      background:
+        radial-gradient(circle at 22% 24%, rgba(20, 204, 204, 0.13) 0%, rgba(20, 204, 204, 0) 46%),
+        radial-gradient(circle at 78% 76%, rgba(67, 203, 228, 0.12) 0%, rgba(67, 203, 228, 0) 48%),
+        linear-gradient(180deg, #F4FCFC 0%, #FFFFFF 45%, #F7FDFC 100%);
     }
     .phone-aura {
       position: absolute;
-      width: 560px;
-      height: 560px;
+      width: 640px;
+      height: 640px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(20, 204, 204, 0.14) 0%, rgba(20, 204, 204, 0) 68%);
-      filter: blur(28px);
+      background: radial-gradient(circle, rgba(20, 204, 204, 0.24) 0%, rgba(67, 203, 228, 0.12) 38%, rgba(20, 204, 204, 0) 70%);
+      filter: blur(36px);
       pointer-events: none;
       will-change: transform, opacity, background;
-      opacity: 0.65;
+      opacity: 0.9;
+    }
+    /* Liquid Glass Halo Plate behind the centered 6.0 iPhone */
+    .liquid-glass-halo {
+      position: absolute;
+      width: 396px;
+      height: 540px;
+      border-radius: 72px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(232, 248, 247, 0.34) 55%, rgba(255, 255, 255, 0.52) 100%);
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 32px 80px rgba(20, 204, 204, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95);
+      pointer-events: none;
+      z-index: 2;
     }
     .stage-grid {
       position: relative;
@@ -481,18 +539,26 @@
       margin-bottom: 24px;
     }
     .inline-headline {
-      max-width: 1120px;
+      max-width: 960px;
       margin: 0 auto;
       text-align: center;
-      font-size: clamp(26px, 3.2vw, 44px);
-      line-height: 1.62;
+      font-size: clamp(28px, 3.6vw, 48px);
+      line-height: 1.56;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       color: var(--ink);
     }
     .inline-headline .hl-line {
       display: block;
-      white-space: nowrap;
+      text-align: center;
+    }
+    .num-roll {
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+      color: var(--brand-cyan-deep);
+      font-weight: 700;
+      padding: 0 2px;
+      will-change: transform;
     }
     .inline-headline .soft { font-weight: 300; color: var(--ink-soft); }
     .inline-pill-img {
@@ -690,86 +756,140 @@
       color: var(--ink-faint);
     }
 
-    /* Right: Warm Sunlit Real Couple/Friends Photo + Live Floating 6.0 Status Pills */
-    .sunlit-safe-card {
+    /* Right: Soft Brand Color-Block Canvas + Crisp Interactive 6.0 UI Stack */
+    .safety-ui-canvas {
       position: relative;
-      height: 500px;
+      min-height: 500px;
       border-radius: 36px;
+      padding: 36px 32px;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(20, 204, 204, 0.28) 0%, rgba(20, 204, 204, 0) 48%),
+        radial-gradient(circle at 16% 86%, rgba(255, 211, 78, 0.24) 0%, rgba(255, 211, 78, 0) 46%),
+        linear-gradient(145deg, #DDF6F5 0%, #CBEFED 55%, #E7F8F7 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 28px 70px rgba(20, 140, 140, 0.10);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
       overflow: hidden;
-      background: #D9C3B6;
-      box-shadow: 0 32px 72px rgba(92, 62, 48, 0.16);
-      border: 4px solid #FFFFFF;
+      transition: background 0.5s ease;
     }
-    .sunlit-safe-card img {
+    .safety-ui-canvas.ghost-on {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(20, 204, 204, 0.24) 0%, rgba(20, 204, 204, 0) 50%),
+        linear-gradient(145deg, #162B2F 0%, #1C353A 60%, #142529 100%);
+    }
+    .ui-profile-card {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 42%;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 26px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 22px 50px rgba(22, 29, 32, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      transition: background 0.45s ease, color 0.45s ease, border-color 0.45s ease;
     }
-    .sunlit-safe-card.ghost-on img {
-      filter: blur(5px) brightness(0.92);
-      transform: scale(1.05);
+    .safety-ui-canvas.ghost-on .ui-profile-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
     }
-    .sunlit-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(20, 26, 30, 0.12) 0%, rgba(20, 26, 30, 0) 45%, rgba(20, 26, 30, 0.56) 100%);
-      pointer-events: none;
+    .ui-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    .sunlit-float-top {
-      position: absolute;
-      top: 22px; left: 22px; right: 22px;
+    .ui-user-left { display: flex; align-items: center; gap: 12px; }
+    .ui-user-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      overflow: hidden; position: relative;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 6px 14px rgba(22, 29, 32, 0.12);
+      flex-shrink: 0;
+    }
+    .ui-user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .ui-user-name { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+    .ui-user-sub { font-size: 12.5px; color: var(--ink-soft); margin-top: 3px; }
+    .safety-ui-canvas.ghost-on .ui-user-sub { color: rgba(255, 255, 255, 0.68); }
+    .ui-user-sub .strike { text-decoration: line-through; opacity: 0.45; margin-right: 6px; }
+    .ui-v-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--brand-cyan); color: #FFFFFF;
+      font-size: 11px; font-weight: 700;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .ui-v-tag.off { opacity: 0.2; transform: scale(0.9); filter: grayscale(1); }
+
+    .ui-status-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(22, 29, 32, 0.07);
+    }
+    .safety-ui-canvas.ghost-on .ui-status-rows { border-top-color: rgba(255, 255, 255, 0.12); }
+    .ui-status-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      z-index: 3;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: #F6F9F9;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.35s ease;
     }
-    .sunlit-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
+    .safety-ui-canvas.ghost-on .ui-status-row { background: rgba(255, 255, 255, 0.06); color: #FFFFFF; }
+    .ui-pill-state {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.90);
+      background: rgba(20, 204, 204, 0.14);
+      color: var(--brand-cyan-deep);
+    }
+    .safety-ui-canvas.ghost-on .ui-pill-state { background: rgba(20, 204, 204, 0.26); color: #5DF0F0; }
+    .ui-pill-state.muted { background: rgba(22, 29, 32, 0.06); color: var(--ink-faint); }
+    .safety-ui-canvas.ghost-on .ui-pill-state.muted { background: rgba(255, 255, 255, 0.10); color: rgba(255, 255, 255, 0.5); }
+
+    .ui-floating-shield {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       font-size: 12.5px;
       font-weight: 600;
-      box-shadow: 0 10px 26px rgba(22, 29, 32, 0.12);
-      transition: all 0.3s ease;
+      color: var(--ink);
+      transition: background 0.45s ease, color 0.45s ease, border-color 0.45s ease;
     }
-    .sunlit-pill.cyan {
-      background: var(--brand-cyan);
+    .safety-ui-canvas.ghost-on .ui-floating-shield {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.14);
       color: #FFFFFF;
     }
-    .sunlit-pill.off {
-      opacity: 0.32;
-      transform: scale(0.94);
-    }
     .lab-online-dot {
+      display: inline-block;
       width: 8px; height: 8px; border-radius: 50%;
       background: #00D96B;
       box-shadow: 0 0 0 3px rgba(0, 217, 107, 0.24);
+      margin-right: 6px;
       transition: all 0.3s ease;
     }
     .lab-online-dot.incognito { background: #8D999E; box-shadow: none; }
-    .sunlit-bottom-caption {
-      position: absolute;
-      left: 26px; right: 26px; bottom: 24px;
-      color: #FFFFFF;
-      z-index: 3;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 14px;
-    }
-    .sunlit-bottom-caption strong { display: block; font-size: 18px; font-weight: 600; }
-    .sunlit-bottom-caption span { font-size: 13px; opacity: 0.9; }
-    .sunlit-bottom-caption .strike { text-decoration: line-through; opacity: 0.55; margin-right: 6px; }
 
     /* ===== LOWER LIGHT BAND (Pure Swiss 12-Col Grid FAQ) ===== */
     .light-band-bottom {
@@ -1113,11 +1233,24 @@
         始于 2014 年的全球多元女性社区。全新 6.0，以更轻盈、更真实的方式，在身边发现同频的她。
       </p>
       <div class="hero-cta-row" id="heroCta">
-        <button class="btn-white-pill" onclick="openQr()">
-          <span data-i18n="heroBtn">下载 the L 6.0</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        <button class="store-pill" onclick="openQr()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.11 1.85-.99 2.96 1.07.08 2.15-.53 2.81-1.34z"/>
           </svg>
+          <span class="store-pill-text">
+            <small data-i18n="storeIosSub">下载 iOS 版</small>
+            <strong>App Store</strong>
+          </span>
+        </button>
+
+        <button class="store-pill glass" onclick="openQr()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3.61 1.814L13.793 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.21V3.024a1.5 1.5 0 0 1 .61-1.21zm11.597 11.597l2.927 2.927-11.29 6.462 8.363-9.389zm3.947-2.256c.99.567.99 1.993 0 2.56l-.04.023-2.616 1.497-3.28-3.28 3.28-3.28 2.656 1.48zM6.844 1.2l11.29 6.462-2.927 2.927L6.844 1.2z"/>
+          </svg>
+          <span class="store-pill-text">
+            <small data-i18n="storeAndSub">下载 Android 版</small>
+            <strong>Google Play</strong>
+          </span>
         </button>
       </div>
     </div>
@@ -1131,15 +1264,15 @@
   <!-- UPPER LIGHT BAND: Features + About GEO -->
   <div class="light-band-top" id="lightBandTop">
 
-    <!-- 2. FEATURES (Sticky 6.0 Phone Choreography) -->
+    <!-- 2. FEATURES (Sticky 6.0 Phone Choreography + Liquid Glass Brand Backdrop) -->
     <section id="features">
       <div class="pin-stage" id="pinStage">
         <div class="phone-aura" id="phoneAura"></div>
+        <div class="liquid-glass-halo" aria-hidden="true"></div>
 
         <div class="stage-grid">
           <div class="copy-slot left-slot">
             <div class="beat-copy left-align" id="copy-0">
-              <div class="mono-tag cyan" data-i18n="k0">01 / NEARBY</div>
               <h2 class="beat-title">
                 <span class="light" data-i18n="t0a">发现身边，</span>
                 <span data-i18n="t0b">真实在线的她。</span>
@@ -1148,7 +1281,6 @@
             </div>
 
             <div class="beat-copy left-align" id="copy-2">
-              <div class="mono-tag cyan" data-i18n="k2">03 / DISCOVERY</div>
               <h2 class="beat-title">
                 <span class="light" data-i18n="t2a">换种方式，</span>
                 <span data-i18n="t2b">轻松破冰。</span>
@@ -1170,7 +1302,6 @@
 
           <div class="copy-slot right-slot">
             <div class="beat-copy right-align" id="copy-1">
-              <div class="mono-tag cyan" data-i18n="k1">02 / COMMUNITY</div>
               <h2 class="beat-title">
                 <span class="light" data-i18n="t1a">记录日常，</span>
                 <span data-i18n="t1b">自然遇见同好。</span>
@@ -1179,7 +1310,6 @@
             </div>
 
             <div class="beat-copy right-align" id="copy-3">
-              <div class="mono-tag cyan" data-i18n="k3">04 / DARK MODE & TRUST</div>
               <h2 class="beat-title">
                 <span class="light" data-i18n="t3a">专属守护，</span>
                 <span data-i18n="t3b">昼夜都自在。</span>
@@ -1198,16 +1328,13 @@
       </div>
     </section>
 
-    <!-- 3. CORE DATA & ABOUT (Option A: Flashquad Inline Visual Typography + Staggered Tilted Collage + Quiet GEO Strip) -->
+    <!-- 3. CORE DATA & ABOUT (Option A: 3-Line Centered Inline Typography + Number Roll + Staggered Collage) -->
     <section class="sec-about" id="about">
       <div class="container">
-        <div class="about-eyebrow-center">
-          <span class="mono-tag cyan" data-i18n="aboutKicker">02 / ABOUT THE L · 关于热拉</span>
-        </div>
-
         <h2 class="inline-headline" id="aboutHeadline">
           <span class="hl-line">
-            <span data-i18n="hl1">始于 2014</span>
+            <span class="soft" data-i18n="hl1">始于</span>
+            <span class="num-roll" data-from="2000" data-to="2014">2014</span>
             <span class="inline-badge-smile inline-chip-anim" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
                 <path d="M7.5 14.2c1.2 1.8 2.8 2.6 4.5 2.6s3.3-.8 4.5-2.6" />
@@ -1215,13 +1342,17 @@
                 <path d="M14.2 9.4c.7-.9 1.9-.9 2.6 0" />
               </svg>
             </span>
-            <span class="soft" data-i18n="hl2">两千万</span>
+          </span>
+          <span class="hl-line">
+            <span class="soft" data-i18n="hl2">超过</span>
+            <span class="num-roll" id="numUsersRoll" data-from="0" data-to="2000">2000</span><span data-i18n="hl2u">万+</span>
             <span class="inline-pill-img inline-chip-anim"><img src="./assets/hero-warm-woman.jpg" alt="热拉多元女性用户" /></span>
             <span data-i18n="hl4">多元女性</span>
           </span>
           <span class="hl-line">
-            <span class="soft" data-i18n="hl5">在</span>
-            <span data-i18n="hl6">163 个国家</span>
+            <span class="soft" data-i18n="hl5">在全球</span>
+            <span class="num-roll" data-from="0" data-to="163">163</span>
+            <span data-i18n="hl6">个国家</span>
             <span class="inline-loc-chip inline-chip-anim" data-i18n="hlChip">● 上海 · 东京 · 伦敦</span>
             <span class="soft" data-i18n="hl7">自然相遇。</span>
           </span>
@@ -1272,13 +1403,12 @@
     </section>
   </div>
 
-  <!-- 4. HER-STYLE WARM GUARDIAN SAFETY (Sunlit Lifestyle + Interactive Status Pills) -->
+  <!-- 4. SAFETY & PRIVACY (Left Warm Guardian Copy + Right Brand Color-Block & Live 6.0 UI Stack) -->
   <section class="sec-safety-warm" id="safety">
     <div class="container">
       <div class="her-safety-grid">
         <div>
-          <div class="mono-tag cyan" data-i18n="safeKicker">03 / SAFETY &amp; TRUST</div>
-          <h2 class="safety-h2">
+          <h2 class="safety-h2" style="margin-top:0;">
             <span data-i18n="safeH2a">安全，让你在阳光下</span>
             <span class="light" data-i18n="safeH2b">安心做自己。</span>
           </h2>
@@ -1304,25 +1434,49 @@
               <span data-i18n="sp2t">全程数据加密</span>
             </button>
           </div>
-          <div class="safe-chip-hint" data-i18n="safeHint">点击上方胶囊，实时预览右侧 6.0 隐私守护状态</div>
+          <div class="safe-chip-hint" data-i18n="safeHint">点击上方胶囊，实时切换右侧 6.0 隐私 UI 状态</div>
         </div>
 
-        <div class="sunlit-safe-card" id="livePortraitCard">
-          <img src="./assets/footer-warm-duo.jpg" alt="热拉女性社区安全守护实拍" />
-          <div class="sunlit-scrim"></div>
-          <div class="sunlit-float-top">
-            <span class="sunlit-pill">
-              <span class="lab-online-dot" id="labDot"></span>
-              <span id="labStatusText">当前活跃</span>
-            </span>
-            <span class="sunlit-pill cyan" id="labBadge">✓ 女性已认证</span>
-          </div>
-          <div class="sunlit-bottom-caption">
-            <div>
-              <strong>林雾_ &amp; 夏知</strong>
-              <span id="labMeta">上海 · 321m</span>
+        <div class="safety-ui-canvas" id="livePortraitCard">
+          <div class="ui-profile-card">
+            <div class="ui-card-head">
+              <div class="ui-user-left">
+                <div class="ui-user-avatar">
+                  <img src="./assets/hero-warm-woman.jpg" alt="热拉 6.0 用户头像" />
+                </div>
+                <div>
+                  <div class="ui-user-name">
+                    <span>林雾_</span>
+                    <span class="ui-v-tag" id="labBadge">✓ 已认证</span>
+                  </div>
+                  <div class="ui-user-sub" id="labMeta">上海 · 321m</div>
+                </div>
+              </div>
+              <span style="font-size:12px;font-weight:600;display:inline-flex;align-items:center;">
+                <span class="lab-online-dot" id="labDot"></span>
+                <span id="labStatusText">当前活跃</span>
+              </span>
             </div>
-            <span class="mono-tag on-dark" style="color:rgba(255,255,255,0.8);">the L 6.0</span>
+
+            <div class="ui-status-rows">
+              <div class="ui-status-row">
+                <span data-i18n="uiRow1">女性身份认证标识</span>
+                <span class="ui-pill-state" id="uiVerifyState">已展示</span>
+              </div>
+              <div class="ui-status-row">
+                <span data-i18n="uiRow2">距离可见范围</span>
+                <span class="ui-pill-state muted" id="uiDistState">显示米数</span>
+              </div>
+              <div class="ui-status-row">
+                <span data-i18n="uiRow3">隐身浏览保护</span>
+                <span class="ui-pill-state muted" id="uiGhostState">未开启</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-floating-shield">
+            <span data-i18n="uiShieldNote">the L 6.0 · 端到端数据加密守护中</span>
+            <span class="ui-pill-state">ON</span>
           </div>
         </div>
       </div>
@@ -1488,14 +1642,24 @@
         : (privacyState.ghost ? 'Incognito on' : 'Active now');
 
       const meta = document.getElementById('labMeta');
+      const vState = document.getElementById('uiVerifyState');
+      const dState = document.getElementById('uiDistState');
+      const gState = document.getElementById('uiGhostState');
+
       if (lang === 'zh') {
         meta.innerHTML = privacyState.dist
-          ? `<span><span class="strike">321m</span>距离已隐藏 · 仅同城可见</span>`
-          : `<span>上海 · 321m</span>`;
+          ? `<span class="strike">321m</span>距离已隐藏 · 仅同城可见`
+          : `上海 · 321m`;
+        if (vState) { vState.textContent = privacyState.verify ? '已展示' : '已关闭'; vState.classList.toggle('muted', !privacyState.verify); }
+        if (dState) { dState.textContent = privacyState.dist ? '已隐藏米数' : '显示米数'; dState.classList.toggle('muted', !privacyState.dist); }
+        if (gState) { gState.textContent = privacyState.ghost ? '隐身守护中' : '未开启'; gState.classList.toggle('muted', !privacyState.ghost); }
       } else {
         meta.innerHTML = privacyState.dist
-          ? `<span><span class="strike">321m</span>Distance hidden · City only</span>`
-          : `<span>Shanghai · 321m</span>`;
+          ? `<span class="strike">321m</span>Distance hidden · City only`
+          : `Shanghai · 321m`;
+        if (vState) { vState.textContent = privacyState.verify ? 'Visible' : 'Off'; vState.classList.toggle('muted', !privacyState.verify); }
+        if (dState) { dState.textContent = privacyState.dist ? 'Hidden' : 'Exact'; dState.classList.toggle('muted', !privacyState.dist); }
+        if (gState) { gState.textContent = privacyState.ghost ? 'Active' : 'Off'; gState.classList.toggle('muted', !privacyState.ghost); }
       }
     }
     function togglePrivacy(key) {
@@ -1509,6 +1673,7 @@
         navFeatures: "功能", navAbout: "关于", navSafety: "安全", navFaq: "FAQ", navLive: "直播", navDownload: "下载 App",
         heroL1: "因为相同，", heroL2: "所以相遇。",
         heroSub: "始于 2014 年的全球多元女性社区。全新 6.0，以更轻盈、更真实的方式，在身边发现同频的她。",
+        storeIosSub: "下载 iOS 版", storeAndSub: "下载 Android 版",
         heroBtn: "下载 the L 6.0", scrollHint: "SCROLL",
         k0: "01 / NEARBY", t0a: "发现身边，", t0b: "真实在线的她。",
         d0: "按距离、当前活跃与女性认证标识精准筛选。减少无效寒暄，每一次心动都从真实开始。",
@@ -1519,8 +1684,9 @@
         k3: "04 / DARK MODE & TRUST", t3a: "专属守护，", t3b: "昼夜都自在。",
         d3: "女性身份认证标识与 6.0 全新夜间模式，无论白天还是深夜，这里始终安全而舒适。",
         aboutKicker: "02 / ABOUT THE L · 关于热拉",
-        hl1: "始于 2014", hl2: "两千万", hl4: "多元女性",
-        hl5: "在", hl6: "163 个国家", hlChip: "● 上海 · 东京 · 伦敦", hl7: "自然相遇。",
+        hl1: "始于", hl2: "超过", hl2u: "万+", hl4: "多元女性",
+        hl5: "在全球", hl6: "个国家", hlChip: "● 上海 · 东京 · 伦敦", hl7: "自然相遇。",
+        uiRow1: "女性身份认证标识", uiRow2: "距离可见范围", uiRow3: "隐身浏览保护", uiShieldNote: "the L 6.0 · 端到端数据加密守护中",
         c1t: "12 年纯粹陪伴", c1d: "专注多元女性垂直社交社区",
         c2tag: "#海边 · 6.0 实稿", c2t: "2000 万+ 真实切片", c2d: "日志、话题与日常在这里发生",
         c3tag: "✓ 女性认证守护", c3t: "163 个国家与地区", c3d: "无论在哪，都有同频的她",
@@ -1562,6 +1728,7 @@
         navFeatures: "Features", navAbout: "About", navSafety: "Safety", navFaq: "FAQ", navLive: "Live", navDownload: "Download",
         heroL1: "Together,", heroL2: "we belong.",
         heroSub: "The world's leading queer women's community since 2014. Meet 6.0 — lighter, warmer, and built for real connection.",
+        storeIosSub: "Download on the", storeAndSub: "Get it on",
         heroBtn: "Download the L 6.0", scrollHint: "SCROLL",
         k0: "01 / NEARBY", t0a: "Meet women,", t0b: "genuinely nearby.",
         d0: "Filter by distance, active status, and verified badges so every hello starts with trust.",
@@ -1572,8 +1739,9 @@
         k3: "04 / DARK MODE & TRUST", t3a: "Built for trust,", t3b: "day and night.",
         d3: "Women's identity verification and the all-new 6.0 Dark Mode keep every moment calm and comfortable.",
         aboutKicker: "02 / ABOUT THE L",
-        hl1: "Since 2014", hl2: "20M+", hl4: "queer women",
-        hl5: "across", hl6: "163 regions", hlChip: "● Shanghai · Tokyo · London", hl7: "naturally.",
+        hl1: "Since", hl2: "Over", hl2u: "M+", hl4: "queer women",
+        hl5: "across", hl6: "regions", hlChip: "● Shanghai · Tokyo · London", hl7: "naturally.",
+        uiRow1: "Verified Badge", uiRow2: "Distance Visibility", uiRow3: "Incognito Shield", uiShieldNote: "the L 6.0 · End-to-End Privacy Guard",
         c1t: "12 Years Dedicated", c1d: "A lasting space built for queer women",
         c2tag: "#Seaside · 6.0 UI", c2t: "20M+ Real Moments", c2d: "Daily journals, topics, and genuine warmth",
         c3tag: "✓ Verified Community", c3t: "163 Countries & Regions", c3d: "Kindred spirits wherever you are",
@@ -1786,7 +1954,7 @@
         .to('#copy-3', { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 3.18)
         .to({}, { duration: 0.55 });
 
-      // 5. Option A: Flashquad-Grade Inline Visual Headline + Spring Chips + Fan-Out Tilted Collage & Inner Parallax
+      // 5. Option A: 3-Line Centered Typography + Animated Number Roll + Punchy Staggered Spring Collage Entrance
       const aboutTl = gsap.timeline({
         scrollTrigger: {
           trigger: '#aboutHeadline',
@@ -1796,8 +1964,8 @@
       });
       aboutTl
         .fromTo('#aboutHeadline .hl-line',
-          { y: 42, opacity: 0, filter: 'blur(6px)' },
-          { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.9, stagger: 0.14, ease: 'power3.out' }
+          { y: 40, opacity: 0, filter: 'blur(6px)' },
+          { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.85, stagger: 0.14, ease: 'power3.out' }
         )
         .fromTo('.inline-chip-anim',
           { scale: 0.45, opacity: 0, rotate: -14 },
@@ -1809,8 +1977,30 @@
             stagger: 0.12,
             ease: 'back.out(1.7)'
           },
-          0.24
+          0.22
         );
+
+      // Animated Number Roll-Up (2014 / 2000 / 163) on scroll enter
+      ScrollTrigger.create({
+        trigger: '#aboutHeadline',
+        start: 'top 80%',
+        once: true,
+        onEnter: () => {
+          document.querySelectorAll('.num-roll').forEach((el, idx) => {
+            const fromVal = Number(el.dataset.from) || 0;
+            const toVal = Number(el.dataset.to) || Number(el.textContent);
+            const counter = { val: fromVal };
+            gsap.fromTo(el, { scale: 0.85 }, { scale: 1, duration: 0.9, delay: idx * 0.14, ease: 'back.out(1.6)' });
+            gsap.to(counter, {
+              val: toVal,
+              duration: 1.35,
+              delay: idx * 0.14,
+              ease: 'power3.out',
+              onUpdate: () => { el.textContent = Math.round(counter.val); }
+            });
+          });
+        }
+      });
 
       // Subtle scroll-scrub micro-drift on the inline visual chips
       gsap.to('.inline-badge-smile', {
@@ -1822,30 +2012,34 @@
         scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: 0.8 }
       });
 
-      // Staggered Tilted Collage: Scroll-Scrubbed Fan-Out + Interactive Straighten Hover + Inner Photo Parallax
+      // Staggered Tilted Collage: Crisp Spring Pop-In Entrance + Inner Photo Parallax + Smooth Straighten Hover
       const polaroids = gsap.utils.toArray('#collageRow .polaroid');
-      const startRot = [-9, 8, -7, 9];
-      const startY = [85, 55, 95, 65];
-      polaroids.forEach((card, i) => {
+      gsap.set(polaroids, { opacity: 0, y: 95, scale: 0.86, rotate: (i) => [-10, 9, -8, 10][i] });
+
+      ScrollTrigger.create({
+        trigger: '#collageRow',
+        start: 'top 84%',
+        once: true,
+        onEnter: () => {
+          polaroids.forEach((card, i) => {
+            const targetRot = parseFloat(card.dataset.tilt) || 0;
+            const targetY = parseFloat(card.dataset.y) || 0;
+            gsap.to(card, {
+              opacity: 1,
+              y: targetY,
+              scale: 1,
+              rotate: targetRot,
+              duration: 0.95,
+              delay: i * 0.12,
+              ease: 'back.out(1.35)'
+            });
+          });
+        }
+      });
+
+      polaroids.forEach((card) => {
         const targetRot = parseFloat(card.dataset.tilt) || 0;
         const targetY = parseFloat(card.dataset.y) || 0;
-
-        gsap.fromTo(card,
-          { y: startY[i], rotate: startRot[i], scale: 0.92, opacity: 0.35 },
-          {
-            y: targetY,
-            rotate: targetRot,
-            scale: 1,
-            opacity: 1,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: '#collageRow',
-              start: 'top 90%',
-              end: 'top 34%',
-              scrub: 0.85
-            }
-          }
-        );
 
         // Inner film-like vertical parallax inside each polaroid frame
         const imgWrap = card.querySelector('.polaroid-img-wrap');
