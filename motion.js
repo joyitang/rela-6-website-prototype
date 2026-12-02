@@ -74,6 +74,117 @@ function rollOdometers() {
 function openQr() { document.getElementById('qrPopover').classList.add('open'); }
 function closeQr() { document.getElementById('qrPopover').classList.remove('open'); }
 
+let incognitoDemoTimer = null;
+let verifyDemoTimer = null;
+let chatDemoTimer = null;
+let reportDemoTimer = null;
+
+function setIncognitoDemoState(isOn) {
+  const pill = document.getElementById('incognitoDemoPill');
+  const toast = document.getElementById('incognitoDemoToast');
+  if (!pill) return;
+  pill.classList.toggle('is-on', isOn);
+  pill.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+  if (toast) toast.classList.toggle('show', isOn);
+}
+
+function toggleIncognitoDemo() {
+  const pill = document.getElementById('incognitoDemoPill');
+  if (!pill) return;
+  setIncognitoDemoState(!pill.classList.contains('is-on'));
+}
+
+function scrollSafetyRail(dir) {
+  const rail = document.getElementById('safetyRail');
+  if (!rail) return;
+  rail.scrollBy({ left: dir * 406, behavior: 'smooth' });
+}
+
+function toggleVerifyDemo() {
+  const card = document.getElementById('verifyDemoCard');
+  if (!card) return;
+  card.classList.toggle('is-verified');
+}
+
+function initSafetyMicroDemos() {
+  const cards = document.querySelectorAll('.safety-item-card');
+  if (!cards.length) return;
+
+  // 1. Verification Card: hover to light up verified badge
+  const verifyCard = document.getElementById('verifyDemoCard');
+  if (verifyCard) {
+    const parent = verifyCard.closest('.safety-item-card');
+    if (parent) {
+      parent.addEventListener('mouseenter', () => verifyCard.classList.add('is-verified'));
+      parent.addEventListener('mouseleave', () => verifyCard.classList.remove('is-verified'));
+    }
+  }
+
+  // 2. Incognito Card: hover to slide switch ON & collapse into 隐身访问中
+  const incogPill = document.getElementById('incognitoDemoPill');
+  if (incogPill) {
+    const parent = incogPill.closest('.safety-item-card');
+    if (parent) {
+      parent.addEventListener('mouseenter', () => setIncognitoDemoState(true));
+      parent.addEventListener('mouseleave', () => setIncognitoDemoState(false));
+    }
+  }
+
+  // 3. Live Support Chat Card: static at rest, hover to show typing -> reply
+  const chatTyping = document.getElementById('chatDemoTyping');
+  const chatReply = document.getElementById('chatDemoReply');
+  if (chatTyping && chatReply) {
+    chatTyping.classList.add('hidden');
+    chatReply.classList.remove('show');
+    const parent = chatReply.closest('.safety-item-card');
+    let replyTimeout = null;
+    if (parent) {
+      parent.addEventListener('mouseenter', () => {
+        clearTimeout(replyTimeout);
+        chatReply.classList.remove('show');
+        chatTyping.classList.remove('hidden');
+        replyTimeout = setTimeout(() => {
+          chatTyping.classList.add('hidden');
+          chatReply.classList.add('show');
+        }, 650);
+      });
+      parent.addEventListener('mouseleave', () => {
+        clearTimeout(replyTimeout);
+        chatTyping.classList.add('hidden');
+        chatReply.classList.remove('show');
+      });
+    }
+  }
+
+  // 4. Report 24h Card: static at rest, hover to advance SLA step
+  const reportCard = document.getElementById('reportDemoCard');
+  if (reportCard) {
+    const steps = reportCard.querySelectorAll('.safe-timeline-step');
+    const applySteps = (idx) => {
+      steps.forEach((el, i) => {
+        el.classList.toggle('done', i < idx);
+        el.classList.toggle('active', i === idx);
+      });
+    };
+    applySteps(0);
+    const parent = reportCard.closest('.safety-item-card');
+    let stepTimer = null;
+    if (parent) {
+      parent.addEventListener('mouseenter', () => {
+        clearTimeout(stepTimer);
+        applySteps(1);
+        stepTimer = setTimeout(() => applySteps(2), 700);
+      });
+      parent.addEventListener('mouseleave', () => {
+        clearTimeout(stepTimer);
+        applySteps(0);
+      });
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initSafetyMicroDemos);
+
 function selectSafetyTab(idx) {
   document.querySelectorAll('.safety-tab-item').forEach((btn, i) => {
     const active = i === idx;

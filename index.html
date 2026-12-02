@@ -89,7 +89,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261202j" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">跳到主要内容</a>
@@ -357,138 +357,137 @@
   <section class="sec-safety-warm" id="safety">
     <div class="container">
       <div class="safety-head-row">
-        <div>
+        <div class="safety-head-left">
           <h2 class="safety-h2" style="margin-top:0;">
             <span data-i18n="safeH2a">安全，让你在阳光下</span>
             <span class="light" data-i18n="safeH2b">安心做自己。</span>
           </h2>
+          <div class="safety-head-cta">
+            <a class="spark-cta" href="/policies/privacy">
+              <span class="spark-cta-circle spark-cta-left" aria-hidden="true">
+                <svg class="spark-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+              </span>
+              <span class="spark-cta-main" data-i18n="safeBtn">了解安全与隐私规范</span>
+              <span class="spark-cta-circle spark-cta-right" aria-hidden="true">
+                <svg class="spark-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
+              </span>
+            </a>
+          </div>
         </div>
 
-        <div class="safety-head-cta">
-          <a class="spark-cta" href="/policies/privacy">
-            <span class="spark-cta-circle spark-cta-left" aria-hidden="true">
-              <svg class="spark-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
-            </span>
-            <span class="spark-cta-main" data-i18n="safeBtn">了解安全与隐私规范</span>
-            <span class="spark-cta-circle spark-cta-right" aria-hidden="true">
-              <svg class="spark-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg>
-            </span>
-          </a>
+        <div class="safety-rail-btns">
+          <button type="button" class="rail-nav-btn" onclick="scrollSafetyRail(-1)" aria-label="向左滑动">←</button>
+          <button type="button" class="rail-nav-btn" onclick="scrollSafetyRail(1)" aria-label="向右滑动">→</button>
         </div>
       </div>
 
-      <div class="safety-spark-layout">
-        <!-- Left: Clean Hairline Feature Switcher (Zero AI Cards) -->
-        <div class="safety-tab-list" role="tablist" aria-label="热拉 6.0 安全机制">
-          <button type="button" class="safety-tab-item active" role="tab" aria-selected="true" onclick="selectSafetyTab(0)">
-            <div class="safety-tab-top">
-              <span class="safety-tab-title" data-i18n="sc1Title">女性身份验证</span>
-              <span class="safety-tab-arrow" aria-hidden="true">→</span>
-            </div>
-            <p class="safety-tab-desc" data-i18n="sc1Desc">仅限成年女性的真人面部核验，通过后点亮专属女性认证标识，从源头守护纯粹社区氛围。</p>
-          </button>
-
-          <button type="button" class="safety-tab-item" role="tab" aria-selected="false" onclick="selectSafetyTab(1)">
-            <div class="safety-tab-top">
-              <span class="safety-tab-title" data-i18n="sc2Title">隐藏访问</span>
-              <span class="safety-tab-arrow" aria-hidden="true">→</span>
-            </div>
-            <p class="safety-tab-desc" data-i18n="sc2Desc">开启「隐身访问中」无痕浏览，查看主页或日志时不出现在访客记录里，安静浏览零压力。</p>
-          </button>
-
-          <button type="button" class="safety-tab-item" role="tab" aria-selected="false" onclick="selectSafetyTab(2)">
-            <div class="safety-tab-top">
-              <span class="safety-tab-title" data-i18n="sc3Title">24 小时在线客服</span>
-              <span class="safety-tab-arrow" aria-hidden="true">→</span>
-            </div>
-            <p class="safety-tab-desc" data-i18n="sc3Desc">帮助中心与认证页直达官方人工客服，提供身份人工复核与全天候咨询支持。</p>
-          </button>
-
-          <button type="button" class="safety-tab-item" role="tab" aria-selected="false" onclick="selectSafetyTab(3)">
-            <div class="safety-tab-top">
-              <span class="safety-tab-title" data-i18n="sc4Title">举报 24h 内响应机制</span>
-              <span class="safety-tab-arrow" aria-hidden="true">→</span>
-            </div>
-            <p class="safety-tab-desc" data-i18n="sc4Desc">私信、主页与动态支持一键提交举报与图片证据，专项审核团队 24 小时内响应处置。</p>
-          </button>
-        </div>
-
-        <!-- Right: SparkPlugin-style Soft Backdrop + Left Floating Icon Cluster + Right Overflowing 6.0 Sheet -->
-        <div class="safety-stage" id="safetyStage">
-          <!-- Panel 0: Women-Only Verification (Minimal Centered Phone Top) -->
-          <div class="safety-scene active" id="safe-scene-0">
-            <div class="safe-showcase-phone">
-              <div class="safe-top-kicker" data-i18n="sc1Row1">成年女性真人面部核验</div>
-              <div class="safe-phone-top">
-                <div class="safe-phone-island" aria-hidden="true"></div>
+      <div class="safety-row-4" id="safetyRail" aria-label="热拉 6.0 安全机制">
+        <!-- 1. Women-Only Verification (Bottom Half-Phone Real 6.0 Sheet) -->
+        <article class="safety-item-card">
+          <div class="safety-item-stage stage-bottom-phone">
+            <div class="half-phone-bottom safe-verify-card" id="verifyDemoCard" onclick="toggleVerifyDemo()" title="悬停或点击预览认证点亮">
+              <div class="verify-sheet-close" aria-hidden="true">×</div>
+              <div class="safe-verify-avatar-wrap">
                 <img class="safe-phone-avatar" src="./assets/hero-warm-woman.jpg" alt="" />
-                <span class="safe-phone-badge" data-i18n="sc1Badge">♀ 已认证</span>
-                <div class="safe-phone-btn" data-i18n="sc1Btn">光速验证</div>
+                <span class="safe-verify-check" aria-hidden="true">♀</span>
+              </div>
+              <span class="safe-verify-pill">
+                <span class="vp-off"><i class="vp-dot">♀</i> <em data-i18n="sc1Unverified">未认证</em></span>
+                <span class="vp-on"><i class="vp-dot on">♀</i> <em data-i18n="sc1VerifiedShort">已认证</em></span>
+              </span>
+              <div class="safe-verify-title" data-i18n="sc1SheetH">身份验证提醒</div>
+              <div class="safe-verify-sub" data-i18n="sc1SheetSub">完成身份验证，更易获互动哦</div>
+              <div class="safe-verify-btn" data-i18n="sc1Btn">光速验证</div>
+            </div>
+          </div>
+          <div class="safety-item-copy">
+            <h3 data-i18n="sc1Title">女性身份验证</h3>
+            <p data-i18n="sc1Desc">仅限成年女性的真人面部核验，通过后点亮专属女性认证标识，从源头守护纯粹社区氛围。</p>
+          </div>
+        </article>
+
+        <!-- 2. Incognito Visit (Top Half-Phone Real 6.0 Profile UI + Bug-Free Animated Toggle) -->
+        <article class="safety-item-card">
+          <div class="safety-item-stage stage-top-phone">
+            <div class="safe-real-phone half-phone-top">
+              <img class="safe-real-profile-img" src="./assets/ui-profile-incognito-real.jpg?v=2" alt="热拉 6.0 真实个人主页与隐身访问开关" />
+              <button
+                type="button"
+                class="real-incog-pill"
+                id="incognitoDemoPill"
+                aria-pressed="false"
+                onclick="toggleIncognitoDemo()"
+                title="悬停或点击切换隐身访问状态"
+              >
+                <span class="real-incog-hex" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                    <defs>
+                      <linearGradient id="svipHexGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#3FE0FF"/>
+                        <stop offset="100%" stop-color="#198BFF"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M12 1.8L20.8 6.9V17.1L12 22.2L3.2 17.1V6.9L12 1.8Z" fill="url(#svipHexGrad)"/>
+                    <path d="M8.3 8.2L12 16.2L15.7 8.2" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="real-incog-label">
+                  <span class="lbl-off" data-i18n="sc2Row1">隐身访问她</span>
+                  <span class="lbl-on" data-i18n="sc2Chip">隐身访问中</span>
+                </span>
+                <span class="real-incog-switch" aria-hidden="true"><i></i></span>
+              </button>
+              <div class="real-incog-toast" id="incognitoDemoToast" aria-hidden="true">
+                <span class="safe-pill-dot"></span>
+                <span data-i18n="sc2Row2">已开启无痕浏览 · 不留足迹</span>
               </div>
             </div>
           </div>
-
-          <!-- Panel 1: Incognito Visit (Clean Wireframe Profile Frame + Real 6.0 Incognito Pill) -->
-          <div class="safety-scene" id="safe-scene-1">
-            <div class="safe-showcase-incognito">
-              <div class="safe-wire-frame">
-                <div class="safe-wire-topbar">
-                  <span class="safe-wire-circle" aria-hidden="true">‹</span>
-                  <span class="safe-real-incognito-pill">
-                    <span class="safe-ghost-badge" aria-hidden="true">👻</span>
-                    <span data-i18n="sc2Chip">隐身访问中</span>
-                  </span>
-                  <span class="safe-wire-circle" aria-hidden="true">↗</span>
-                </div>
-                <div class="safe-wire-profile">
-                  <div class="safe-wire-avatar" aria-hidden="true">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="12" cy="8" r="4"/>
-                      <path d="M5 20a7 7 0 0 1 14 0"/>
-                    </svg>
-                  </div>
-                  <div class="safe-wire-lines" aria-hidden="true">
-                    <span class="w-lg"></span>
-                    <span class="w-sm"></span>
-                  </div>
-                </div>
-                <div class="safe-wire-grid" aria-hidden="true">
-                  <div class="safe-wire-block"></div>
-                  <div class="safe-wire-block"></div>
-                </div>
-              </div>
-              <div class="safe-incognito-pill">
-                <span class="safe-pill-dot" aria-hidden="true"></span>
-                <span data-i18n="sc2Row2">访客记录 · 已隐藏足迹</span>
-              </div>
-            </div>
+          <div class="safety-item-copy">
+            <h3 data-i18n="sc2Title">隐藏访问</h3>
+            <p data-i18n="sc2Desc">开启「隐身访问中」无痕浏览，查看主页或日志时不出现在访客记录里，安静浏览零压力。</p>
           </div>
+        </article>
 
-          <!-- Panel 2: 24h Live Support (Curated Minimal Chat UI) -->
-          <div class="safety-scene" id="safe-scene-2">
-            <div class="safe-showcase-chat">
-              <div class="safe-chat-head">
-                <div class="safe-chat-avatar" aria-hidden="true">🎧</div>
-                <div>
+        <!-- 3. 24h Live Support (Unframed Floating 6.0 Private DM Chat UI) -->
+        <article class="safety-item-card">
+          <div class="safety-item-stage">
+            <div class="safe-mini-phone safe-dm-card" id="chatDemoCard">
+              <div class="dm-nav">
+                <span class="dm-back" aria-hidden="true">‹</span>
+                <div class="dm-title-col">
                   <strong data-i18n="sc3AgentName">热拉官方客服</strong>
-                  <small data-i18n="sc3Status">7×24h 在线</small>
+                  <small><i class="safe-chat-online pulse"></i> <em data-i18n="sc3Status">7×24h 在线</em></small>
                 </div>
-                <span class="safe-chat-online" aria-hidden="true"></span>
+                <span class="dm-more" aria-hidden="true">···</span>
               </div>
-              <div class="safe-chat-body">
-                <div class="safe-msg user" data-i18n="sc3MsgUser">认证遇到问题可以人工复核吗？</div>
-                <div class="safe-msg agent" data-i18n="sc3MsgAgent">可以的！7×24h 人工客服随时为你加急核验 ✨</div>
+              <div class="dm-body">
+                <div class="dm-row right">
+                  <div class="dm-bubble user" data-i18n="sc3MsgUser">认证遇到问题可以人工复核吗？</div>
+                  <img class="dm-avatar" src="./assets/hero-warm-woman.jpg" alt="" />
+                </div>
+                <div class="dm-row left">
+                  <span class="dm-avatar official" aria-hidden="true">L</span>
+                  <div class="dm-bubble typing" id="chatDemoTyping" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <div class="dm-bubble agent" id="chatDemoReply" data-i18n="sc3MsgAgent">可以的！7×24h 人工客服随时为你加急核验 ✨</div>
+                </div>
               </div>
-              <div class="safe-chat-input">
-                <span data-i18n="sc3Compose">输入问题或发送截图…</span>
-                <span class="safe-chat-send" aria-hidden="true">↑</span>
+              <div class="dm-input-bar">
+                <span class="dm-input-pill" data-i18n="sc3Compose">发消息…</span>
+                <span class="dm-input-icon" aria-hidden="true">＋</span>
               </div>
             </div>
           </div>
+          <div class="safety-item-copy">
+            <h3 data-i18n="sc3Title">24 小时在线客服</h3>
+            <p data-i18n="sc3Desc">帮助中心与认证页直达官方人工客服，提供身份人工复核与全天候咨询支持。</p>
+          </div>
+        </article>
 
-          <!-- Panel 3: Report 24h Response (Curated Moderation SLA Timeline) -->
-          <div class="safety-scene" id="safe-scene-3">
-            <div class="safe-showcase-report">
+        <!-- 4. Report 24h Response (Unframed Floating 3-Step SLA Progress Card) -->
+        <article class="safety-item-card">
+          <div class="safety-item-stage">
+            <div class="safe-mini-phone safe-report-card" id="reportDemoCard">
               <div class="safe-report-head">
                 <span class="safe-report-title" data-i18n="sc4UiTitle">举报处理进度</span>
                 <span class="safe-report-sla" data-i18n="sc4Sla">24h 内响应</span>
@@ -499,21 +498,21 @@
                 <span class="safe-report-tag" data-i18n="sc4R3">广告诈骗</span>
               </div>
               <div class="safe-report-timeline">
-                <div class="safe-timeline-step done">
+                <div class="safe-timeline-step done" data-step="0">
                   <span class="safe-timeline-dot" aria-hidden="true"></span>
                   <div class="safe-timeline-copy">
                     <strong data-i18n="sc4Step1T">提交举报与图片证据</strong>
                     <small data-i18n="sc4Step1S">系统自动留存记录</small>
                   </div>
                 </div>
-                <div class="safe-timeline-step active">
+                <div class="safe-timeline-step active" data-step="1">
                   <span class="safe-timeline-dot" aria-hidden="true"></span>
                   <div class="safe-timeline-copy">
                     <strong data-i18n="sc4Step2T">安全团队人工核查</strong>
                     <small data-i18n="sc4Step2S">24 小时内响应处理</small>
                   </div>
                 </div>
-                <div class="safe-timeline-step">
+                <div class="safe-timeline-step" data-step="2">
                   <span class="safe-timeline-dot" aria-hidden="true"></span>
                   <div class="safe-timeline-copy">
                     <strong data-i18n="sc4Step3T">违规处置与结果通知</strong>
@@ -523,7 +522,11 @@
               </div>
             </div>
           </div>
-        </div>
+          <div class="safety-item-copy">
+            <h3 data-i18n="sc4Title">举报 24h 内响应机制</h3>
+            <p data-i18n="sc4Desc">私信、主页与动态支持一键提交举报与图片证据，专项审核团队 24 小时内响应处置。</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -676,7 +679,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
-  <script src="./i18n.js"></script>
-  <script src="./motion.js"></script>
+  <script src="./i18n.js?v=20261202j"></script>
+  <script src="./motion.js?v=20261202j"></script>
 </body>
 </html>
