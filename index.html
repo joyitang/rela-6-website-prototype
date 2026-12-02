@@ -89,7 +89,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="./styles.css?v=20261202j" />
+  <link rel="stylesheet" href="./styles.css?v=20261202o" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">跳到主要内容</a>
@@ -233,11 +233,101 @@
                   src="./assets/ui-profile-dark.png"
                   data-src-zh="./assets/ui-profile-dark.png"
                   data-src-en="./assets/ui-profile-dark-en.png"
-                  data-alt-zh="热拉 6.0 夜间模式与女性认证"
-                  data-alt-en="the L 6.0 Dark Mode & Verified Profile"
-                  alt="热拉 6.0 夜间模式与女性认证"
+                  data-alt-zh="热拉 6.0 个人主页与夜间模式"
+                  data-alt-en="the L 6.0 Profile & Dark Mode"
+                  alt="热拉 6.0 个人主页与夜间模式"
                   id="screen-3"
                 />
+              </div>
+
+              <!-- 4-Beat Interactive Breakout & Companion Overlays -->
+              <div class="phone-fx-layer" aria-hidden="true">
+                <!-- Beat 0: Nearby — 2 Real User Cards Popping Out of Frame (with recessed original slots) -->
+                <div class="fx-beat active" id="fx-beat-0">
+                  <div class="fx-slot-hole slot-nearby-a"></div>
+                  <div class="fx-slot-hole slot-nearby-b"></div>
+                  <img
+                    class="fx-nearby-card card-a"
+                    src="./assets/pop-nearby-1-zh.png"
+                    data-src-zh="./assets/pop-nearby-1-zh.png"
+                    data-src-en="./assets/pop-nearby-1-en.png"
+                    alt=""
+                  />
+                  <img
+                    class="fx-nearby-card card-b"
+                    src="./assets/pop-nearby-2-zh.png"
+                    data-src-zh="./assets/pop-nearby-2-zh.png"
+                    data-src-en="./assets/pop-nearby-2-en.png"
+                    alt=""
+                  />
+                </div>
+
+                <!-- Beat 1: Community Feed — Companion Tags, Comment & Emoji -->
+                <div class="fx-beat" id="fx-beat-1">
+                  <div class="fx-float-tags pos-tl">
+                    <span class="fx-tag-pill" data-i18n="fxFeedTag1">#今天穿什么</span>
+                    <span class="fx-tag-pill cyan" data-i18n="fxFeedTag2">#海边</span>
+                    <span class="fx-tag-pill" data-i18n="fxFeedTag3">#海鸥</span>
+                  </div>
+                  <div class="fx-like-pill pos-tr">
+                    <span>♡</span><strong>5455</strong><span class="fx-emoji">🌊</span>
+                  </div>
+                  <div class="fx-comment-card pos-br">
+                    <span class="fx-comment-name" data-i18n="fxFeedUser">汪沛然</span>
+                    <span class="fx-comment-text" data-i18n="fxFeedComment">@小静静 太美了，我们也去！！ ✨</span>
+                  </div>
+                </div>
+
+                <!-- Beat 2: Light Social Play — Highlighted Floating Cards + Animated Icons (with recessed original slots) -->
+                <div class="fx-beat" id="fx-beat-2">
+                  <div class="fx-slot-hole slot-play-1"></div>
+                  <div class="fx-slot-hole slot-play-2"></div>
+                  <div class="fx-slot-hole slot-play-3"></div>
+                  <div class="fx-play-wrap play-1">
+                    <img
+                      src="./assets/pop-play-1-zh.png"
+                      data-src-zh="./assets/pop-play-1-zh.png"
+                      data-src-en="./assets/pop-play-1-en.png"
+                      alt=""
+                    />
+                    <span class="fx-play-badge b-float">💬</span>
+                  </div>
+                  <div class="fx-play-wrap play-2">
+                    <img
+                      src="./assets/pop-play-2-zh.png"
+                      data-src-zh="./assets/pop-play-2-zh.png"
+                      data-src-en="./assets/pop-play-2-en.png"
+                      alt=""
+                    />
+                    <span class="fx-play-badge b-pulse">⚡</span>
+                  </div>
+                  <div class="fx-play-wrap play-3">
+                    <img
+                      src="./assets/pop-play-3-zh.png"
+                      data-src-zh="./assets/pop-play-3-zh.png"
+                      data-src-en="./assets/pop-play-3-en.png"
+                      alt=""
+                    />
+                    <span class="fx-play-badge b-sway">🃏</span>
+                  </div>
+                </div>
+
+                <!-- Beat 3: Personal Profile — Companion Dark Tags, Mood & Bio Card -->
+                <div class="fx-beat" id="fx-beat-3">
+                  <div class="fx-dark-mood pos-tl">
+                    <span class="fx-dark-pill"><i class="dot-green"></i> <em data-i18n="fxProfActive">当前活跃</em></span>
+                    <span class="fx-dark-pill">☁️ <em data-i18n="fxProfMood">Emo中</em></span>
+                  </div>
+                  <div class="fx-dark-tags pos-tr">
+                    <span class="fx-dark-pill pink" data-i18n="fxProfCert">♀ 已认证</span>
+                    <span class="fx-dark-pill" data-i18n="fxProfTag1">📸 摄影达人</span>
+                    <span class="fx-dark-pill" data-i18n="fxProfTag2">INTJ · 狮子座</span>
+                  </div>
+                  <div class="fx-dark-bio pos-bl">
+                    <strong data-i18n="fxProfBioT">✏️ 个人说明书</strong>
+                    <span data-i18n="fxProfBioD">记录真实性格、心情与热爱 ✨</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -253,10 +343,10 @@
 
             <div class="beat-copy right-align" id="copy-3">
               <h2 class="beat-title">
-                <span class="light" data-i18n="t3a">专属守护，</span>
-                <span data-i18n="t3b">昼夜都自在。</span>
+                <span class="light" data-i18n="t3a">立体主页，</span>
+                <span data-i18n="t3b">真实表达自己。</span>
               </h2>
-              <p class="beat-desc" data-i18n="d3">女性身份认证标识与 6.0 全新夜间模式，无论白天还是深夜，这里始终安全而舒适。</p>
+              <p class="beat-desc" data-i18n="d3">个性标签、即时心情与个人说明书自由组合，搭配 6.0 全新夜间模式，让懂你的人一眼认出你。</p>
             </div>
           </div>
         </div>
@@ -265,7 +355,7 @@
           <button class="rail-dot active" onclick="scrollToBeat(0)" data-title-zh="附近的人" data-title-en="Nearby" title="附近的人"></button>
           <button class="rail-dot" onclick="scrollToBeat(1)" data-title-zh="多元社区" data-title-en="Community" title="多元社区"></button>
           <button class="rail-dot" onclick="scrollToBeat(2)" data-title-zh="轻社交玩法" data-title-en="Discovery" title="轻社交玩法"></button>
-          <button class="rail-dot" onclick="scrollToBeat(3)" data-title-zh="女性认证 & 夜间模式" data-title-en="Verified & Dark Mode" title="女性认证 & 夜间模式"></button>
+          <button class="rail-dot" onclick="scrollToBeat(3)" data-title-zh="个人主页" data-title-en="Profile" title="个人主页"></button>
         </div>
       </div>
     </section>
@@ -679,7 +769,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
-  <script src="./i18n.js?v=20261202j"></script>
-  <script src="./motion.js?v=20261202j"></script>
+  <script src="./i18n.js?v=20261202o"></script>
+  <script src="./motion.js?v=20261202o"></script>
 </body>
 </html>

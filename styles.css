@@ -537,14 +537,15 @@ body.on-light .nav-cta {
   z-index: 2;
   width: 298px;
   height: 618px;
-  border-radius: 50px;
-  background: linear-gradient(145deg, #252B2E 0%, #111517 48%, #1C2225 100%);
-  padding: 10px;
+  border-radius: 48px;
+  background: #FFFFFF;
+  border: 7px solid #E5E9EB;
+  padding: 0;
   box-shadow:
-    0 40px 90px -18px rgba(18, 28, 32, 0.24),
-    0 14px 32px -10px rgba(18, 28, 32, 0.14),
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+    0 34px 80px -18px rgba(18, 28, 32, 0.16),
+    0 12px 28px -10px rgba(18, 28, 32, 0.08);
   position: relative;
+  overflow: visible;
   will-change: transform;
 }
 .iphone-screen {
@@ -567,6 +568,335 @@ body.on-light .nav-cta {
   will-change: opacity, transform;
 }
 .iphone-screen img:first-child { opacity: 1; transform: scale(1); }
+
+/* ===== 4-Beat Breakout & Companion Floating Overlays ===== */
+.phone-fx-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+.fx-beat {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fx-beat.active {
+  opacity: 1;
+}
+
+/* Recessed Empty Slot Holes Behind Popped-Out Cards (Pixel-Calibrated to 284x604 Cover) */
+.fx-slot-hole {
+  position: absolute;
+  z-index: 1;
+  border-radius: 10px;
+  background: #EDF1F3;
+  box-shadow: inset 0 1px 4px rgba(18, 28, 32, 0.06);
+  opacity: 0;
+  pointer-events: none;
+}
+#fx-beat-2.active .fx-slot-hole {
+  opacity: 1;
+  transition: opacity 0.32s ease;
+}
+.slot-nearby-a {
+  top: 16.5%;
+  left: 4.1%;
+  width: 30.6%;
+  height: 19.6%;
+}
+.slot-nearby-b {
+  top: 54.6%;
+  right: 4.1%;
+  width: 30.6%;
+  height: 19.1%;
+}
+.slot-play-1 {
+  top: 14.3%;
+  left: 4.1%;
+  width: 45.2%;
+  height: 20.6%;
+  border-radius: 18px;
+  background: #E8F6F5;
+}
+.slot-play-2 {
+  top: 14.3%;
+  right: 4.1%;
+  width: 45.2%;
+  height: 10.1%;
+  border-radius: 18px;
+  background: #EDF6F6;
+}
+.slot-play-3 {
+  top: 24.9%;
+  right: 4.1%;
+  width: 45.2%;
+  height: 10.1%;
+  border-radius: 18px;
+  background: #EDF6F6;
+}
+
+/* Beat 0: Nearby — 2 Real User Cards Driven Smoothly by GSAP ScrollTrigger Scrub */
+#fx-beat-0 {
+  opacity: 1;
+}
+.fx-nearby-card {
+  position: absolute;
+  z-index: 3;
+  width: 30.2%;
+  height: auto;
+  border-radius: 14px;
+  border: 3.5px solid #FFFFFF;
+  box-shadow: 0 28px 60px rgba(18, 28, 32, 0.24);
+  opacity: 0;
+  filter: brightness(1.06) contrast(1.03);
+  will-change: transform, opacity;
+}
+.fx-nearby-card.card-a {
+  top: 16.6%;
+  left: 4.25%;
+}
+.fx-nearby-card.card-b {
+  top: 54.7%;
+  right: 4.25%;
+}
+
+/* Beat 1: Community Feed — Companion Tags, Likes & Comment */
+.fx-float-tags,
+.fx-like-pill,
+.fx-comment-card {
+  position: absolute;
+  opacity: 0;
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+.fx-float-tags.pos-tl {
+  top: 20%;
+  left: -86px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  transform: translate(20px, 12px) scale(0.92);
+}
+.fx-tag-pill {
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: #FFFFFF;
+  border: 1px solid rgba(22, 29, 32, 0.08);
+  box-shadow: 0 12px 26px rgba(18, 28, 32, 0.1);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.fx-tag-pill.cyan {
+  background: #E2F8F7;
+  border-color: rgba(20, 204, 204, 0.3);
+  color: var(--brand-cyan-deep);
+}
+.fx-like-pill.pos-tr {
+  top: 28%;
+  right: -72px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  background: #FFFFFF;
+  border: 1px solid rgba(22, 29, 32, 0.08);
+  box-shadow: 0 14px 30px rgba(18, 28, 32, 0.12);
+  font-size: 13px;
+  color: var(--ink);
+  transform: translate(-20px, 12px) scale(0.92);
+}
+.fx-like-pill strong { font-weight: 700; }
+.fx-emoji { font-size: 15px; }
+.fx-comment-card.pos-br {
+  bottom: 14%;
+  right: -88px;
+  max-width: 210px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(22, 29, 32, 0.08);
+  box-shadow: 0 16px 36px rgba(18, 28, 32, 0.13);
+  transform: translate(-18px, 16px) scale(0.92);
+}
+.fx-comment-name {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand-cyan-deep);
+  margin-bottom: 2px;
+}
+.fx-comment-text {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+#fx-beat-1.active .fx-float-tags.pos-tl { opacity: 1; transform: translate(0, 0) scale(1); }
+#fx-beat-1.active .fx-like-pill.pos-tr { opacity: 1; transform: translate(0, 0) scale(1); transition-delay: 0.07s; }
+#fx-beat-1.active .fx-comment-card.pos-br { opacity: 1; transform: translate(0, 0) scale(1); transition-delay: 0.14s; }
+
+/* Beat 2: Light Social Play — Highlighted Floating Cards + Subtle Animated Icons */
+.fx-play-wrap {
+  position: absolute;
+  z-index: 3;
+  border-radius: 18px;
+  box-shadow: 0 18px 38px rgba(18, 28, 32, 0.16);
+  opacity: 0;
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+.fx-play-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 2.5px solid #FFFFFF;
+}
+.fx-play-wrap.play-1 {
+  top: 14.3%;
+  left: 4.2%;
+  width: 44.5%;
+  transform: translate(0, 8px) scale(0.96);
+}
+.fx-play-wrap.play-2 {
+  top: 14.3%;
+  right: 4.2%;
+  width: 44.5%;
+  transform: translate(0, 8px) scale(0.96);
+}
+.fx-play-wrap.play-3 {
+  top: 25.0%;
+  right: 4.2%;
+  width: 44.5%;
+  transform: translate(0, 8px) scale(0.96);
+}
+#fx-beat-2.active .fx-play-wrap.play-1 {
+  opacity: 1;
+  transform: translate(-18px, -4px) scale(1.07);
+}
+#fx-beat-2.active .fx-play-wrap.play-2 {
+  opacity: 1;
+  transform: translate(18px, -6px) scale(1.07);
+  transition-delay: 0.07s;
+}
+#fx-beat-2.active .fx-play-wrap.play-3 {
+  opacity: 1;
+  transform: translate(22px, 4px) scale(1.07);
+  transition-delay: 0.14s;
+}
+.fx-play-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(18, 28, 32, 0.16);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+#fx-beat-2.active .fx-play-badge.b-float { animation: fxIconFloat 2.4s ease-in-out infinite; }
+#fx-beat-2.active .fx-play-badge.b-pulse { animation: fxIconPulse 1.8s ease-in-out infinite; }
+#fx-beat-2.active .fx-play-badge.b-sway  { animation: fxIconSway 2.2s ease-in-out infinite; }
+@keyframes fxIconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes fxIconPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+@keyframes fxIconSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(8deg); }
+}
+
+/* Beat 3: Personal Profile — Companion Dark-Glass Mood, Tags & Bio */
+.fx-dark-mood,
+.fx-dark-tags,
+.fx-dark-bio {
+  position: absolute;
+  opacity: 0;
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+.fx-dark-mood.pos-tl {
+  top: 24%;
+  left: -82px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  transform: translate(20px, 10px) scale(0.92);
+}
+.fx-dark-tags.pos-tr {
+  top: 44%;
+  right: -88px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  transform: translate(-20px, 10px) scale(0.92);
+}
+.fx-dark-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(21, 34, 38, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 26px rgba(10, 18, 22, 0.24);
+  font-size: 12px;
+  font-weight: 600;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+.fx-dark-pill em { font-style: normal; }
+.fx-dark-pill.pink {
+  background: rgba(235, 76, 137, 0.92);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.dot-green {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+  display: inline-block;
+}
+.fx-dark-bio.pos-bl {
+  bottom: 13%;
+  left: -86px;
+  max-width: 196px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(21, 34, 38, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 36px rgba(10, 18, 22, 0.28);
+  color: #FFFFFF;
+  transform: translate(18px, 14px) scale(0.92);
+}
+.fx-dark-bio strong {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #7EEAEA;
+  margin-bottom: 3px;
+}
+.fx-dark-bio span {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
+}
+#fx-beat-3.active .fx-dark-mood.pos-tl { opacity: 1; transform: translate(0, 0) scale(1); }
+#fx-beat-3.active .fx-dark-tags.pos-tr { opacity: 1; transform: translate(0, 0) scale(1); transition-delay: 0.08s; }
+#fx-beat-3.active .fx-dark-bio.pos-bl { opacity: 1; transform: translate(0, 0) scale(1); transition-delay: 0.14s; }
 
 .beat-rail {
   position: absolute;
@@ -2207,8 +2537,13 @@ body.on-light .nav-cta {
   .beat-title { font-size: 26px; margin-top: 0; }
   .beat-desc { font-size: 14px; margin-top: 10px; }
   .phone-aura-wrap { width: 390px; height: 540px; }
-  .iphone-chassis { width: 248px; height: 514px; border-radius: 42px; padding: 8px; }
-  .iphone-screen { border-radius: 35px; }
+  .iphone-chassis { width: 248px; height: 514px; border-radius: 42px; border-width: 6px; padding: 0; }
+  .iphone-screen { border-radius: 36px; }
+  .fx-float-tags.pos-tl, .fx-dark-mood.pos-tl, .fx-dark-bio.pos-bl { left: -24px; }
+  .fx-like-pill.pos-tr, .fx-comment-card.pos-br, .fx-dark-tags.pos-tr { right: -24px; }
+  #fx-beat-2.active .fx-play-wrap.play-1 { transform: translate(-8px, -3px) scale(1.04); }
+  #fx-beat-2.active .fx-play-wrap.play-2 { transform: translate(8px, -4px) scale(1.04); }
+  #fx-beat-2.active .fx-play-wrap.play-3 { transform: translate(8px, 3px) scale(1.04); }
   .beat-rail { right: 12px; }
   .inline-headline .hl-line { white-space: normal; }
   .collage-row { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 48px; }

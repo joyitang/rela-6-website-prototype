@@ -396,8 +396,52 @@ window.addEventListener('DOMContentLoaded', () => {
     }
   );
 
+  // Beat 0 (Nearby) Scroll-Linked Silky Entrance (cards lift smoothly out of their exact slots as you scroll in)
+  const isNarrow = window.innerWidth <= 960;
+  const nearbyEnterTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '#lightBandTop',
+      start: 'top 58%',
+      end: 'top top',
+      scrub: 0.75
+    }
+  });
+  nearbyEnterTl
+    .fromTo('#fx-beat-0 .fx-slot-hole',
+      { opacity: 0 },
+      { opacity: 1, duration: 0.25, ease: 'none' },
+      0.08
+    )
+    .fromTo('#fx-beat-0 .card-a',
+      { x: 0, y: 0, scale: 1, rotate: 0, opacity: 0 },
+      {
+        x: isNarrow ? -22 : -66,
+        y: isNarrow ? -12 : -28,
+        scale: isNarrow ? 1.2 : 1.42,
+        rotate: isNarrow ? -5.5 : -9.5,
+        opacity: 1,
+        duration: 0.85,
+        ease: 'power3.out'
+      },
+      0.05
+    )
+    .fromTo('#fx-beat-0 .card-b',
+      { x: 0, y: 0, scale: 1, rotate: 0, opacity: 0 },
+      {
+        x: isNarrow ? 22 : 68,
+        y: isNarrow ? 8 : 12,
+        scale: isNarrow ? 1.2 : 1.42,
+        rotate: isNarrow ? 5.5 : 9.5,
+        opacity: 1,
+        duration: 0.85,
+        ease: 'power3.out'
+      },
+      0.16
+    );
+
   // 5. Pinned 6.0 iPhone 4-Beat Scroll Choreography + Distinct Localized Per-Beat Phone Gradients
   const dots = document.querySelectorAll('.rail-dot');
+  const fxBeats = document.querySelectorAll('.fx-beat');
   const storyTl = gsap.timeline({
     scrollTrigger: {
       trigger: '#pinStage',
@@ -410,6 +454,9 @@ window.addEventListener('DOMContentLoaded', () => {
         const p = self.progress;
         const activeIdx = p < 0.24 ? 0 : p < 0.54 ? 1 : p < 0.82 ? 2 : 3;
         dots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+        fxBeats.forEach((fx, i) => {
+          if (i !== 0) fx.classList.toggle('active', i === activeIdx);
+        });
       }
     }
   });
@@ -417,6 +464,9 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // 0 (Cyan/Mint) -> 1 (Warm Coral/Peach)
   storyTl
+    .to('#fx-beat-0 .card-a', { x: 0, y: 0, scale: 0.96, rotate: 0, opacity: 0, duration: 0.48, ease: 'power2.inOut' }, 0.45)
+    .to('#fx-beat-0 .card-b', { x: 0, y: 0, scale: 0.96, rotate: 0, opacity: 0, duration: 0.48, ease: 'power2.inOut' }, 0.48)
+    .to('#fx-beat-0 .fx-slot-hole', { opacity: 0, duration: 0.35, ease: 'power2.inOut' }, 0.55)
     .to('#copy-0', { opacity: 0, y: -32, duration: 0.5, ease: 'power2.inOut' }, 0.65)
     .to('#screen-0', { opacity: 0, scale: 0.98, duration: 0.6, ease: 'power2.inOut' }, 0.7)
     .to('#aura-0', { opacity: 0, scale: 0.92, duration: 0.65, ease: 'power2.inOut' }, 0.7)
