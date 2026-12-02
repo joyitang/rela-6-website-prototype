@@ -415,140 +415,111 @@
 
         <!-- Right: SparkPlugin-style Soft Backdrop + Left Floating Icon Cluster + Right Overflowing 6.0 Sheet -->
         <div class="safety-stage" id="safetyStage">
-          <!-- Panel 0: Women-Only Verification -->
+          <!-- Panel 0: Women-Only Verification (Minimal Centered Phone Top) -->
           <div class="safety-scene active" id="safe-scene-0">
-            <div class="scene-cluster">
-              <div class="cluster-orb orb-sm orb-cyan" style="top:16px;left:18px;">✓</div>
-              <div class="cluster-orb orb-sm orb-pink" style="top:0px;left:112px;">♀</div>
-              <div class="cluster-orb orb-sm orb-ink" style="top:46px;left:186px;">18+</div>
-              <div class="cluster-orb orb-lg">
-                <img src="./assets/hero-warm-woman.jpg" alt="" />
-                <span class="orb-badge-dot green"></span>
-              </div>
-            </div>
-            <div class="scene-sheet">
-              <div class="sheet-top-bar"><span>← Back</span><span class="sheet-pill-tag" data-i18n="sc1SheetTag">女性认证</span></div>
-              <div class="sheet-heading" data-i18n="sc1Title">女性身份验证</div>
-              <div class="sheet-row">
-                <span data-i18n="sc1Row1">真人面部核验</span>
-                <span class="sheet-toggle on"><i></i></span>
-              </div>
-              <div class="sheet-row">
-                <span data-i18n="sc1Row2">点亮女性认证标识</span>
-                <span class="sheet-toggle on"><i></i></span>
-              </div>
-              <div class="sheet-row">
-                <span data-i18n="sc1Row3">成年女性专属校验</span>
-                <span class="sheet-chip-ok" data-i18n="sc1Badge">♀ 已认证</span>
-              </div>
-              <div class="sheet-field">
-                <small data-i18n="sc1FieldLbl">认证方式</small>
-                <div class="sheet-input-mock" data-i18n="sc1Btn">光速验证</div>
+            <div class="safe-showcase-phone">
+              <div class="safe-top-kicker" data-i18n="sc1Row1">成年女性真人面部核验</div>
+              <div class="safe-phone-top">
+                <div class="safe-phone-island" aria-hidden="true"></div>
+                <img class="safe-phone-avatar" src="./assets/hero-warm-woman.jpg" alt="" />
+                <span class="safe-phone-badge" data-i18n="sc1Badge">♀ 已认证</span>
+                <div class="safe-phone-btn" data-i18n="sc1Btn">光速验证</div>
               </div>
             </div>
           </div>
 
-          <!-- Panel 1: Incognito Visit -->
+          <!-- Panel 1: Incognito Visit (Clean Wireframe Profile Frame + Real 6.0 Incognito Pill) -->
           <div class="safety-scene" id="safe-scene-1">
-            <div class="scene-cluster">
-              <div class="cluster-orb orb-sm orb-sky" style="top:16px;left:18px;">👁</div>
-              <div class="cluster-orb orb-sm orb-cyan" style="top:0px;left:112px;">🔒</div>
-              <div class="cluster-orb orb-sm orb-ink" style="top:46px;left:186px;">km</div>
-              <div class="cluster-orb orb-lg">
-                <span style="font-size:38px;">👻</span>
-                <span class="orb-badge-dot cyan"></span>
+            <div class="safe-showcase-incognito">
+              <div class="safe-wire-frame">
+                <div class="safe-wire-topbar">
+                  <span class="safe-wire-circle" aria-hidden="true">‹</span>
+                  <span class="safe-real-incognito-pill">
+                    <span class="safe-ghost-badge" aria-hidden="true">👻</span>
+                    <span data-i18n="sc2Chip">隐身访问中</span>
+                  </span>
+                  <span class="safe-wire-circle" aria-hidden="true">↗</span>
+                </div>
+                <div class="safe-wire-profile">
+                  <div class="safe-wire-avatar" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="8" r="4"/>
+                      <path d="M5 20a7 7 0 0 1 14 0"/>
+                    </svg>
+                  </div>
+                  <div class="safe-wire-lines" aria-hidden="true">
+                    <span class="w-lg"></span>
+                    <span class="w-sm"></span>
+                  </div>
+                </div>
+                <div class="safe-wire-grid" aria-hidden="true">
+                  <div class="safe-wire-block"></div>
+                  <div class="safe-wire-block"></div>
+                </div>
               </div>
-            </div>
-            <div class="scene-sheet">
-              <div class="sheet-top-bar"><span>← Back</span><span class="sheet-pill-tag" data-i18n="sc2Chip">隐身访问中</span></div>
-              <div class="sheet-heading" data-i18n="sc2Title">隐藏访问</div>
-              <div class="sheet-row">
-                <span data-i18n="sc2Row1">隐身访问她</span>
-                <span class="sheet-toggle on"><i></i></span>
-              </div>
-              <div class="sheet-row">
-                <span data-i18n="sc2Row2">隐藏访客足迹</span>
-                <span class="sheet-toggle on"><i></i></span>
-              </div>
-              <div class="sheet-row">
-                <span data-i18n="sc2Row3">隐藏精确距离</span>
-                <span class="sheet-toggle on"><i></i></span>
-              </div>
-              <div class="sheet-field">
-                <small data-i18n="sc2FieldLbl">当前可见范围</small>
-                <div class="sheet-input-mock" data-i18n="sc2City">仅同城可见</div>
+              <div class="safe-incognito-pill">
+                <span class="safe-pill-dot" aria-hidden="true"></span>
+                <span data-i18n="sc2Row2">访客记录 · 已隐藏足迹</span>
               </div>
             </div>
           </div>
 
-          <!-- Panel 2: 24h Live Support (Exact SparkPlugin Composition) -->
+          <!-- Panel 2: 24h Live Support (Curated Minimal Chat UI) -->
           <div class="safety-scene" id="safe-scene-2">
-            <div class="scene-cluster">
-              <div class="cluster-orb orb-sm orb-sky" style="top:16px;left:18px;">💬</div>
-              <div class="cluster-orb orb-sm orb-green" style="top:0px;left:112px;">🎧</div>
-              <div class="cluster-orb orb-sm orb-ink" style="top:46px;left:186px;">✉</div>
-              <div class="cluster-orb orb-lg">
-                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
-                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
-                </svg>
-                <span class="orb-badge-dot red"></span>
+            <div class="safe-showcase-chat">
+              <div class="safe-chat-head">
+                <div class="safe-chat-avatar" aria-hidden="true">🎧</div>
+                <div>
+                  <strong data-i18n="sc3AgentName">热拉官方客服</strong>
+                  <small data-i18n="sc3Status">7×24h 在线</small>
+                </div>
+                <span class="safe-chat-online" aria-hidden="true"></span>
               </div>
-            </div>
-            <div class="scene-sheet">
-              <div class="sheet-top-bar"><span>← Back</span><span class="sheet-pill-tag" data-i18n="sc3Status">7×24h 在线</span></div>
-              <div class="sheet-heading" data-i18n="sc3Btn2">联系客服</div>
-              <div class="sheet-row">
-                <span data-i18n="sc3Row1">7×24h 在线客服</span>
-                <span class="sheet-toggle on"><i></i></span>
+              <div class="safe-chat-body">
+                <div class="safe-msg user" data-i18n="sc3MsgUser">认证遇到问题可以人工复核吗？</div>
+                <div class="safe-msg agent" data-i18n="sc3MsgAgent">可以的！7×24h 人工客服随时为你加急核验 ✨</div>
               </div>
-              <div class="sheet-row">
-                <span data-i18n="sc3Row2">人工审核认证</span>
-                <span class="sheet-toggle on"><i></i></span>
-              </div>
-              <div class="sheet-field">
-                <small data-i18n="sc3Field1">官方联系邮箱</small>
-                <div class="sheet-input-mock">hi@rela.me</div>
-              </div>
-              <div class="sheet-field">
-                <small data-i18n="sc3Field2">响应时段</small>
-                <div class="sheet-input-mock" data-i18n="sc3Time">全天候实时响应</div>
+              <div class="safe-chat-input">
+                <span data-i18n="sc3Compose">输入问题或发送截图…</span>
+                <span class="safe-chat-send" aria-hidden="true">↑</span>
               </div>
             </div>
           </div>
 
-          <!-- Panel 3: Report 24h Response -->
+          <!-- Panel 3: Report 24h Response (Curated Moderation SLA Timeline) -->
           <div class="safety-scene" id="safe-scene-3">
-            <div class="scene-cluster">
-              <div class="cluster-orb orb-sm orb-red" style="top:16px;left:18px;">!</div>
-              <div class="cluster-orb orb-sm orb-amber" style="top:0px;left:112px;">🖼</div>
-              <div class="cluster-orb orb-sm orb-ink" style="top:46px;left:186px;">24h</div>
-              <div class="cluster-orb orb-lg">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  <path d="M12 8v4"/><path d="M12 16h.01"/>
-                </svg>
-                <span class="orb-badge-dot red"></span>
+            <div class="safe-showcase-report">
+              <div class="safe-report-head">
+                <span class="safe-report-title" data-i18n="sc4UiTitle">举报处理进度</span>
+                <span class="safe-report-sla" data-i18n="sc4Sla">24h 内响应</span>
               </div>
-            </div>
-            <div class="scene-sheet">
-              <div class="sheet-top-bar"><span>← Back</span><span class="sheet-pill-tag red" data-i18n="sc4Sla">24h 内响应</span></div>
-              <div class="sheet-heading" data-i18n="sc4UiTitle">举报</div>
-              <div class="sheet-row">
-                <span data-i18n="sc4R1">骚扰辱骂</span>
-                <span class="sheet-toggle on red"><i></i></span>
+              <div class="safe-report-tags">
+                <span class="safe-report-tag active" data-i18n="sc4R1">骚扰辱骂</span>
+                <span class="safe-report-tag" data-i18n="sc4R2">虚假资料</span>
+                <span class="safe-report-tag" data-i18n="sc4R3">广告诈骗</span>
               </div>
-              <div class="sheet-row">
-                <span data-i18n="sc4R2">虚假资料</span>
-                <span class="sheet-toggle"><i></i></span>
-              </div>
-              <div class="sheet-row">
-                <span data-i18n="sc4R3">广告诈骗</span>
-                <span class="sheet-toggle"><i></i></span>
-              </div>
-              <div class="sheet-field">
-                <small data-i18n="sc4FieldLbl">审核时效承诺</small>
-                <div class="sheet-input-mock" data-i18n="sc4SlaFull">提交证据后 24h 内核查处置</div>
+              <div class="safe-report-timeline">
+                <div class="safe-timeline-step done">
+                  <span class="safe-timeline-dot" aria-hidden="true"></span>
+                  <div class="safe-timeline-copy">
+                    <strong data-i18n="sc4Step1T">提交举报与图片证据</strong>
+                    <small data-i18n="sc4Step1S">系统自动留存记录</small>
+                  </div>
+                </div>
+                <div class="safe-timeline-step active">
+                  <span class="safe-timeline-dot" aria-hidden="true"></span>
+                  <div class="safe-timeline-copy">
+                    <strong data-i18n="sc4Step2T">安全团队人工核查</strong>
+                    <small data-i18n="sc4Step2S">24 小时内响应处理</small>
+                  </div>
+                </div>
+                <div class="safe-timeline-step">
+                  <span class="safe-timeline-dot" aria-hidden="true"></span>
+                  <div class="safe-timeline-copy">
+                    <strong data-i18n="sc4Step3T">违规处置与结果通知</strong>
+                    <small data-i18n="sc4Step3S">警告 / 限制 / 封禁</small>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
